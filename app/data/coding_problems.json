@@ -1,0 +1,1801 @@
+[
+  {
+    "id": "c01",
+    "title": "Word frequency counter",
+    "difficulty": "easy",
+    "kind": "general",
+    "tags": [
+      "strings",
+      "dictionary",
+      "hashing",
+      "python",
+      "data"
+    ],
+    "statement": "Write a function word_count(text) that returns how many times each word appears in a sentence.\n\nRules:\n- Ignore upper/lower case (\"Python\" and \"python\" are the same word).\n- Ignore punctuation such as , . ! ?\n\nExample:\n  Input : \"The cat saw the other cat.\"\n  Output: {\"the\": 2, \"cat\": 2, \"saw\": 1, \"other\": 1}",
+    "expected_points": [
+      "lowercases the text",
+      "strips or splits around punctuation",
+      "uses a dictionary/map to count",
+      "returns the counts",
+      "handles an empty string"
+    ]
+  },
+  {
+    "id": "c02",
+    "title": "Valid palindrome",
+    "difficulty": "easy",
+    "kind": "general",
+    "tags": [
+      "strings",
+      "two pointers"
+    ],
+    "statement": "Write a function is_palindrome(s) that returns True if the string reads the same forwards and backwards, considering only letters and digits and ignoring case.\n\nExamples:\n  \"A man, a plan, a canal: Panama\" -> True\n  \"race a car\" -> False\n  \"\" -> True",
+    "expected_points": [
+      "filters out non-alphanumeric characters",
+      "normalises case",
+      "compares both directions (two pointers or reversed copy)",
+      "handles empty string"
+    ]
+  },
+  {
+    "id": "c03",
+    "title": "Second largest number",
+    "difficulty": "easy",
+    "kind": "general",
+    "tags": [
+      "arrays",
+      "lists",
+      "sorting",
+      "python"
+    ],
+    "statement": "Write a function second_largest(nums) that returns the second largest DISTINCT number in a list. If there is no such number, return None.\n\nExamples:\n  [4, 9, 2, 9, 7] -> 7\n  [5, 5, 5] -> None\n  [3] -> None",
+    "expected_points": [
+      "handles duplicates (distinct values)",
+      "handles fewer than two distinct values",
+      "correct logic via set+sort or a single pass tracking two maxima"
+    ]
+  },
+  {
+    "id": "c04",
+    "title": "Two numbers that add up to a target",
+    "difficulty": "easy",
+    "kind": "general",
+    "tags": [
+      "arrays",
+      "hashing",
+      "dictionary"
+    ],
+    "statement": "Write a function two_sum(nums, target) that returns the indices of the two numbers in the list that add up to target. Exactly one answer exists and the same element cannot be used twice.\n\nExample:\n  nums = [2, 7, 11, 15], target = 9 -> [0, 1]\n\nAim for better than checking every pair, and say what your time complexity is.",
+    "expected_points": [
+      "uses a hash map of seen values to index for O(n)",
+      "does not reuse the same element",
+      "returns indices not values",
+      "states time/space complexity"
+    ]
+  },
+  {
+    "id": "c05",
+    "title": "Remove duplicates, keep order",
+    "difficulty": "easy",
+    "kind": "general",
+    "tags": [
+      "lists",
+      "sets",
+      "hashing",
+      "python",
+      "data"
+    ],
+    "statement": "Write a function dedupe(items) that removes duplicates from a list but keeps the order of first appearance.\n\nExample:\n  [3, 1, 3, 2, 1] -> [3, 1, 2]",
+    "expected_points": [
+      "tracks seen items with a set",
+      "keeps first occurrence order",
+      "does not mutate the input unexpectedly",
+      "handles empty list"
+    ]
+  },
+  {
+    "id": "c06",
+    "title": "Group the anagrams",
+    "difficulty": "medium",
+    "kind": "general",
+    "tags": [
+      "strings",
+      "hashing",
+      "dictionary",
+      "sorting"
+    ],
+    "statement": "Write a function group_anagrams(words) that groups words that are anagrams of each other.\n\nExample:\n  [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]\n  -> [[\"eat\",\"tea\",\"ate\"], [\"tan\",\"nat\"], [\"bat\"]]   (group order does not matter)",
+    "expected_points": [
+      "uses a canonical key such as sorted letters or letter counts",
+      "dictionary from key to list of words",
+      "returns the groups",
+      "handles empty input"
+    ]
+  },
+  {
+    "id": "c07",
+    "title": "Balanced brackets",
+    "difficulty": "medium",
+    "kind": "general",
+    "tags": [
+      "stack",
+      "strings"
+    ],
+    "statement": "Write a function is_balanced(s) that checks whether the brackets (), [] and {} in a string are correctly matched and nested. Other characters are ignored.\n\nExamples:\n  \"{[()]}\" -> True\n  \"([)]\" -> False\n  \"((\" -> False",
+    "expected_points": [
+      "uses a stack",
+      "maps closing to opening brackets",
+      "checks the stack is empty at the end",
+      "handles a closing bracket with an empty stack"
+    ]
+  },
+  {
+    "id": "c08",
+    "title": "Merge overlapping intervals",
+    "difficulty": "medium",
+    "kind": "general",
+    "tags": [
+      "arrays",
+      "sorting",
+      "intervals"
+    ],
+    "statement": "Write a function merge_intervals(intervals) that merges all overlapping intervals.\n\nExample:\n  [[1,3],[8,10],[2,6],[15,18]] -> [[1,6],[8,10],[15,18]]\n\nNote the input is not sorted. Touching intervals like [1,2] and [2,3] should merge.",
+    "expected_points": [
+      "sorts by start",
+      "compares with the last merged interval",
+      "extends the end using max",
+      "handles empty input"
+    ]
+  },
+  {
+    "id": "c09",
+    "title": "Top K frequent words",
+    "difficulty": "medium",
+    "kind": "general",
+    "tags": [
+      "hashing",
+      "dictionary",
+      "sorting",
+      "heap",
+      "data",
+      "python"
+    ],
+    "statement": "Write a function top_k(words, k) that returns the k most frequent words, most frequent first. If two words have the same count, order them alphabetically.\n\nExample:\n  words = [\"a\",\"b\",\"a\",\"c\",\"b\",\"a\"], k = 2 -> [\"a\", \"b\"]",
+    "expected_points": [
+      "counts frequencies with a dictionary/Counter",
+      "sorts by count descending then alphabetically",
+      "returns only k items",
+      "handles k larger than the number of distinct words"
+    ]
+  },
+  {
+    "id": "c10",
+    "title": "First non-repeating character",
+    "difficulty": "medium",
+    "kind": "general",
+    "tags": [
+      "strings",
+      "hashing",
+      "dictionary"
+    ],
+    "statement": "Write a function first_unique(s) that returns the index of the first character that appears exactly once in the string, or -1 if there is none.\n\nExamples:\n  \"leetcode\" -> 0\n  \"aabb\" -> -1",
+    "expected_points": [
+      "counts characters first",
+      "second pass finds the first with count 1",
+      "returns -1 when none",
+      "linear time"
+    ]
+  },
+  {
+    "id": "c11",
+    "title": "Longest substring without repeating characters",
+    "difficulty": "hard",
+    "kind": "general",
+    "tags": [
+      "strings",
+      "sliding window",
+      "hashing"
+    ],
+    "statement": "Write a function longest_unique(s) that returns the LENGTH of the longest substring that has no repeated characters.\n\nExamples:\n  \"abcabcbb\" -> 3   (\"abc\")\n  \"bbbbb\" -> 1\n  \"pwwkew\" -> 3\n\nAim for O(n) time and explain your approach.",
+    "expected_points": [
+      "sliding window with two pointers",
+      "map/set of characters in the window (or last-seen index)",
+      "moves the left pointer correctly on a repeat",
+      "tracks the maximum length",
+      "handles empty string"
+    ]
+  },
+  {
+    "id": "c12",
+    "title": "LRU cache",
+    "difficulty": "hard",
+    "kind": "general",
+    "tags": [
+      "design",
+      "hashing",
+      "classes",
+      "linked list"
+    ],
+    "statement": "Design a class LRUCache(capacity) with two methods:\n  get(key)       -> returns the value, or -1 if the key is missing\n  put(key, value) -> inserts or updates the value\n\nWhen the cache is full, inserting a new key must evict the LEAST recently used key. Both get and put count as a use. Both operations should run in O(1) average time.",
+    "expected_points": [
+      "hash map plus ordering structure (OrderedDict or doubly linked list)",
+      "get marks the key as most recently used",
+      "put updates an existing key without growing size",
+      "evicts the least recently used key when over capacity"
+    ]
+  },
+  {
+    "id": "c13",
+    "title": "Count the islands",
+    "difficulty": "hard",
+    "kind": "general",
+    "tags": [
+      "graphs",
+      "recursion",
+      "grid",
+      "dfs",
+      "bfs"
+    ],
+    "statement": "You are given a 2D grid of '1' (land) and '0' (water). Write a function count_islands(grid) that returns the number of islands. An island is a group of land cells connected horizontally or vertically.\n\nExample:\n  [\"11000\",\n   \"11000\",\n   \"00100\",\n   \"00011\"]  -> 3",
+    "expected_points": [
+      "iterates over every cell",
+      "DFS or BFS flood fill from unvisited land",
+      "marks visited cells",
+      "stays inside grid bounds",
+      "handles empty grid"
+    ]
+  },
+  {
+    "id": "s01",
+    "title": "High earners",
+    "difficulty": "easy",
+    "kind": "sql",
+    "tags": [
+      "sql",
+      "select",
+      "filter"
+    ],
+    "statement": "Table employees(id, name, department_id, salary).\n\nWrite a SQL query that returns the name and salary of every employee who earns more than 50000, highest salary first.",
+    "expected_points": [
+      "SELECT name, salary",
+      "WHERE salary > 50000",
+      "ORDER BY salary DESC"
+    ]
+  },
+  {
+    "id": "s02",
+    "title": "Employees per department",
+    "difficulty": "medium",
+    "kind": "sql",
+    "tags": [
+      "sql",
+      "join",
+      "group by"
+    ],
+    "statement": "Tables:\n  departments(id, name)\n  employees(id, name, department_id, salary)\n\nWrite a SQL query that returns each department name with the number of employees in it and their average salary. Include departments that have no employees (count 0).",
+    "expected_points": [
+      "JOIN departments to employees",
+      "LEFT JOIN so empty departments appear",
+      "GROUP BY department",
+      "COUNT and AVG aggregates"
+    ]
+  },
+  {
+    "id": "s03",
+    "title": "Second highest salary",
+    "difficulty": "medium",
+    "kind": "sql",
+    "tags": [
+      "sql",
+      "subquery",
+      "window"
+    ],
+    "statement": "Table employees(id, name, department_id, salary).\n\nWrite a SQL query that returns the second highest DISTINCT salary. If there is none, the query should return NULL.",
+    "expected_points": [
+      "handles duplicate salaries (DISTINCT or DENSE_RANK)",
+      "uses a subquery, LIMIT/OFFSET or window function",
+      "returns NULL when there is no second value"
+    ]
+  },
+  {
+    "id": "s04",
+    "title": "Top 3 salaries in each department",
+    "difficulty": "hard",
+    "kind": "sql",
+    "tags": [
+      "sql",
+      "window",
+      "partition"
+    ],
+    "statement": "Tables:\n  departments(id, name)\n  employees(id, name, department_id, salary)\n\nWrite a SQL query that returns, for each department, the employees with the 3 highest distinct salaries (ties share a rank). Show department name, employee name and salary.",
+    "expected_points": [
+      "window function DENSE_RANK() with PARTITION BY department",
+      "ORDER BY salary DESC inside the window",
+      "filters rank <= 3 via subquery/CTE",
+      "joins to department name"
+    ]
+  },
+  {
+    "id": "e01",
+    "title": "Set, clear and toggle a bit",
+    "difficulty": "easy",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "bit",
+      "register",
+      "microcontroller",
+      "c"
+    ],
+    "statement": "A microcontroller output port is a memory-mapped 8-bit register. Write three functions that change ONE bit of a port without disturbing the other bits:\n\n  void bit_set(volatile uint8_t *reg, uint8_t bit);     /* make the bit 1 */\n  void bit_clear(volatile uint8_t *reg, uint8_t bit);   /* make the bit 0 */\n  void bit_toggle(volatile uint8_t *reg, uint8_t bit);  /* flip the bit   */\n\nbit is 0..7. Example: if *reg is 0b00001010, bit_set(reg, 0) makes it 0b00001011 and bit_clear(reg, 1) makes it 0b00001001.",
+    "expected_points": [
+      "uses a shifted mask (1 << bit)",
+      "bit_set uses OR",
+      "bit_clear uses AND with the inverted mask",
+      "bit_toggle uses XOR",
+      "does not overwrite the other bits",
+      "pointer is accessed through volatile"
+    ]
+  },
+  {
+    "id": "e02",
+    "title": "Button controls an LED",
+    "difficulty": "easy",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "gpio",
+      "microcontroller",
+      "input",
+      "led"
+    ],
+    "statement": "On a microcontroller, these registers are memory-mapped:\n\n  #define DDRB  (*(volatile uint8_t *)0x24)   /* 1 = output, 0 = input */\n  #define PORTB (*(volatile uint8_t *)0x25)   /* output data           */\n  #define PINB  (*(volatile uint8_t *)0x23)   /* input data            */\n\nAn LED is on pin 5 of port B (active high) and a push button is on pin 0 of port B (pressed = reads 0, the pin has a pull-up).\nWrite gpio_init() to set up the pins and a main() loop that keeps the LED on while the button is held down and off otherwise.",
+    "expected_points": [
+      "sets the LED pin as output and the button pin as input in DDRB",
+      "enables the pull-up by writing 1 to the button pin in PORTB",
+      "reads the button with a mask on PINB",
+      "button pressed is active low (reads 0)",
+      "turns the LED on and off without changing other pins",
+      "runs inside an endless loop"
+    ]
+  },
+  {
+    "id": "e03",
+    "title": "Count the set bits",
+    "difficulty": "easy",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "bit",
+      "c",
+      "algorithm"
+    ],
+    "statement": "Write a function  uint8_t count_set_bits(uint8_t value)  that returns how many bits are 1 in an 8-bit value.\n\nExamples:\n  count_set_bits(0x00) -> 0\n  count_set_bits(0x0B) -> 3      (0b00001011)\n  count_set_bits(0xFF) -> 8\n\nDo not use any library function. Be ready to say how many loop iterations your approach needs.",
+    "expected_points": [
+      "checks each bit using AND with 1 or a mask",
+      "shifts the value right or uses value & (value-1)",
+      "accumulates a counter and returns it",
+      "works for 0 and 0xFF",
+      "no library calls or floating point"
+    ]
+  },
+  {
+    "id": "e04",
+    "title": "Debounce a push button",
+    "difficulty": "medium",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "debounce",
+      "gpio",
+      "microcontroller",
+      "timer"
+    ],
+    "statement": "A mechanical button bounces for a few milliseconds when pressed. A timer interrupt already calls your function once every 1 ms:\n\n  void button_tick_1ms(void);\n\nand a helper  uint8_t button_raw(void)  returns 1 when the raw pin level says \"pressed\", 0 otherwise.\n\nWrite button_tick_1ms() and a function  uint8_t button_pressed_event(void)  so that:\n  - a press is accepted only after the raw input has been steady at 1 for 20 consecutive milliseconds,\n  - button_pressed_event() returns 1 exactly ONCE per press (not repeatedly while it is held) and 0 otherwise.",
+    "expected_points": [
+      "keeps a counter that counts consecutive steady samples",
+      "resets the counter when the raw value changes or is released",
+      "accepts the press only after 20 ms of stable input",
+      "remembers the previous state so a held button gives one event",
+      "the event flag is cleared after being read",
+      "shared variables are declared volatile"
+    ]
+  },
+  {
+    "id": "e05",
+    "title": "UART receive ring buffer",
+    "difficulty": "medium",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "uart",
+      "interrupt",
+      "buffer",
+      "microcontroller",
+      "queue"
+    ],
+    "statement": "A UART receive interrupt calls  void rx_isr(uint8_t byte)  for every received byte. The main loop reads bytes with  int uart_read(uint8_t *out). Implement a fixed-size circular (ring) buffer of 16 bytes:\n\n  void rx_isr(uint8_t byte);        /* writes the byte; if the buffer is full, drop the byte */\n  int  uart_read(uint8_t *out);     /* returns 1 and fills *out if a byte is available, otherwise returns 0 */\n\nDo not use malloc. Explain which variables the ISR and the main loop each modify and why the code is safe.",
+    "expected_points": [
+      "fixed-size array with head and tail indices",
+      "wraps indices using modulo or a mask",
+      "detects full and empty correctly",
+      "drops the byte when full instead of overwriting unread data",
+      "no dynamic memory allocation",
+      "indices shared with the ISR are volatile and each is written by only one side"
+    ]
+  },
+  {
+    "id": "e06",
+    "title": "Moving average of ADC samples",
+    "difficulty": "medium",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "adc",
+      "filter",
+      "microcontroller",
+      "fixed point"
+    ],
+    "statement": "A 10-bit ADC returns values 0..1023 every time sample_ready() is called with a new reading. Write\n\n  uint16_t filter_update(uint16_t new_sample)\n\nthat returns the average of the LAST 4 samples (a moving average). Constraints:\n  - no floating point,\n  - no division operator (the MCU has no hardware divider),\n  - before 4 samples have arrived, average only the samples received so far (or state your choice clearly).\n\nMake sure the sum cannot overflow.",
+    "expected_points": [
+      "keeps the last 4 samples in an array or running sum with an index",
+      "replaces the oldest sample (circular index)",
+      "divides by 4 using a right shift of 2",
+      "uses a wide enough type for the sum (16 or 32 bit)",
+      "handles the first samples before the window is full",
+      "no floating point"
+    ]
+  },
+  {
+    "id": "e07",
+    "title": "Bit-banged SPI transfer",
+    "difficulty": "hard",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "spi",
+      "protocol",
+      "gpio",
+      "microcontroller",
+      "communication"
+    ],
+    "statement": "A microcontroller has no SPI hardware, so you must \"bit-bang\" SPI mode 0 (clock idle low, data sampled on the rising edge, MSB first). Pins are controlled with these macros which already exist:\n\n  SCK_LOW(), SCK_HIGH(), MOSI_WRITE(bit)   /* bit is 0 or 1 */, MISO_READ()  /* returns 0 or 1 */\n  CS_LOW(), CS_HIGH(), delay_us(n)\n\nWrite  uint8_t spi_transfer_byte(uint8_t tx)  that sends tx and returns the byte received at the same time, and\n  uint16_t spi_read_reg16(uint8_t command)  that, inside ONE chip-select window, sends the command byte and then reads two bytes, returning (high << 8) | low.",
+    "expected_points": [
+      "drives clock idle low and toggles it high then low for each bit",
+      "puts the data bit on MOSI before the rising edge (MSB first)",
+      "samples MISO around the rising edge and shifts it into the result",
+      "loops over all 8 bits",
+      "chip select is held low for the whole transaction in spi_read_reg16",
+      "combines the two received bytes correctly into 16 bits"
+    ]
+  },
+  {
+    "id": "e08",
+    "title": "Wrap-safe software timer",
+    "difficulty": "hard",
+    "kind": "embedded_c",
+    "tags": [
+      "embedded",
+      "timer",
+      "interrupt",
+      "scheduler",
+      "microcontroller",
+      "volatile"
+    ],
+    "statement": "A 1 ms timer interrupt calls  void tick_isr(void)  which must increment a 32-bit millisecond counter. Write:\n\n  void     tick_isr(void);\n  uint32_t millis(void);                            /* current time, safe to call from main */\n  uint8_t  timer_expired(uint32_t start, uint32_t timeout_ms);\n  void     blink_task(void);                        /* called in the main loop; toggles an LED every 500 ms WITHOUT blocking */\n\nOn a 32-bit MCU the counter wraps after about 49 days: timer_expired() must still be correct after the wrap. On an 8-bit MCU, explain why reading a 32-bit counter in millis() needs care.",
+    "expected_points": [
+      "counter is volatile and incremented in the ISR",
+      "timer_expired uses unsigned subtraction (now - start) >= timeout so wrap-around works",
+      "blink_task uses a stored last-toggle time and does not use a busy-wait delay",
+      "updates the stored time after toggling",
+      "millis() protects the multi-byte read from the ISR (disable interrupts or read twice)",
+      "no blocking delay inside the main loop"
+    ]
+  },
+  {
+    "id": "v01",
+    "title": "4-bit 2-to-1 multiplexer",
+    "difficulty": "easy",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "mux",
+      "combinational",
+      "digital",
+      "rtl",
+      "vlsi"
+    ],
+    "statement": "Write a Verilog module for a 4-bit 2-to-1 multiplexer:\n\n  module mux2 (input [3:0] a, input [3:0] b, input sel, output [3:0] y);\n\nWhen sel = 0, y = a; when sel = 1, y = b. Write it as synthesizable combinational logic (use either an assign statement or an always block).",
+    "expected_points": [
+      "module header with the given ports",
+      "assign with the conditional operator or an always @(*) block",
+      "correct selection of a and b by sel",
+      "every output value is assigned in every case (no latch)",
+      "uses a synthesizable style"
+    ]
+  },
+  {
+    "id": "v02",
+    "title": "D flip-flop with asynchronous reset",
+    "difficulty": "easy",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "flip-flop",
+      "sequential",
+      "reset",
+      "digital",
+      "rtl",
+      "vlsi"
+    ],
+    "statement": "Write a Verilog module for a D flip-flop with an active-low asynchronous reset and a synchronous enable:\n\n  module dff_en (input clk, input rst_n, input en, input d, output reg q);\n\n  - If rst_n is 0, q becomes 0 immediately (not waiting for the clock).\n  - Otherwise, on each rising edge of clk, q takes d only when en = 1; if en = 0, q keeps its value.",
+    "expected_points": [
+      "always block sensitive to posedge clk and negedge rst_n",
+      "reset checked first with if (!rst_n)",
+      "uses non-blocking assignment (<=) for q",
+      "enable controls the update and q holds otherwise",
+      "q declared as reg"
+    ]
+  },
+  {
+    "id": "v03",
+    "title": "4-bit up counter",
+    "difficulty": "easy",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "counter",
+      "sequential",
+      "digital",
+      "rtl",
+      "fpga"
+    ],
+    "statement": "Write a Verilog module for a 4-bit synchronous up counter:\n\n  module counter4 (input clk, input rst, input en, output reg [3:0] count);\n\n  - rst is a synchronous active-high reset that sets count to 0.\n  - When en = 1, count increases by 1 on every rising clock edge; when en = 0 it holds its value.\n  - After 15 it wraps back to 0.",
+    "expected_points": [
+      "always @(posedge clk)",
+      "synchronous reset checked inside the clocked block",
+      "non-blocking assignment",
+      "increments only when en is 1",
+      "wrap-around from 15 to 0 happens naturally or is handled explicitly"
+    ]
+  },
+  {
+    "id": "v04",
+    "title": "Sequence detector for 1011",
+    "difficulty": "medium",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "fsm",
+      "sequence",
+      "digital",
+      "rtl",
+      "vlsi"
+    ],
+    "statement": "Design a Verilog FSM that detects the serial bit pattern 1011 on input x (one bit per clock), allowing overlapping patterns (for example 1011011 contains two matches).\n\n  module seq1011 (input clk, input rst_n, input x, output z);\n\nz should be 1 for one clock when the last bit of the pattern has just been received (a Mealy output is acceptable; if you use a Moore machine, say so). Use an active-low asynchronous reset.",
+    "expected_points": [
+      "defines clear states for the progress of the pattern (e.g. S0, S1, S10, S101)",
+      "separate or clean next-state logic and state register",
+      "state register updated with non-blocking assignment on the clock edge with reset",
+      "handles overlap (goes to the correct state after a match)",
+      "output z is 1 only when 1011 is completed",
+      "default or full case coverage so no latch is inferred"
+    ]
+  },
+  {
+    "id": "v05",
+    "title": "8-bit serial-in parallel-out shift register",
+    "difficulty": "medium",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "shift register",
+      "sequential",
+      "digital",
+      "rtl",
+      "communication"
+    ],
+    "statement": "Write a Verilog module that converts a serial bit stream into 8-bit words:\n\n  module sipo8 (input clk, input rst_n, input din, input shift_en, output reg [7:0] q, output reg word_ready);\n\n  - On every rising clock edge where shift_en = 1, shift din into the least significant bit and move the other bits up (first bit received ends up in q[7] after 8 shifts).\n  - word_ready should pulse high for ONE clock cycle after the 8th bit has been shifted in, then the bit count restarts.\n  - Active-low asynchronous reset clears everything.",
+    "expected_points": [
+      "shift operation using concatenation {q[6:0], din}",
+      "counter that counts the bits received",
+      "word_ready generated when the count reaches 8 and only for one cycle",
+      "count restarts after 8 bits",
+      "reset clears q, the counter and word_ready",
+      "non-blocking assignments in a clocked block"
+    ]
+  },
+  {
+    "id": "v06",
+    "title": "4-bit ALU with zero flag",
+    "difficulty": "medium",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "alu",
+      "combinational",
+      "digital",
+      "rtl",
+      "computer architecture",
+      "vlsi"
+    ],
+    "statement": "Write a combinational 4-bit ALU:\n\n  module alu4 (input [3:0] a, input [3:0] b, input [1:0] op, output reg [3:0] y, output zero, output reg carry);\n\n  op = 00 : y = a + b  (carry = carry out of the addition)\n  op = 01 : y = a - b\n  op = 10 : y = a & b\n  op = 11 : y = a | b\n\nzero must be 1 whenever y is all zeros. carry is 0 for the logic operations.",
+    "expected_points": [
+      "always @(*) with a case statement on op",
+      "addition uses a 5-bit result to capture the carry",
+      "subtraction implemented correctly",
+      "bitwise AND and OR operations",
+      "zero flag computed from y (assign zero = (y == 0))",
+      "default branch or default values to avoid latches",
+      "blocking assignments inside the combinational block"
+    ]
+  },
+  {
+    "id": "v07",
+    "title": "Synchronous FIFO (depth 8)",
+    "difficulty": "hard",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "fifo",
+      "memory",
+      "digital",
+      "rtl",
+      "vlsi",
+      "fpga"
+    ],
+    "statement": "Design a synchronous FIFO, 8 bits wide and 8 entries deep, with one clock:\n\n  module fifo8 (input clk, input rst_n, input wr_en, input rd_en, input [7:0] din,\n                output reg [7:0] dout, output full, output empty);\n\n  - A write with wr_en is ignored when full; a read with rd_en is ignored when empty.\n  - Data is read in the same order it was written (first in, first out).\n  - full and empty must always show the true state. Describe how you tell full from empty when the read and write pointers are equal.",
+    "expected_points": [
+      "memory array of 8 entries",
+      "write pointer and read pointer that wrap around",
+      "extra pointer bit or a count register to distinguish full from empty",
+      "write blocked when full and read blocked when empty",
+      "reset clears pointers",
+      "simultaneous read and write handled correctly",
+      "full and empty flags derived from pointers or count"
+    ]
+  },
+  {
+    "id": "v08",
+    "title": "UART transmitter (8N1)",
+    "difficulty": "hard",
+    "kind": "verilog",
+    "tags": [
+      "verilog",
+      "uart",
+      "fsm",
+      "communication",
+      "digital",
+      "rtl",
+      "fpga",
+      "protocol"
+    ],
+    "statement": "Design a UART transmitter FSM that sends one byte in 8N1 format (1 start bit = 0, 8 data bits LSB first, 1 stop bit = 1, line idle = 1):\n\n  module uart_tx (input clk, input rst_n, input baud_tick, input start, input [7:0] data,\n                  output reg tx, output busy);\n\nbaud_tick is a one-clock pulse that occurs once per bit period (a separate block generates it, you do not need to write it). When start = 1 and the transmitter is idle, latch data and send the frame, advancing one bit on each baud_tick. busy is high during the whole frame.",
+    "expected_points": [
+      "states for idle, start bit, data bits and stop bit",
+      "latches the input data when starting",
+      "sends data LSB first using a bit counter or a shift register",
+      "advances only on baud_tick",
+      "tx idles high and start bit is low and stop bit is high",
+      "busy is high for the whole frame and low when idle",
+      "reset puts the line in the idle state"
+    ]
+  },
+  {
+    "id": "w01",
+    "title": "Heater current and breaker size",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Electrical Design Engineer"
+    ],
+    "tags": [
+      "electrical",
+      "current",
+      "breaker",
+      "single phase",
+      "mcb"
+    ],
+    "statement": "A 2.3 kW resistive heater runs on a 230 V single-phase supply (power factor 1).\n\nFind (a) the load current and (b) the rating of MCB you would choose from 6, 10, 16, 20, 25, 32 A if the breaker must be at least 25% above the load current.\n\nShow the formula, the substitution with units and the final answers.",
+    "expected_points": [
+      "uses I = P / (V x pf)",
+      "load current = 10 A",
+      "applies the 25% margin: 12.5 A minimum",
+      "chooses a 16 A MCB (next standard size)",
+      "states units and a sanity check"
+    ]
+  },
+  {
+    "id": "w02",
+    "title": "Three-phase motor line current",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Electrical Design Engineer"
+    ],
+    "tags": [
+      "electrical",
+      "motor",
+      "three phase",
+      "efficiency",
+      "power factor"
+    ],
+    "statement": "A three-phase induction motor is rated 11 kW (shaft output), 415 V line voltage, power factor 0.85 and efficiency 90%.\n\nFind the electrical input power and the line current drawn at full load.",
+    "expected_points": [
+      "input power = output / efficiency = 12.2 kW",
+      "uses P = sqrt(3) x VL x IL x pf",
+      "line current is about 20 A",
+      "uses input power, not shaft output, in the current formula",
+      "states units"
+    ]
+  },
+  {
+    "id": "w03",
+    "title": "Power factor correction capacitor",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Electrical Design Engineer"
+    ],
+    "tags": [
+      "electrical",
+      "power factor",
+      "capacitor",
+      "kvar",
+      "reactive power"
+    ],
+    "statement": "A factory load draws 50 kW at 0.8 power factor lagging. The utility asks for at least 0.95.\n\nCalculate the capacitor bank rating (kVAr) needed, and say what happens to the kVA demand and the line current after correction.",
+    "expected_points": [
+      "Qc = P (tan phi1 - tan phi2)",
+      "tan phi1 = 0.75 and tan phi2 = 0.329",
+      "Qc is about 21 kVAr",
+      "kVA falls from 62.5 to about 52.6",
+      "line current falls by about 16%"
+    ]
+  },
+  {
+    "id": "w04",
+    "title": "Cable voltage drop check",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Electrical Design Engineer"
+    ],
+    "tags": [
+      "electrical",
+      "cable",
+      "voltage drop",
+      "three phase",
+      "resistance"
+    ],
+    "statement": "A 415 V three-phase feeder carries 50 A at unity power factor over 100 m. The cable resistance is 0.8 ohm per km per conductor (ignore reactance).\n\nCalculate the voltage drop in volts and as a percentage, and check it against a 3% limit. What would you change if it failed?",
+    "expected_points": [
+      "R for 100 m = 0.08 ohm",
+      "drop = sqrt(3) x I x R",
+      "drop is about 6.9 V",
+      "about 1.67% of 415 V, so it passes the 3% limit",
+      "if it failed: larger cross-section or shorter run"
+    ]
+  },
+  {
+    "id": "w05",
+    "title": "Transformer fault level and breaker rating",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Electrical Design Engineer"
+    ],
+    "tags": [
+      "electrical",
+      "transformer",
+      "short circuit",
+      "fault level",
+      "impedance",
+      "switchgear"
+    ],
+    "statement": "A 500 kVA, 11 kV / 433 V transformer has 5% impedance and is fed from a very strong (infinite) source.\n\nFind (a) the full-load secondary current, (b) the prospective short-circuit current on the 433 V side, and (c) which breaker breaking capacity you would select from 10, 16, 25, 36 kA. Explain how a weak source would change the answer.",
+    "expected_points": [
+      "full-load current = kVA / (sqrt(3) x V) = 667 A",
+      "fault current = I_FL / %Z = about 13.3 kA",
+      "selects 16 kA (next standard above 13.3 kA)",
+      "notes a weak source adds impedance so the real fault current is lower",
+      "states the infinite-bus assumption"
+    ]
+  },
+  {
+    "id": "w06",
+    "title": "Tension rod factor of safety",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Mechanical Design Engineer"
+    ],
+    "tags": [
+      "mechanical",
+      "stress",
+      "factor of safety",
+      "tension",
+      "strength of materials"
+    ],
+    "statement": "A round steel rod of 20 mm diameter carries an axial tensile load of 30 kN. The yield strength of the steel is 250 MPa.\n\nCalculate the tensile stress and the factor of safety against yielding.",
+    "expected_points": [
+      "area = pi x d^2 / 4 = 314 mm^2",
+      "stress = F / A = 95.5 MPa",
+      "factor of safety = 250 / 95.5 = 2.6",
+      "keeps units consistent (N and mm^2 give MPa)",
+      "comments on whether 2.6 is adequate"
+    ]
+  },
+  {
+    "id": "w07",
+    "title": "Motor torque from power",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Mechanical Design Engineer"
+    ],
+    "tags": [
+      "mechanical",
+      "torque",
+      "power",
+      "rpm",
+      "motor"
+    ],
+    "statement": "A motor delivers 7.5 kW at 1440 rpm.\n\nFind the torque on its shaft in N.m. If a 4:1 reduction gearbox with 95% efficiency is fitted, find the output torque.",
+    "expected_points": [
+      "T = P / omega with omega = 2 pi N / 60",
+      "omega is about 150.8 rad/s",
+      "motor torque is about 49.7 N.m",
+      "output torque = 49.7 x 4 x 0.95 = about 189 N.m",
+      "speed drops to 360 rpm (power is not multiplied)"
+    ]
+  },
+  {
+    "id": "w08",
+    "title": "Shaft diameter under torsion",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Mechanical Design Engineer"
+    ],
+    "tags": [
+      "mechanical",
+      "shaft",
+      "torsion",
+      "shear stress",
+      "machine design"
+    ],
+    "statement": "A solid circular shaft transmits a steady torque of 200 N.m. The allowable shear stress is 40 MPa.\n\nFind the minimum diameter and choose a standard size from 25, 28, 30, 32, 35 mm.",
+    "expected_points": [
+      "uses T = (pi / 16) x tau x d^3",
+      "d^3 = 16 T / (pi tau)",
+      "minimum diameter is about 29.4 mm",
+      "selects 30 mm (round up, never down)",
+      "mentions a keyway or fatigue as a reason for extra margin"
+    ]
+  },
+  {
+    "id": "w09",
+    "title": "Beam bending stress",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Mechanical Design Engineer"
+    ],
+    "tags": [
+      "mechanical",
+      "beam",
+      "bending",
+      "section modulus",
+      "stress"
+    ],
+    "statement": "A simply supported beam of span 2 m carries a 4 kN point load at mid-span. The section is rectangular, 50 mm wide and 100 mm deep (the 100 mm side is vertical).\n\nFind the maximum bending moment and the maximum bending stress. Would turning the beam on its side help or hurt?",
+    "expected_points": [
+      "M = W L / 4 = 2 kN.m",
+      "section modulus Z = b d^2 / 6 = 83,333 mm^3",
+      "stress = M / Z = 24 MPa",
+      "turned on its side Z = 41,667 mm^3, so stress doubles to 48 MPa",
+      "units kept consistent (N.mm and mm^3)"
+    ]
+  },
+  {
+    "id": "w10",
+    "title": "Shaft under combined bending and torsion",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Mechanical Design Engineer"
+    ],
+    "tags": [
+      "mechanical",
+      "shaft",
+      "combined loading",
+      "torsion",
+      "bending",
+      "design"
+    ],
+    "statement": "A pulley shaft carries a bending moment of 300 N.m and a torque of 400 N.m at the same section. Allowable shear stress is 50 MPa. Use the maximum shear stress theory.\n\nFind the equivalent twisting moment, the shaft diameter, and a standard size from 32, 35, 38, 40, 45 mm. Say what else you would check before releasing the drawing.",
+    "expected_points": [
+      "Te = sqrt(M^2 + T^2) = 500 N.m",
+      "d^3 = 16 Te / (pi tau)",
+      "d is about 37.1 mm",
+      "selects 38 mm or 40 mm (rounds up)",
+      "mentions keyway stress concentration, fatigue or deflection / critical speed"
+    ]
+  },
+  {
+    "id": "w11",
+    "title": "Takt time",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Production / Manufacturing Engineer"
+    ],
+    "tags": [
+      "production",
+      "takt time",
+      "lean",
+      "cycle time",
+      "demand"
+    ],
+    "statement": "A line must produce 480 units in one 8-hour shift. Breaks and meetings take 40 minutes per shift.\n\nCalculate the takt time in seconds per unit. If a station's cycle time is 58 s, can it keep up?",
+    "expected_points": [
+      "available time = 480 - 40 = 440 min",
+      "takt = available time / demand",
+      "takt is about 55 s per unit",
+      "a 58 s station is slower than takt, so it cannot keep up",
+      "suggests a fix (split work, add a station, cut waste)"
+    ]
+  },
+  {
+    "id": "w12",
+    "title": "Overall equipment effectiveness",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Production / Manufacturing Engineer"
+    ],
+    "tags": [
+      "production",
+      "oee",
+      "availability",
+      "performance",
+      "quality",
+      "lean"
+    ],
+    "statement": "A machine has availability 90%, performance 95% and quality 98%.\n\nCalculate OEE and say which factor you would improve first and why.",
+    "expected_points": [
+      "OEE = availability x performance x quality",
+      "0.90 x 0.95 x 0.98 = 83.8%",
+      "identifies the lowest factor (availability) as the biggest lever",
+      "explains the factors multiply, so they are not averaged",
+      "gives one concrete improvement action"
+    ]
+  },
+  {
+    "id": "w13",
+    "title": "Turning time",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Production / Manufacturing Engineer"
+    ],
+    "tags": [
+      "production",
+      "machining",
+      "turning",
+      "cutting speed",
+      "feed",
+      "lathe",
+      "cnc"
+    ],
+    "statement": "A 40 mm diameter bar is turned over a length of 150 mm in a single pass. Cutting speed is 100 m/min and feed is 0.2 mm/rev.\n\nFind the spindle speed in rpm and the machining time in seconds.",
+    "expected_points": [
+      "N = 1000 V / (pi D)",
+      "spindle speed is about 796 rpm",
+      "time = L / (f x N)",
+      "machining time is about 0.94 min = 56.5 s",
+      "units converted correctly"
+    ]
+  },
+  {
+    "id": "w14",
+    "title": "Process capability Cp and Cpk",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Production / Manufacturing Engineer"
+    ],
+    "tags": [
+      "production",
+      "quality",
+      "process capability",
+      "spc",
+      "cp",
+      "cpk",
+      "six sigma"
+    ],
+    "statement": "A shaft is specified as 25.00 +/- 0.05 mm. Measured parts show a mean of 25.01 mm and a standard deviation of 0.012 mm.\n\nCalculate Cp and Cpk and say whether the process is acceptable (target Cpk >= 1.33). What would you do?",
+    "expected_points": [
+      "Cp = (USL - LSL) / (6 sigma) = 1.39",
+      "Cpk = min(USL - mean, mean - LSL) / (3 sigma) = 1.11",
+      "Cpk is lower than Cp because the mean is off-centre",
+      "1.11 is below 1.33, so the process is not capable enough",
+      "recommends re-centring the process before reducing variation"
+    ]
+  },
+  {
+    "id": "w15",
+    "title": "Assembly line balancing",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Production / Manufacturing Engineer"
+    ],
+    "tags": [
+      "production",
+      "line balancing",
+      "takt time",
+      "efficiency",
+      "lean",
+      "assembly"
+    ],
+    "statement": "A line must make 60 units per hour. Tasks (time in seconds, predecessors): A 20 (none), B 20 (A), C 20 (A), D 30 (B, C), E 25 (D), F 30 (D).\n\nFind the cycle time, the theoretical minimum number of stations, a feasible station assignment, and the line efficiency.",
+    "expected_points": [
+      "cycle time = 3600 / 60 = 60 s",
+      "total task time = 145 s",
+      "minimum stations = ceil(145 / 60) = 3",
+      "feasible assignment e.g. {A,B,C}, {D,E}, {F} respecting precedence",
+      "efficiency = 145 / (3 x 60) = 80.6%"
+    ]
+  },
+  {
+    "id": "w16",
+    "title": "Slab load per square metre",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Structural Engineer"
+    ],
+    "tags": [
+      "structural",
+      "load",
+      "slab",
+      "rcc",
+      "dead load",
+      "live load"
+    ],
+    "statement": "A 150 mm thick RCC slab (unit weight 25 kN/m^3) carries a floor finish of 1.0 kN/m^2 and a live load of 3.0 kN/m^2.\n\nFind the dead load, the total working load and the factored design load (use a factor of 1.5).",
+    "expected_points": [
+      "self-weight = 0.15 x 25 = 3.75 kN/m^2",
+      "dead load = 3.75 + 1.0 = 4.75 kN/m^2",
+      "working load = 7.75 kN/m^2",
+      "factored load = 1.5 x 7.75 = 11.6 kN/m^2",
+      "units stated"
+    ]
+  },
+  {
+    "id": "w17",
+    "title": "Beam moment and shear",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Structural Engineer"
+    ],
+    "tags": [
+      "structural",
+      "beam",
+      "udl",
+      "bending moment",
+      "shear force",
+      "simply supported"
+    ],
+    "statement": "A simply supported beam of span 6 m carries a uniformly distributed load of 20 kN/m (including self-weight).\n\nFind the reactions, the maximum shear force and the maximum bending moment, and say where each occurs.",
+    "expected_points": [
+      "reactions = wL / 2 = 60 kN each",
+      "maximum shear = 60 kN at the supports",
+      "maximum moment = wL^2 / 8 = 90 kN.m",
+      "maximum moment is at mid-span",
+      "units stated (kN, kN.m)"
+    ]
+  },
+  {
+    "id": "w18",
+    "title": "Steel area for an RC beam",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Structural Engineer"
+    ],
+    "tags": [
+      "structural",
+      "rcc",
+      "beam",
+      "reinforcement",
+      "limit state",
+      "is456",
+      "flexure"
+    ],
+    "statement": "A rectangular beam is 250 mm wide with effective depth 450 mm. Use M25 concrete (fck = 25 MPa) and Fe500 steel (fy = 500 MPa). The factored moment is 150 kN.m.\n\nCheck whether a singly reinforced section is enough and find the area of tension steel, using Mu = 0.87 fy Ast d (1 - Ast fy / (b d fck)).",
+    "expected_points": [
+      "limiting moment Mu,lim = 0.133 fck b d^2 = about 168 kN.m",
+      "150 < 168, so singly reinforced is enough",
+      "solves the quadratic for Ast",
+      "Ast is about 915 mm^2",
+      "selects bars, e.g. 3 bars of 20 mm (942 mm^2) and checks minimum steel"
+    ]
+  },
+  {
+    "id": "w19",
+    "title": "Short column axial capacity",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Structural Engineer"
+    ],
+    "tags": [
+      "structural",
+      "rcc",
+      "column",
+      "axial load",
+      "is456",
+      "steel percentage"
+    ],
+    "statement": "A 400 mm x 400 mm short RC column has 1.5% longitudinal steel (Fe500) and M25 concrete. Use Pu = 0.4 fck Ac + 0.67 fy Asc.\n\nFind the steel area and the design axial capacity. Can it carry a factored load of 2,200 kN?",
+    "expected_points": [
+      "Asc = 0.015 x 160,000 = 2,400 mm^2",
+      "Ac = 160,000 - 2,400 = 157,600 mm^2",
+      "Pu = 1,576 + 804 = 2,380 kN",
+      "2,380 kN > 2,200 kN, so it is adequate",
+      "mentions minimum eccentricity / lateral ties"
+    ]
+  },
+  {
+    "id": "w20",
+    "title": "Isolated footing sizing",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Structural Engineer"
+    ],
+    "tags": [
+      "structural",
+      "foundation",
+      "footing",
+      "bearing capacity",
+      "soil",
+      "rcc",
+      "bending moment"
+    ],
+    "statement": "A 400 mm square column carries 800 kN (service load). The safe bearing capacity of soil is 150 kN/m^2. Allow 10% extra for the footing's self-weight and use a factor of 1.5 for factored loads.\n\nFind the required plan area, choose a square footing size in 0.1 m steps, then find the factored upward soil pressure and the bending moment per metre width at the column face.",
+    "expected_points": [
+      "design load = 1.1 x 800 = 880 kN",
+      "required area = 880 / 150 = 5.87 m^2",
+      "square side is about 2.42 m, so provide 2.5 m x 2.5 m",
+      "factored pressure = 1200 / 6.25 = 192 kN/m^2",
+      "projection 1.05 m and moment = 192 x 1.05^2 / 2 = about 106 kN.m per m"
+    ]
+  },
+  {
+    "id": "w21",
+    "title": "Concrete and cement for a slab",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Site / Construction Engineer"
+    ],
+    "tags": [
+      "construction",
+      "concrete",
+      "quantity",
+      "cement",
+      "slab",
+      "estimation"
+    ],
+    "statement": "A 6 m x 4 m slab is 150 mm thick. Add 5% for wastage. The mix is M20 (1 : 1.5 : 3) and dry volume is 1.54 times wet volume. Cement density is 1440 kg/m^3 and a bag is 50 kg.\n\nFind the concrete volume to order and the number of cement bags.",
+    "expected_points": [
+      "wet volume = 6 x 4 x 0.15 = 3.6 m^3",
+      "with 5% wastage = 3.78 m^3",
+      "dry volume = 1.54 x 3.78 = 5.82 m^3",
+      "cement = 5.82 / 5.5 = 1.058 m^3, about 1,524 kg",
+      "about 30.5, so order 31 bags"
+    ]
+  },
+  {
+    "id": "w22",
+    "title": "Brick masonry quantity",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Site / Construction Engineer"
+    ],
+    "tags": [
+      "construction",
+      "brickwork",
+      "quantity",
+      "masonry",
+      "estimation",
+      "boq"
+    ],
+    "statement": "A 10 m long, 3 m high, 230 mm thick brick wall has one door (1.0 m x 2.1 m) and one window (1.2 m x 1.2 m). Assume 500 bricks per cubic metre of masonry.\n\nFind the masonry volume and the number of bricks. Say why you deduct the openings.",
+    "expected_points": [
+      "gross area = 30 m^2",
+      "openings = 2.1 + 1.44 = 3.54 m^2, net 26.46 m^2",
+      "volume = 26.46 x 0.23 = 6.09 m^3",
+      "bricks = 6.09 x 500 = about 3,043",
+      "explains deduction avoids over-ordering and billing for air"
+    ]
+  },
+  {
+    "id": "w23",
+    "title": "Critical path of a small schedule",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Site / Construction Engineer"
+    ],
+    "tags": [
+      "construction",
+      "scheduling",
+      "critical path",
+      "cpm",
+      "float",
+      "planning"
+    ],
+    "statement": "Activities (duration in days, predecessors): A 3 (none), B 4 (A), C 2 (A), D 5 (B), E 3 (C), F 2 (D, E).\n\nFind every path, the project duration, the critical path and the float on C and E.",
+    "expected_points": [
+      "path A-B-D-F = 14 days",
+      "path A-C-E-F = 10 days",
+      "project duration = 14 days",
+      "critical path A-B-D-F",
+      "float on C and E = 4 days each"
+    ]
+  },
+  {
+    "id": "w24",
+    "title": "Excavation haulage",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Site / Construction Engineer"
+    ],
+    "tags": [
+      "construction",
+      "earthwork",
+      "excavation",
+      "swell",
+      "trucks",
+      "estimation"
+    ],
+    "statement": "A trench is 30 m long, 1.2 m wide and 1.5 m deep. Excavated soil swells by 25%. Each tipper carries 6 m^3 of loose soil.\n\nFind the in-place volume, the loose volume and the number of truck trips.",
+    "expected_points": [
+      "bank volume = 30 x 1.2 x 1.5 = 54 m^3",
+      "loose volume = 54 x 1.25 = 67.5 m^3",
+      "trips = 67.5 / 6 = 11.25, so 12 trips",
+      "rounds trips up",
+      "states the swell factor assumption"
+    ]
+  },
+  {
+    "id": "w25",
+    "title": "Schedule crashing at least cost",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Site / Construction Engineer"
+    ],
+    "tags": [
+      "construction",
+      "scheduling",
+      "crashing",
+      "cost",
+      "critical path",
+      "project management"
+    ],
+    "statement": "Activities: A (6 d normal, 4 d crash, crash cost Rs 3,000/day), B (8, 6, Rs 5,000/day), C (7, 5, Rs 2,000/day), D (4, 3, Rs 6,000/day). Precedence: A -> B -> D and A -> C -> D.\n\nThe client wants the project finished 3 days earlier. Find the current duration and the cheapest way to save 3 days, with the extra cost.",
+    "expected_points": [
+      "path A-B-D = 18 days, path A-C-D = 17 days, duration 18 days",
+      "crash A by 2 days (it is on both paths) for Rs 6,000",
+      "after that A-B-D = 16 and A-C-D = 15",
+      "crash B by 1 day for Rs 5,000, giving 15 and 15",
+      "total extra cost = Rs 11,000, both paths now critical"
+    ]
+  },
+  {
+    "id": "w26",
+    "title": "Evaporator material balance",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Process Engineer"
+    ],
+    "tags": [
+      "process",
+      "material balance",
+      "evaporation",
+      "mass balance",
+      "concentration"
+    ],
+    "statement": "1,000 kg/h of a 20 wt% salt solution is fed to an evaporator that produces a 50 wt% solution.\n\nFind the product flow rate and the water evaporated per hour.",
+    "expected_points": [
+      "salt in feed = 200 kg/h",
+      "salt is conserved in the product",
+      "product = 200 / 0.5 = 400 kg/h",
+      "water evaporated = 1,000 - 400 = 600 kg/h",
+      "overall balance checks (1,000 = 400 + 600)"
+    ]
+  },
+  {
+    "id": "w27",
+    "title": "Pipe velocity and flow regime",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Process Engineer"
+    ],
+    "tags": [
+      "process",
+      "fluid flow",
+      "reynolds number",
+      "pipe",
+      "velocity"
+    ],
+    "statement": "Water (density 1,000 kg/m^3, viscosity 1 mPa.s) flows at 10 m^3/h through a 50 mm internal diameter pipe.\n\nFind the velocity and the Reynolds number and say whether the flow is laminar or turbulent.",
+    "expected_points": [
+      "Q = 10 / 3600 = 0.00278 m^3/s",
+      "area = pi D^2 / 4 = 0.001963 m^2",
+      "velocity = about 1.41 m/s",
+      "Re = rho v D / mu = about 70,700",
+      "Re > 4,000, so turbulent"
+    ]
+  },
+  {
+    "id": "w28",
+    "title": "Heat exchanger duty and area",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Process Engineer"
+    ],
+    "tags": [
+      "process",
+      "heat exchanger",
+      "lmtd",
+      "heat transfer",
+      "duty"
+    ],
+    "statement": "Water (2 kg/s, cp 4.18 kJ/kg.K) is heated from 30 C to 70 C by oil cooled from 120 C to 80 C in a counter-current exchanger. Overall U is 400 W/m^2.K.\n\nFind the duty, the LMTD and the required area.",
+    "expected_points": [
+      "duty = m cp dT = 2 x 4.18 x 40 = 334.4 kW",
+      "end temperature differences are 50 K and 50 K",
+      "when both ends are equal the LMTD equals 50 K (the log formula is 0/0)",
+      "area = Q / (U x LMTD) = 16.7 m^2",
+      "mentions a fouling margin"
+    ]
+  },
+  {
+    "id": "w29",
+    "title": "Conversion, selectivity and yield",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Process Engineer"
+    ],
+    "tags": [
+      "process",
+      "reactor",
+      "conversion",
+      "selectivity",
+      "yield",
+      "reaction engineering"
+    ],
+    "statement": "In a reactor A -> B (desired) and A -> C (unwanted), 100 mol/h of A is fed and the outlet has 30 mol/h of A and 60 mol/h of B.\n\nFind the conversion of A, the selectivity to B and the yield of B, and say which one you would report to management.",
+    "expected_points": [
+      "conversion = (100 - 30) / 100 = 70%",
+      "A to C = 70 - 60 = 10 mol/h",
+      "selectivity to B = 60 / 70 = 85.7%",
+      "yield of B = 60 / 100 = 60%",
+      "explains all three are different measures"
+    ]
+  },
+  {
+    "id": "w30",
+    "title": "Reactor with recycle and purge",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Process Engineer"
+    ],
+    "tags": [
+      "process",
+      "recycle",
+      "purge",
+      "reactor",
+      "material balance",
+      "conversion"
+    ],
+    "statement": "Fresh feed of 100 kmol/h of pure A goes to a reactor (A -> B) with 50% single-pass conversion. B is separated completely. Unreacted A leaves the separator, 10% is purged and 90% is recycled to the reactor inlet.\n\nFind the reactor feed rate, the recycle, the purge, the B produced and the overall conversion of fresh A.",
+    "expected_points": [
+      "reactor feed F = fresh + recycle",
+      "recycle = 0.45 F and purge = 0.05 F",
+      "F = 100 / 0.55 = 181.8 kmol/h",
+      "B = 90.9 kmol/h, recycle = 81.8, purge = 9.1",
+      "overall conversion = 90.9% and balance checks (100 = 90.9 + 9.1)"
+    ]
+  },
+  {
+    "id": "w31",
+    "title": "Ad campaign metrics",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Marketing Executive"
+    ],
+    "tags": [
+      "marketing",
+      "ctr",
+      "cpc",
+      "cpa",
+      "conversion",
+      "digital marketing",
+      "advertising"
+    ],
+    "statement": "A campaign spent Rs 50,000 and got 400,000 impressions, 8,000 clicks and 400 purchases.\n\nCalculate CTR, cost per click, conversion rate and cost per acquisition.",
+    "expected_points": [
+      "CTR = 8,000 / 400,000 = 2%",
+      "CPC = 50,000 / 8,000 = Rs 6.25",
+      "conversion rate = 400 / 8,000 = 5%",
+      "CPA = 50,000 / 400 = Rs 125",
+      "states which metric points to the weak part of the funnel"
+    ]
+  },
+  {
+    "id": "w32",
+    "title": "Market share and relative share",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Marketing Executive"
+    ],
+    "tags": [
+      "marketing",
+      "market share",
+      "competition",
+      "strategy",
+      "relative share"
+    ],
+    "statement": "Your company's sales are Rs 12 crore in a market worth Rs 80 crore. The largest competitor sells Rs 20 crore.\n\nFind your market share and your relative market share, and say what the relative share tells you.",
+    "expected_points": [
+      "market share = 12 / 80 = 15%",
+      "competitor share = 25%",
+      "relative market share = 12 / 20 = 0.6",
+      "below 1 means you are not the market leader",
+      "gives one implication for strategy"
+    ]
+  },
+  {
+    "id": "w33",
+    "title": "Campaign break-even and ROI",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Marketing Executive"
+    ],
+    "tags": [
+      "marketing",
+      "break-even",
+      "roi",
+      "roas",
+      "contribution margin",
+      "campaign"
+    ],
+    "statement": "A product sells at Rs 800 with a variable cost of Rs 500. A campaign costs Rs 90,000 in fixed spend.\n\nFind the break-even sales volume. If the campaign sells 450 units, find the profit, ROI and ROAS (revenue / ad spend).",
+    "expected_points": [
+      "contribution per unit = Rs 300",
+      "break-even = 90,000 / 300 = 300 units",
+      "profit at 450 units = 135,000 - 90,000 = Rs 45,000",
+      "ROI = 45,000 / 90,000 = 50%",
+      "revenue = Rs 3,60,000 so ROAS = 4.0"
+    ]
+  },
+  {
+    "id": "w34",
+    "title": "A/B test: is the lift real?",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Marketing Executive"
+    ],
+    "tags": [
+      "marketing",
+      "ab testing",
+      "conversion",
+      "statistics",
+      "significance",
+      "landing page"
+    ],
+    "statement": "Version A of a landing page converted 100 of 2,000 visitors. Version B converted 130 of 2,000.\n\nFind both conversion rates and the relative lift. Test at the 5% level whether the difference is real (two-proportion z-test), and say whether you would roll out B.",
+    "expected_points": [
+      "A = 5.0% and B = 6.5%",
+      "relative lift = 30%",
+      "pooled rate = 230 / 4,000 = 5.75%",
+      "z is about 2.04 and p is about 0.04",
+      "significant at 5% but borderline, so mention a longer test or checking cost and effect size"
+    ]
+  },
+  {
+    "id": "w35",
+    "title": "Customer lifetime value and channel mix",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Marketing Executive"
+    ],
+    "tags": [
+      "marketing",
+      "clv",
+      "cac",
+      "customer lifetime value",
+      "budget",
+      "channels",
+      "payback"
+    ],
+    "statement": "A subscription earns Rs 500 per month per customer at 60% gross margin, with 4% monthly churn. Channel X costs Rs 2,000 per customer but saturates at Rs 4,00,000 of spend. Channel Y costs Rs 3,500 per customer. Total budget is Rs 10,00,000.\n\nFind the customer lifetime value, LTV:CAC and payback for each channel, and recommend how to split the budget and how many customers you expect.",
+    "expected_points": [
+      "lifetime = 1 / 0.04 = 25 months",
+      "CLV = 500 x 0.6 x 25 = Rs 7,500",
+      "LTV:CAC = 3.75 for X and 2.14 for Y",
+      "payback = 6.7 months for X and 11.7 months for Y",
+      "spend Rs 4 lakh on X (200 customers) and Rs 6 lakh on Y (about 171), about 371 customers"
+    ]
+  },
+  {
+    "id": "w36",
+    "title": "Basic financial ratios",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Finance Analyst"
+    ],
+    "tags": [
+      "finance",
+      "ratios",
+      "current ratio",
+      "quick ratio",
+      "liquidity",
+      "profit margin"
+    ],
+    "statement": "A company has current assets of Rs 600k (of which inventory is Rs 200k), current liabilities of Rs 300k, revenue of Rs 1,200k, net profit of Rs 90k, debt of Rs 400k and equity of Rs 800k.\n\nCalculate the current ratio, quick ratio, net profit margin and debt-to-equity, and comment on liquidity.",
+    "expected_points": [
+      "current ratio = 600 / 300 = 2.0",
+      "quick ratio = (600 - 200) / 300 = 1.33",
+      "net margin = 90 / 1,200 = 7.5%",
+      "debt-to-equity = 400 / 800 = 0.5",
+      "comments that liquidity looks comfortable"
+    ]
+  },
+  {
+    "id": "w37",
+    "title": "Loan EMI",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "Finance Analyst"
+    ],
+    "tags": [
+      "finance",
+      "emi",
+      "loan",
+      "interest",
+      "time value of money",
+      "amortisation"
+    ],
+    "statement": "A loan of Rs 10,00,000 is taken at 9% a year, repaid in 60 equal monthly instalments.\n\nCalculate the EMI and the total interest paid. Use EMI = P r (1 + r)^n / ((1 + r)^n - 1).",
+    "expected_points": [
+      "monthly rate r = 0.09 / 12 = 0.0075",
+      "n = 60",
+      "EMI is about Rs 20,758",
+      "total paid = about Rs 12.45 lakh",
+      "total interest = about Rs 2.46 lakh"
+    ]
+  },
+  {
+    "id": "w38",
+    "title": "NPV and IRR of a project",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Finance Analyst"
+    ],
+    "tags": [
+      "finance",
+      "npv",
+      "irr",
+      "capital budgeting",
+      "discounting",
+      "investment"
+    ],
+    "statement": "A project costs Rs 10 lakh today and returns Rs 3.5 lakh, Rs 4 lakh and Rs 4.5 lakh at the end of years 1, 2 and 3. The required return is 10%.\n\nCalculate the NPV, estimate the IRR and recommend whether to accept.",
+    "expected_points": [
+      "discounts each cash flow by (1.10)^t",
+      "NPV is about -Rs 0.13 lakh",
+      "IRR is about 9.3%",
+      "IRR below the 10% hurdle and NPV negative, so reject on these numbers",
+      "mentions risk or non-financial factors"
+    ]
+  },
+  {
+    "id": "w39",
+    "title": "Working capital cycle",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "Finance Analyst"
+    ],
+    "tags": [
+      "finance",
+      "working capital",
+      "cash conversion cycle",
+      "receivables",
+      "inventory",
+      "payables"
+    ],
+    "statement": "A firm has annual sales of Rs 365 lakh and cost of goods sold of Rs 292 lakh. It holds inventory for 45 days (of COGS), collects receivables in 60 days (of sales) and pays suppliers in 30 days (of COGS).\n\nCalculate the cash conversion cycle and the net working capital needed.",
+    "expected_points": [
+      "cash conversion cycle = 45 + 60 - 30 = 75 days",
+      "receivables = 1 lakh/day x 60 = Rs 60 lakh",
+      "inventory = 0.8 lakh/day x 45 = Rs 36 lakh",
+      "payables = 0.8 lakh/day x 30 = Rs 24 lakh",
+      "net working capital = 60 + 36 - 24 = Rs 72 lakh"
+    ]
+  },
+  {
+    "id": "w40",
+    "title": "WACC and DCF valuation",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "Finance Analyst"
+    ],
+    "tags": [
+      "finance",
+      "wacc",
+      "dcf",
+      "valuation",
+      "terminal value",
+      "enterprise value"
+    ],
+    "statement": "A firm is financed 60% by equity (cost 14%) and 40% by debt (pre-tax cost 9%, tax rate 25%). Free cash flows are Rs 100 lakh, 120 lakh and 140 lakh in years 1 to 3, then grow 5% a year forever.\n\nCalculate the WACC, the terminal value at year 3, and the enterprise value. Say which input the result is most sensitive to.",
+    "expected_points": [
+      "WACC = 0.6 x 14% + 0.4 x 9% x 0.75 = 11.1%",
+      "terminal value = 140 x 1.05 / (0.111 - 0.05) = about Rs 2,410 lakh",
+      "PV of the three cash flows is about Rs 289 lakh",
+      "PV of terminal value is about Rs 1,757 lakh, so EV is about Rs 2,047 lakh",
+      "terminal value is most of the total, so WACC and growth drive the result"
+    ]
+  },
+  {
+    "id": "w41",
+    "title": "Attrition rate",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "HR Executive"
+    ],
+    "tags": [
+      "hr",
+      "attrition",
+      "turnover",
+      "headcount",
+      "hr metrics"
+    ],
+    "statement": "A company started the year with 200 employees and ended with 190. During the year 24 people left.\n\nCalculate the average headcount and the annual attrition rate, and say how many people must have joined.",
+    "expected_points": [
+      "average headcount = (200 + 190) / 2 = 195",
+      "attrition = 24 / 195 = 12.3%",
+      "joiners = 190 - 200 + 24 = 14",
+      "uses average headcount, not opening",
+      "gives one way to investigate why people leave"
+    ]
+  },
+  {
+    "id": "w42",
+    "title": "Cost per hire",
+    "difficulty": "easy",
+    "kind": "worked",
+    "roles": [
+      "HR Executive"
+    ],
+    "tags": [
+      "hr",
+      "recruitment",
+      "cost per hire",
+      "hiring",
+      "budget",
+      "talent acquisition"
+    ],
+    "statement": "Hiring 10 people cost Rs 60,000 in job ads, Rs 1,80,000 in agency fees and Rs 60,000 of recruiter time.\n\nCalculate the cost per hire. If an internal referral programme paid Rs 15,000 per hire instead of agency fees, how much would you save per hire?",
+    "expected_points": [
+      "total cost = Rs 3,00,000",
+      "cost per hire = Rs 30,000",
+      "agency fee per hire = Rs 18,000",
+      "referral fee Rs 15,000, saving Rs 3,000 per hire on that line",
+      "notes referrals also affect quality and time to fill"
+    ]
+  },
+  {
+    "id": "w43",
+    "title": "Salary structure and take-home",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "HR Executive"
+    ],
+    "tags": [
+      "hr",
+      "payroll",
+      "salary",
+      "ctc",
+      "provident fund",
+      "compensation"
+    ],
+    "statement": "Monthly gross is Rs 50,000: basic is 50% of gross, HRA is 40% of basic and the rest is special allowance. Employee PF is 12% of basic, professional tax is Rs 200, and employer PF is 12% of basic (use these rates as given; ignore income tax).\n\nCalculate each component, the net pay, and the monthly CTC.",
+    "expected_points": [
+      "basic = Rs 25,000",
+      "HRA = Rs 10,000 and special allowance = Rs 15,000",
+      "employee PF = Rs 3,000",
+      "net pay = 50,000 - 3,000 - 200 = Rs 46,800",
+      "CTC = 50,000 + 3,000 employer PF = Rs 53,000"
+    ]
+  },
+  {
+    "id": "w44",
+    "title": "Training return on investment",
+    "difficulty": "medium",
+    "kind": "worked",
+    "roles": [
+      "HR Executive"
+    ],
+    "tags": [
+      "hr",
+      "training",
+      "roi",
+      "learning and development",
+      "productivity",
+      "evaluation"
+    ],
+    "statement": "A training programme costs Rs 4,00,000 for 50 employees. Each employee produces Rs 60,000 of output a month, and the programme lifts output by 2% for the next 12 months.\n\nCalculate the benefit and ROI, and say how you would show the gain really came from the training.",
+    "expected_points": [
+      "benefit = 50 x 60,000 x 2% x 12 = Rs 7,20,000",
+      "net benefit = 7,20,000 - 4,00,000 = Rs 3,20,000",
+      "ROI = 3,20,000 / 4,00,000 = 80%",
+      "mentions a control group or before and after comparison",
+      "notes the gain may decay or involve other factors"
+    ]
+  },
+  {
+    "id": "w45",
+    "title": "Headcount and hiring funnel plan",
+    "difficulty": "hard",
+    "kind": "worked",
+    "roles": [
+      "HR Executive"
+    ],
+    "tags": [
+      "hr",
+      "workforce planning",
+      "headcount",
+      "attrition",
+      "hiring funnel",
+      "recruitment"
+    ],
+    "statement": "Headcount is 120 and must grow 25% by next year. Expected attrition is 15% of the opening headcount. 20% of accepted offers never join, and 25% of interviewed candidates receive an offer.\n\nFind the closing headcount, replacement hires, total hires, offers to roll out, and candidates to interview. Then explain how you would phase the hiring across the year.",
+    "expected_points": [
+      "closing headcount = 150",
+      "attrition = 18, so hires = 150 - 120 + 18 = 48",
+      "offers = 48 / 0.8 = 60",
+      "candidates to interview = 60 / 0.25 = 240",
+      "phasing reflects notice periods and time to fill, and front-loads critical roles"
+    ]
+  }
+]

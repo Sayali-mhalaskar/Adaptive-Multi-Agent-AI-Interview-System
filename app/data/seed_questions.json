@@ -1,0 +1,3831 @@
+[
+  {
+    "id": "q001",
+    "skill": "Python",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between a list and a tuple in Python, and when would you use each?"
+  },
+  {
+    "id": "q002",
+    "skill": "Python",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "Explain how Python's garbage collector handles reference cycles."
+  },
+  {
+    "id": "q003",
+    "skill": "Python",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "How would you profile and fix a memory leak in a long-running Python service?"
+  },
+  {
+    "id": "q004",
+    "skill": "FastAPI",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "What are FastAPI dependencies, and why would you use Depends() instead of calling a function directly inside a route?"
+  },
+  {
+    "id": "q005",
+    "skill": "FastAPI",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "How does FastAPI validate request bodies, and what happens when validation fails?"
+  },
+  {
+    "id": "q006",
+    "skill": "FastAPI",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "How would you design rate limiting and background task processing in a FastAPI service under high load?"
+  },
+  {
+    "id": "q007",
+    "skill": "SQL",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between an INNER JOIN and a LEFT JOIN?"
+  },
+  {
+    "id": "q008",
+    "skill": "SQL",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "How would you find and fix a slow query using an execution plan?"
+  },
+  {
+    "id": "q009",
+    "skill": "SQL",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "Design a schema and indexing strategy for a table with 500 million rows that needs both fast writes and fast range queries."
+  },
+  {
+    "id": "q010",
+    "skill": "React",
+    "role": "Frontend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between props and state in React?"
+  },
+  {
+    "id": "q011",
+    "skill": "React",
+    "role": "Frontend Developer",
+    "difficulty": "medium",
+    "text": "Explain how the useEffect dependency array affects when an effect runs."
+  },
+  {
+    "id": "q012",
+    "skill": "React",
+    "role": "Frontend Developer",
+    "difficulty": "hard",
+    "text": "How would you diagnose and fix unnecessary re-renders in a large React component tree?"
+  },
+  {
+    "id": "q013",
+    "skill": "JavaScript",
+    "role": "Frontend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between == and === in JavaScript?"
+  },
+  {
+    "id": "q014",
+    "skill": "JavaScript",
+    "role": "Frontend Developer",
+    "difficulty": "medium",
+    "text": "Explain closures in JavaScript with a practical example."
+  },
+  {
+    "id": "q015",
+    "skill": "JavaScript",
+    "role": "Frontend Developer",
+    "difficulty": "hard",
+    "text": "How does the JavaScript event loop handle microtasks vs macrotasks, and why does it matter for async code?"
+  },
+  {
+    "id": "q016",
+    "skill": "CSS",
+    "role": "Frontend Developer",
+    "difficulty": "easy",
+    "text": "What is the CSS box model?"
+  },
+  {
+    "id": "q017",
+    "skill": "CSS",
+    "role": "Frontend Developer",
+    "difficulty": "medium",
+    "text": "When would you use CSS Grid over Flexbox?"
+  },
+  {
+    "id": "q018",
+    "skill": "Machine Learning",
+    "role": "Data Scientist",
+    "difficulty": "easy",
+    "text": "What is the difference between supervised and unsupervised learning?"
+  },
+  {
+    "id": "q019",
+    "skill": "Machine Learning",
+    "role": "Data Scientist",
+    "difficulty": "medium",
+    "text": "How would you detect and handle overfitting in a model?"
+  },
+  {
+    "id": "q020",
+    "skill": "Machine Learning",
+    "role": "Data Scientist",
+    "difficulty": "hard",
+    "text": "Walk through how you'd design an evaluation strategy for a model where the classes are highly imbalanced."
+  },
+  {
+    "id": "q021",
+    "skill": "Pandas",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "How do you handle missing values in a pandas DataFrame?"
+  },
+  {
+    "id": "q022",
+    "skill": "Pandas",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "What's the difference between .apply(), .map(), and vectorized operations in pandas, in terms of performance?"
+  },
+  {
+    "id": "q023",
+    "skill": "Statistics",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "Explain the difference between correlation and causation, with an example of how you'd test for it."
+  },
+  {
+    "id": "q024",
+    "skill": "Docker",
+    "role": "DevOps Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a Docker image and a Docker container?"
+  },
+  {
+    "id": "q025",
+    "skill": "Docker",
+    "role": "DevOps Engineer",
+    "difficulty": "medium",
+    "text": "How would you reduce the size of a production Docker image?"
+  },
+  {
+    "id": "q027",
+    "skill": "CI/CD",
+    "role": "DevOps Engineer",
+    "difficulty": "medium",
+    "text": "Walk through what a good CI/CD pipeline looks like for a microservices application."
+  },
+  {
+    "id": "q028",
+    "skill": "Testing",
+    "role": "QA / Test Engineer",
+    "difficulty": "easy",
+    "text": "What's the difference between unit testing, integration testing, and end-to-end testing?"
+  },
+  {
+    "id": "q029",
+    "skill": "Selenium",
+    "role": "QA / Test Engineer",
+    "difficulty": "medium",
+    "text": "How would you make a Selenium test suite reliable against flaky UI timing issues?"
+  },
+  {
+    "id": "q030",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Walk me through a project from your resume that you're most proud of, and what your specific contribution was."
+  },
+  {
+    "id": "q031",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Tell me about a time you had to debug a difficult problem. What was your approach?"
+  },
+  {
+    "id": "q146",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Describe a technical decision you made that you'd do differently in hindsight, and why."
+  },
+  {
+    "id": "q032",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Tell me about a time you worked well as part of a team. What was your role?"
+  },
+  {
+    "id": "q033",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Describe a task you were proud of completing. What made it a success?"
+  },
+  {
+    "id": "q034",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Tell me about a time you had to learn something new quickly."
+  },
+  {
+    "id": "q035",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Tell me about a time you disagreed with a teammate. How did you handle it and what was the outcome?"
+  },
+  {
+    "id": "q036",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Describe a time you missed a deadline or made a mistake at work or college. What did you do about it?"
+  },
+  {
+    "id": "q037",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Give an example of a time you took initiative without being asked."
+  },
+  {
+    "id": "q038",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Tell me about the toughest conflict or setback you've handled. What would you do differently now?"
+  },
+  {
+    "id": "q039",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Describe a time you had to influence a decision when you had no formal authority. How did you do it?"
+  },
+  {
+    "id": "q040",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Tell me about a time you received critical feedback that you disagreed with. What did you do?"
+  },
+  {
+    "id": "q041",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Your teammate asks you for help while you're busy with your own task. What do you do?"
+  },
+  {
+    "id": "q042",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "You are given a task with instructions you don't fully understand. How do you proceed?"
+  },
+  {
+    "id": "q043",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "You notice a small mistake in work you already submitted. What do you do?"
+  },
+  {
+    "id": "q044",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Two people on your team give you conflicting instructions. How do you decide what to do?"
+  },
+  {
+    "id": "q045",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "You realize you won't meet a deadline you committed to. Walk me through what you'd do."
+  },
+  {
+    "id": "q046",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "A client or stakeholder is unhappy with your work but their feedback is vague. How do you respond?"
+  },
+  {
+    "id": "q047",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Your manager asks for something you believe is the wrong approach and the deadline is tight. What do you do?"
+  },
+  {
+    "id": "q048",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "You discover a colleague has been cutting corners that could affect customers. How do you handle it?"
+  },
+  {
+    "id": "q049",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "You're asked to lead a project in a domain you have little experience in, with a skeptical team. What are your first two weeks?"
+  },
+  {
+    "id": "q050",
+    "skill": "Case Study",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "A small online shop's sales dropped 20% last month. How would you start figuring out why?"
+  },
+  {
+    "id": "q051",
+    "skill": "Case Study",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "A mobile app's daily active users are flat while sign-ups are growing. Walk me through how you'd investigate and what you'd recommend."
+  },
+  {
+    "id": "q052",
+    "skill": "Case Study",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "You must launch a feature in 4 weeks that normally takes 8. How do you scope, prioritise and manage the risks?"
+  },
+  {
+    "id": "q053",
+    "skill": "Case Study",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "A manager asks for a dashboard to track weekly sales. What questions do you ask first and which charts would you start with?"
+  },
+  {
+    "id": "q054",
+    "skill": "Case Study",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "Revenue by region looks fine overall, but one region's customer churn doubled. How would you analyse the data to find the cause?"
+  },
+  {
+    "id": "q055",
+    "skill": "Case Study",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "You have three data sources with conflicting customer counts. How would you reconcile them and build one trusted KPI report for leadership?"
+  },
+  {
+    "id": "q056",
+    "skill": "Case Study",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "An API endpoint has become slow. How would you find out why?"
+  },
+  {
+    "id": "q057",
+    "skill": "Case Study",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "Your service starts returning intermittent 500 errors after a deploy. Walk me through diagnosis and rollback decisions."
+  },
+  {
+    "id": "q058",
+    "skill": "Case Study",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "Design a notification system that sends 1 million emails per hour reliably. Cover queues, retries and failure handling."
+  },
+  {
+    "id": "q059",
+    "skill": "Case Study",
+    "role": "Data Scientist",
+    "difficulty": "medium",
+    "text": "A churn model has 95% accuracy but the business says it isn't useful. What could be wrong and what would you check?"
+  },
+  {
+    "id": "q060",
+    "skill": "Case Study",
+    "role": "Data Scientist",
+    "difficulty": "hard",
+    "text": "A deployed model's performance has degraded over three months. How do you detect, diagnose and respond to it?"
+  },
+  {
+    "id": "q061",
+    "skill": "Power BI",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between a measure and a calculated column in Power BI?"
+  },
+  {
+    "id": "q062",
+    "skill": "Power BI",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "Explain what DAX's CALCULATE function does and give an example of using it with a filter."
+  },
+  {
+    "id": "q063",
+    "skill": "Power BI",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "How would you optimise a slow Power BI report with a large data model? Mention modelling and DAX considerations."
+  },
+  {
+    "id": "q064",
+    "skill": "Power BI",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "What are the main components of Power BI (Desktop, Service, etc.) and what is each used for?"
+  },
+  {
+    "id": "q065",
+    "skill": "Power BI",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "What is a star schema and why does it matter for Power BI data models?"
+  },
+  {
+    "id": "q066",
+    "skill": "Power BI",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Explain row-level security in Power BI and how you would implement it for a multi-region sales report."
+  },
+  {
+    "id": "q067",
+    "skill": "Excel",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between VLOOKUP and XLOOKUP, and when would you use a PivotTable?"
+  },
+  {
+    "id": "q068",
+    "skill": "Excel",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "How would you clean a messy dataset in Excel — duplicates, inconsistent text, missing values?"
+  },
+  {
+    "id": "q069",
+    "skill": "Excel",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "How would you build a self-updating monthly report in Excel using Power Query and PivotTables?"
+  },
+  {
+    "id": "q070",
+    "skill": "Tableau",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between a dimension and a measure in Tableau?"
+  },
+  {
+    "id": "q071",
+    "skill": "Tableau",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "Explain the difference between a live connection and an extract in Tableau."
+  },
+  {
+    "id": "q072",
+    "skill": "Tableau",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "How do Level of Detail (LOD) expressions work, and when would you use FIXED vs INCLUDE?"
+  },
+  {
+    "id": "q073",
+    "skill": "Embedded C",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What does the 'volatile' keyword do in C, and why is it important when reading a hardware register?"
+  },
+  {
+    "id": "q074",
+    "skill": "Embedded C",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "How would you set, clear and toggle a single bit in an 8-bit register using bitwise operators? Why do we use masks instead of assigning the whole register?"
+  },
+  {
+    "id": "q075",
+    "skill": "Embedded C",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Explain how a memory-mapped peripheral register is accessed in C, and how structs, pointers and volatile are combined to model a peripheral safely. What bugs can alignment and compiler optimisation cause here?"
+  },
+  {
+    "id": "q076",
+    "skill": "Microcontrollers",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a microprocessor and a microcontroller? Name two places where you would use a microcontroller."
+  },
+  {
+    "id": "q077",
+    "skill": "Microcontrollers",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "Explain how interrupts work in a microcontroller such as 8051 or ARM Cortex-M. What happens from the moment the interrupt fires until the main program resumes?"
+  },
+  {
+    "id": "q078",
+    "skill": "Microcontrollers",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "A timer interrupt is missing deadlines sometimes. How would you find the cause, and what rules do you follow when writing an interrupt service routine? Discuss priority, nesting and shared variables."
+  },
+  {
+    "id": "q079",
+    "skill": "Communication Protocols",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "Compare UART, SPI and I2C in terms of number of wires, speed and typical use."
+  },
+  {
+    "id": "q080",
+    "skill": "Communication Protocols",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "How does I2C addressing and acknowledgement work? Why are pull-up resistors required on the SDA and SCL lines?"
+  },
+  {
+    "id": "q081",
+    "skill": "Communication Protocols",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Two I2C devices on the same bus have the same fixed address, and the bus occasionally hangs. How would you resolve the address conflict and recover the bus? Also explain clock stretching."
+  },
+  {
+    "id": "q082",
+    "skill": "RTOS",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What is an RTOS and how is it different from a bare-metal super-loop program?"
+  },
+  {
+    "id": "q083",
+    "skill": "RTOS",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "Explain tasks, semaphores and mutexes in an RTOS. When would you use a mutex instead of a binary semaphore?"
+  },
+  {
+    "id": "q084",
+    "skill": "RTOS",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Explain priority inversion with an example and how priority inheritance solves it. How would you decide task priorities and stack sizes for a real-time system?"
+  },
+  {
+    "id": "q085",
+    "skill": "Sensors and Interfacing",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "How does an ADC convert an analog sensor voltage to a digital value? What is the resolution of a 10-bit ADC with a 5 V reference?"
+  },
+  {
+    "id": "q086",
+    "skill": "Sensors and Interfacing",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "You need to read a temperature sensor with a noisy output through an ADC. What hardware and software steps would you take to get a stable reading?"
+  },
+  {
+    "id": "q087",
+    "skill": "Sensors and Interfacing",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Design the interface between a microcontroller and a 3.3 V sensor on a 5 V board, including level shifting, sampling rate selection and the power-saving mode for a battery-powered device."
+  },
+  {
+    "id": "q088",
+    "skill": "Analog Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is the working principle of a diode, and how does a half-wave rectifier work?"
+  },
+  {
+    "id": "q089",
+    "skill": "Analog Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "Explain the inverting op-amp amplifier. How do you calculate its gain, and what is meant by a virtual ground?"
+  },
+  {
+    "id": "q090",
+    "skill": "Analog Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "Explain the effect of finite gain-bandwidth product and slew rate on an op-amp amplifier. How would you choose an op-amp for a 1 MHz signal with a gain of 20?"
+  },
+  {
+    "id": "q091",
+    "skill": "Digital Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between combinational and sequential circuits? Give one example of each."
+  },
+  {
+    "id": "q092",
+    "skill": "Digital Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "Explain the difference between a latch and a flip-flop. Design a mod-6 counter using flip-flops."
+  },
+  {
+    "id": "q093",
+    "skill": "Digital Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "What are setup time, hold time and metastability? How do you safely pass a signal between two asynchronous clock domains?"
+  },
+  {
+    "id": "q094",
+    "skill": "Network Theory",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "State Ohm's law, KCL and KVL. Where would you use each in analysing a circuit?"
+  },
+  {
+    "id": "q095",
+    "skill": "Network Theory",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "Explain Thevenin's theorem and describe the steps to find the Thevenin equivalent of a circuit. What is the condition for maximum power transfer?"
+  },
+  {
+    "id": "q096",
+    "skill": "Network Theory",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "Explain the transient response of a series RLC circuit. What do underdamped, critically damped and overdamped mean and how does the damping ratio relate to R, L and C?"
+  },
+  {
+    "id": "q097",
+    "skill": "Power Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a linear regulator and a switching regulator? When would you use each?"
+  },
+  {
+    "id": "q098",
+    "skill": "Power Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "Explain how a buck converter works and how the output voltage depends on the duty cycle. What do the inductor and the capacitor do?"
+  },
+  {
+    "id": "q099",
+    "skill": "Power Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "A buck converter overheats and shows a lot of output ripple. How would you investigate? Discuss switching frequency, inductor selection, diode versus synchronous rectification and the thermal design."
+  },
+  {
+    "id": "q100",
+    "skill": "PCB Design",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is a PCB and what are its main layers? Why do we add decoupling capacitors close to IC power pins?"
+  },
+  {
+    "id": "q101",
+    "skill": "PCB Design",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "Explain good grounding practice on a mixed-signal PCB. Why is a continuous ground plane important?"
+  },
+  {
+    "id": "q102",
+    "skill": "PCB Design",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "You are routing a high-speed signal on a four-layer board. How do you handle impedance control, return paths, crosstalk and EMI?"
+  },
+  {
+    "id": "q103",
+    "skill": "Signals and Systems",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between continuous-time and discrete-time signals? Give one example of each."
+  },
+  {
+    "id": "q104",
+    "skill": "Signals and Systems",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "What does the Nyquist sampling theorem say? What happens if you sample below the Nyquist rate?"
+  },
+  {
+    "id": "q105",
+    "skill": "Signals and Systems",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "Explain how a Fourier transform helps you design a low-pass filter. How do you choose the cutoff frequency and filter order for a given noise problem?"
+  },
+  {
+    "id": "q106",
+    "skill": "Verilog",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between blocking (=) and non-blocking (<=) assignments in Verilog? When do you use each?"
+  },
+  {
+    "id": "q107",
+    "skill": "Verilog",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Write the Verilog structure for a 4-bit synchronous counter with an active-low asynchronous reset. What are the common mistakes that cause latches to be inferred?"
+  },
+  {
+    "id": "q108",
+    "skill": "Verilog",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "Explain the difference between synthesizable and non-synthesizable Verilog. How would you write a testbench with self-checking for a FIFO design?"
+  },
+  {
+    "id": "q109",
+    "skill": "Digital Design",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is a finite state machine? Explain the difference between a Moore and a Mealy machine."
+  },
+  {
+    "id": "q110",
+    "skill": "Digital Design",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "How would you design a sequence detector for the pattern 1011 as an FSM? Describe the states, transitions and the type of machine you choose."
+  },
+  {
+    "id": "q111",
+    "skill": "Digital Design",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "Your design fails timing at the target clock frequency. Explain the critical path, and list at least four techniques to fix it, such as pipelining, retiming and logic restructuring."
+  },
+  {
+    "id": "q112",
+    "skill": "CMOS and VLSI",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "Draw or describe a CMOS inverter. Why does it consume almost no static power?"
+  },
+  {
+    "id": "q113",
+    "skill": "CMOS and VLSI",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Explain the CMOS NAND gate and how the pull-up and pull-down networks are built. Why is a NAND gate preferred over a NOR gate?"
+  },
+  {
+    "id": "q114",
+    "skill": "CMOS and VLSI",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "What are short-channel effects, leakage power and body effect in modern CMOS? How do designers reduce dynamic and static power?"
+  },
+  {
+    "id": "q115",
+    "skill": "Computer Architecture",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What are the main stages of a classic five-stage processor pipeline?"
+  },
+  {
+    "id": "q116",
+    "skill": "Computer Architecture",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Explain data, control and structural hazards in a pipeline. How do forwarding and stalling resolve data hazards?"
+  },
+  {
+    "id": "q117",
+    "skill": "Computer Architecture",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "Explain how cache memory improves performance. Compare direct-mapped, set-associative and fully associative caches, and discuss the average memory access time formula."
+  },
+  {
+    "id": "q118",
+    "skill": "FPGA",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is an FPGA and how does it differ from an ASIC and a microcontroller?"
+  },
+  {
+    "id": "q119",
+    "skill": "FPGA",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Explain the basic building blocks of an FPGA: LUTs, flip-flops, block RAM and DSP slices. What is the typical FPGA design flow?"
+  },
+  {
+    "id": "q120",
+    "skill": "FPGA",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "A design that works in simulation fails on the FPGA board. Explain the possible causes, such as clock constraints, resets, clock-domain crossing and I/O timing, and how you would debug it."
+  },
+  {
+    "id": "q121",
+    "skill": "Case Study",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "A battery-powered sensor node is draining its battery in two days instead of two months. How would you find out why?"
+  },
+  {
+    "id": "q122",
+    "skill": "Case Study",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "Your microcontroller firmware randomly resets in the field, but never on your desk. How do you investigate it?"
+  },
+  {
+    "id": "q123",
+    "skill": "Case Study",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Design the firmware architecture for a smart-meter that must log data every minute, survive power cuts, and send readings over a low-power network. Cover power, storage, failure handling and updates."
+  },
+  {
+    "id": "q124",
+    "skill": "Case Study",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "A circuit works on the breadboard but the same design on a PCB gives noisy output. How would you start debugging?"
+  },
+  {
+    "id": "q125",
+    "skill": "Case Study",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "A power supply module passes bench tests but fails in the customer's environment because of overheating and EMI. How do you investigate and fix it?"
+  },
+  {
+    "id": "q126",
+    "skill": "Case Study",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "You must design a low-cost, battery-powered amplifier for a weak biomedical signal in a noisy environment. Walk through the stages, the noise sources and the trade-offs you would make."
+  },
+  {
+    "id": "q127",
+    "skill": "Case Study",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "A simple counter design synthesises with warnings about latches. How do you find and fix the problem?"
+  },
+  {
+    "id": "q128",
+    "skill": "Case Study",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Your FPGA design meets timing in one run and fails in the next with no code change. What do you suspect and how do you check?"
+  },
+  {
+    "id": "q129",
+    "skill": "Case Study",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "You are asked to design a small UART-based peripheral in RTL, from specification to verification. Describe the architecture, verification plan and sign-off checks you would use."
+  },
+  {
+    "id": "q130",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Tell me about a group project in college. What was your part, and how did the team finish it?"
+  },
+  {
+    "id": "q131",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Describe a time you helped a classmate or friend understand something difficult."
+  },
+  {
+    "id": "q132",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Tell me about something you learned on your own outside your syllabus. Why did you pick it?"
+  },
+  {
+    "id": "q133",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Tell me about a time you were close to missing a deadline in college. What did you do?"
+  },
+  {
+    "id": "q134",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Describe a time you made a mistake in a lab, exam or project. How did you fix it and what changed afterwards?"
+  },
+  {
+    "id": "q135",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Tell me about a time you took the lead in a club, event or team activity. What was the result?"
+  },
+  {
+    "id": "q136",
+    "skill": "Behavioral",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "Tell me about a time a project you worked on did not go as planned. What did you do and what did you learn?"
+  },
+  {
+    "id": "q137",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "What would you do if you did not understand a task your senior or teacher gave you?"
+  },
+  {
+    "id": "q138",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "What would you do if you were stuck on a problem and nobody was available to help?"
+  },
+  {
+    "id": "q139",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "What would you do if a team member in your project stopped responding a few days before the submission?"
+  },
+  {
+    "id": "q140",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "What would you do if you were offered two internships that started on the same dates?"
+  },
+  {
+    "id": "q141",
+    "skill": "Situational",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "What would you do if you found a serious mistake in work your team had already submitted?"
+  },
+  {
+    "id": "q142",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Tell me about yourself: your studies, projects and what you want to do next."
+  },
+  {
+    "id": "q143",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "Why did you choose your branch or course, and what do you enjoy most about it?"
+  },
+  {
+    "id": "q144",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "What are your strengths, and what is one thing you are working to improve? Give an example."
+  },
+  {
+    "id": "q145",
+    "skill": "General",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "Where do you see yourself in the next three years, and what are you doing now to get there?"
+  },
+  {
+    "id": "q147",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "What are the main components of a power system from generation to consumption, and why is power transmitted at high voltage?"
+  },
+  {
+    "id": "q148",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "Why do we use three-phase rather than single-phase supply for bulk power transmission and industrial loads?"
+  },
+  {
+    "id": "q149",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is power factor, and why do utilities penalise a low power factor?"
+  },
+  {
+    "id": "q150",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "A long transmission line shows a rising voltage at the receiving end under light load. What causes this, and how can it be controlled?"
+  },
+  {
+    "id": "q151",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "How does a load flow study help a planning engineer, and what are the different bus types you would define in it?"
+  },
+  {
+    "id": "q152",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "Your plant's power factor has dropped to 0.8 lagging. How would you decide the capacitor bank rating and where to install it?"
+  },
+  {
+    "id": "q153",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "Explain how a sudden loss of a large generator affects system frequency, and what mechanisms act to stabilise the grid in the first few seconds."
+  },
+  {
+    "id": "q154",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "A feeder carrying a lot of rooftop solar sees overvoltage at midday. What are the underlying reasons and what mitigation options would you evaluate?"
+  },
+  {
+    "id": "q155",
+    "skill": "Power Systems",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "When designing a 33/11 kV substation, how would you decide between a single bus and a double bus arrangement, considering reliability and cost?"
+  },
+  {
+    "id": "q156",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "How does a transformer work, and why can it not work on DC supply?"
+  },
+  {
+    "id": "q157",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "Explain the working principle of a three-phase induction motor and what is meant by slip."
+  },
+  {
+    "id": "q158",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is back EMF in a DC motor, and how does it regulate the armature current?"
+  },
+  {
+    "id": "q159",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "A transformer is rated in kVA, not kW. Why is that, and what are its main losses?"
+  },
+  {
+    "id": "q160",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "An induction motor draws very high current at start. Why does this happen, and what starting methods would you choose for a 50 kW motor?"
+  },
+  {
+    "id": "q161",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "How would you choose between a synchronous motor and an induction motor for a large constant-speed compressor drive?"
+  },
+  {
+    "id": "q162",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "Two transformers need to be run in parallel. What conditions must be satisfied, and what happens if the impedance percentages differ?"
+  },
+  {
+    "id": "q163",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "A 3-phase induction motor trips on overload soon after being installed, yet the load seems normal. What could be the causes you would check, electrical and mechanical?"
+  },
+  {
+    "id": "q164",
+    "skill": "Electrical Machines",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "Explain how a motor's efficiency and temperature rise are linked to insulation class, and what happens when a motor runs on a distorted or unbalanced supply."
+  },
+  {
+    "id": "q165",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the purpose of a circuit breaker, and how does it differ from a simple switch or fuse?"
+  },
+  {
+    "id": "q166",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "Why is an arc formed when a breaker opens, and what techniques are used to extinguish it?"
+  },
+  {
+    "id": "q167",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the role of a current transformer and a potential transformer in a protection scheme?"
+  },
+  {
+    "id": "q168",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "Explain what protection coordination or discrimination means, and why it matters in a distribution network."
+  },
+  {
+    "id": "q169",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "Why is differential protection used for transformers, and what false-trip risks like inrush current does it have to handle?"
+  },
+  {
+    "id": "q170",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "How does an earth fault differ from a short circuit, and how would the earthing method of a system, solid or resistance, change your protection settings?"
+  },
+  {
+    "id": "q171",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "You are setting an overcurrent relay with time grading between an incoming and an outgoing feeder. How do you choose the pickup and time multiplier, and what margin do you keep?"
+  },
+  {
+    "id": "q172",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "A CT secondary was accidentally left open on a live circuit. What happens and why is it dangerous?"
+  },
+  {
+    "id": "q173",
+    "skill": "Protection and Switchgear",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "A breaker failed to trip during a downstream fault and the upstream breaker cleared it instead. How would you investigate the root cause and prevent a repeat?"
+  },
+  {
+    "id": "q174",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between open-loop and closed-loop control, and why is feedback useful?"
+  },
+  {
+    "id": "q175",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What do the P, I and D terms in a PID controller each do?"
+  },
+  {
+    "id": "q176",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What is a transfer function, and what do its poles tell you about a system?"
+  },
+  {
+    "id": "q177",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "A system's output oscillates heavily after a step change. What does this say about damping, and how would you reduce the overshoot?"
+  },
+  {
+    "id": "q178",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "How would you tune a PID loop for a temperature process with a long delay, and why is the derivative term often kept small there?"
+  },
+  {
+    "id": "q179",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "Explain gain margin and phase margin in plain terms and why a control engineer cares about them."
+  },
+  {
+    "id": "q180",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "What is integrator windup, and how would you prevent it in a PID controller driving an actuator that saturates?"
+  },
+  {
+    "id": "q181",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "Your digital controller works well in simulation but becomes unstable on hardware. What factors such as sampling time, delay and noise would you examine?"
+  },
+  {
+    "id": "q182",
+    "skill": "Control Systems",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "For a motor speed loop, would you choose cascaded control with an inner current loop or a single speed loop, and what are the trade-offs in bandwidth and stability?"
+  },
+  {
+    "id": "q183",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What is a PLC, and why is it preferred over relay logic in industrial automation?"
+  },
+  {
+    "id": "q184",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "Name the main PLC programming languages from IEC 61131-3 and when you would prefer ladder logic."
+  },
+  {
+    "id": "q185",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What is SCADA, and how does it differ from a PLC or an HMI?"
+  },
+  {
+    "id": "q186",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "Explain the PLC scan cycle, and why the order and length of the scan matters for a fast input."
+  },
+  {
+    "id": "q187",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "How would you implement a start-stop motor control with latching and an emergency stop in ladder logic, and how is the E-stop wired for safety?"
+  },
+  {
+    "id": "q188",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "Compare Modbus RTU, Modbus TCP and Profibus or Profinet for connecting field devices to a PLC. When would you pick each?"
+  },
+  {
+    "id": "q189",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "An analog 4-20 mA level signal reads zero on the PLC input card. How would you troubleshoot it, and why is 4 mA chosen as the live zero?"
+  },
+  {
+    "id": "q190",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "You must design alarm handling for a SCADA system on a water treatment plant. How do you prevent alarm floods and make sure operators see the critical ones?"
+  },
+  {
+    "id": "q191",
+    "skill": "PLC and SCADA",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "A PLC-controlled conveyor line occasionally stops with no fault shown. How would you diagnose an intermittent issue like this, covering the program, wiring and network?"
+  },
+  {
+    "id": "q192",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What is a variable frequency drive, and why is it used to control an AC induction motor?"
+  },
+  {
+    "id": "q193",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "Why do we change voltage along with frequency in a V/f drive?"
+  },
+  {
+    "id": "q194",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a soft starter and a VFD?"
+  },
+  {
+    "id": "q195",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "What is regenerative braking in a drive, and when would you use a braking resistor instead?"
+  },
+  {
+    "id": "q196",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "A VFD-driven pump runs at 70% speed. Roughly how does power consumption change, and why does that save energy?"
+  },
+  {
+    "id": "q197",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "Compare V/f scalar control with vector control for a drive. When is the extra complexity justified?"
+  },
+  {
+    "id": "q198",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "A VFD keeps tripping on overcurrent during acceleration. What parameters and mechanical factors would you check?"
+  },
+  {
+    "id": "q199",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "Motors fed by long cables from a VFD sometimes fail early with bearing or insulation damage. What causes this and how do you mitigate it?"
+  },
+  {
+    "id": "q200",
+    "skill": "Industrial Drives",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "How would you size a drive and motor for a high-inertia fan that must reach speed in 30 seconds, considering torque, current and thermal limits?"
+  },
+  {
+    "id": "q201",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is a factor of safety, and why do we not simply design with the smallest possible one?"
+  },
+  {
+    "id": "q202",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between static and fatigue loading, and why can a part fail below its yield strength under repeated loads?"
+  },
+  {
+    "id": "q203",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "Why are keys and splines used on shafts, and how do they differ?"
+  },
+  {
+    "id": "q204",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "How do you decide between a bolted joint and a welded joint for a structure that will be serviced regularly?"
+  },
+  {
+    "id": "q205",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "How would you select a bearing, ball or roller, for a shaft carrying both radial and axial loads?"
+  },
+  {
+    "id": "q206",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "Explain stress concentration and how you reduce it in a stepped shaft design."
+  },
+  {
+    "id": "q207",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "You are designing a gear drive for a conveyor and need a 10:1 reduction. Would you use a single stage, multiple stages or a worm gear, and what are the efficiency and self-locking implications?"
+  },
+  {
+    "id": "q208",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "A shaft in your design failed at a shoulder fillet after six months. How would you analyse the failure and change the design?"
+  },
+  {
+    "id": "q209",
+    "skill": "Machine Design",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "A bolted joint in a vibrating machine keeps loosening. How does preload relate to the problem and what measures would you take?"
+  },
+  {
+    "id": "q210",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a parametric solid model and a 2D drawing, and why is 3D modelling widely used?"
+  },
+  {
+    "id": "q211",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What does GD&T stand for, and why is it used instead of only plus-minus tolerances?"
+  },
+  {
+    "id": "q212",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "Explain what a datum is and why a datum reference frame is needed."
+  },
+  {
+    "id": "q213",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "What is the difference between flatness and parallelism, and when would you specify each?"
+  },
+  {
+    "id": "q214",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "What does Maximum Material Condition mean, and what benefit does it bring to a hole-and-pin assembly?"
+  },
+  {
+    "id": "q215",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "How would you decide between a clearance, transition and interference fit for a bearing seat, and how does ISO limits and fits notation express it?"
+  },
+  {
+    "id": "q216",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "Describe how you would build a parametric CAD model so that design changes do not break the features or the assembly."
+  },
+  {
+    "id": "q217",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "A mating part is within the drawing's size tolerance but does not assemble. How could GD&T or tolerance stack-up explain this?"
+  },
+  {
+    "id": "q218",
+    "skill": "CAD and GD&T",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "You have to assign tolerances to five parts in a stack so that the final gap stays within 0.2 mm. How would you compare worst-case with statistical stack-up, and which would you choose?"
+  },
+  {
+    "id": "q219",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between stress and strain, and what does Young's modulus tell you?"
+  },
+  {
+    "id": "q220",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What are the yield strength and ultimate tensile strength, and what does the stress-strain curve show about ductile and brittle materials?"
+  },
+  {
+    "id": "q221",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "What is a bending moment and shear force diagram, and why do we draw them for a beam?"
+  },
+  {
+    "id": "q222",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "Why is an I-section preferred for beams over a solid rectangular section of the same area?"
+  },
+  {
+    "id": "q223",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "Explain Euler buckling. What factors decide whether a column fails by buckling or by crushing?"
+  },
+  {
+    "id": "q224",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "A shaft is subjected to both bending and torsion. How do you combine them to check for failure, and which theory would you apply for a ductile material?"
+  },
+  {
+    "id": "q225",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "What is the significance of Mohr's circle, and how do you use it to find principal stresses at a point?"
+  },
+  {
+    "id": "q226",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "A thin-walled pressure vessel is specified with a certain wall thickness. Why does hoop stress govern over longitudinal stress, and how would a weld seam or a nozzle cut-out change your design?"
+  },
+  {
+    "id": "q227",
+    "skill": "Strength of Materials",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "A cantilever bracket deflects more than allowed but its stress is well within limits. What design changes would you consider, and why is stiffness a separate check from strength?"
+  },
+  {
+    "id": "q228",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What are the main differences between casting, forging and machining, and when would you choose each?"
+  },
+  {
+    "id": "q229",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between turning and milling operations?"
+  },
+  {
+    "id": "q230",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What is the purpose of heat treatment such as annealing and hardening on steel parts?"
+  },
+  {
+    "id": "q231",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "How does CNC machining differ from conventional machining, and what are its advantages for batch production?"
+  },
+  {
+    "id": "q232",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "Why do parts made by casting often need allowances such as draft and shrinkage, and how do these affect pattern design?"
+  },
+  {
+    "id": "q233",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "A machined part shows poor surface finish and chatter. What process parameters and set-up factors would you check?"
+  },
+  {
+    "id": "q234",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "How would you choose between welding processes like MIG, TIG and arc welding for thin stainless steel sheet versus thick mild steel plate?"
+  },
+  {
+    "id": "q235",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "Explain how you would decide between injection moulding and 3D printing for a plastic part, considering volume, cost and tolerances."
+  },
+  {
+    "id": "q236",
+    "skill": "Manufacturing Processes",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "A batch of forged components shows cracks near the flash line after heat treatment. How would you trace the cause across the forging and quenching steps?"
+  },
+  {
+    "id": "q237",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between quality control and quality assurance?"
+  },
+  {
+    "id": "q238",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What are the seven wastes in Lean manufacturing, and can you give an example of one on a shop floor?"
+  },
+  {
+    "id": "q239",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What is a control chart, and how does it help you spot process problems?"
+  },
+  {
+    "id": "q240",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "Explain 5S and how it helps on the shop floor."
+  },
+  {
+    "id": "q241",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "What is the difference between Cp and Cpk, and what does a Cpk of 1.33 mean?"
+  },
+  {
+    "id": "q242",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "How would you use the 5 Whys and a fishbone diagram to find the root cause of a rising rejection rate in a machining cell?"
+  },
+  {
+    "id": "q243",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "Explain what Kanban does in a pull system, and how it differs from pushing production to a forecast."
+  },
+  {
+    "id": "q244",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "A customer complains about a defective batch that passed your final inspection. How do you contain the problem, find the root cause and prevent escape in future?"
+  },
+  {
+    "id": "q245",
+    "skill": "Quality and Lean",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "Your line has a bottleneck station, but management wants to buy more machines everywhere. How would you use takt time and value stream mapping to argue for a better approach?"
+  },
+  {
+    "id": "q246",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What are the three modes of heat transfer, with a real example of each in a factory?"
+  },
+  {
+    "id": "q247",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "State the first and second laws of thermodynamics in simple words and give an example of each."
+  },
+  {
+    "id": "q248",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a heat engine and a refrigerator, and what is meant by COP?"
+  },
+  {
+    "id": "q249",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "Why does a Rankine cycle in a thermal power plant use superheated steam and a condenser?"
+  },
+  {
+    "id": "q250",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "How does insulation reduce heat loss from a steam pipe, and what is the idea of critical radius of insulation?"
+  },
+  {
+    "id": "q251",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "A shell and tube heat exchanger is underperforming. What could cause it, and what would you inspect or measure?"
+  },
+  {
+    "id": "q252",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "Compare parallel-flow and counter-flow heat exchangers. Why is counter-flow usually more effective?"
+  },
+  {
+    "id": "q253",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "A boiler's efficiency has dropped over the year. What losses would you quantify and what practical measures would you take to recover efficiency?"
+  },
+  {
+    "id": "q254",
+    "skill": "Thermal Engineering",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "A factory wants to cut energy cost of a process that uses compressed air and steam. Where would you look for waste heat recovery and energy savings, and how would you justify the investment?"
+  },
+  {
+    "id": "q255",
+    "skill": "Case Study",
+    "role": "Electrical Design Engineer",
+    "difficulty": "easy",
+    "text": "A small factory's electricity bill has a large penalty for low power factor. How would you start investigating and what would you suggest?"
+  },
+  {
+    "id": "q256",
+    "skill": "Case Study",
+    "role": "Electrical Design Engineer",
+    "difficulty": "medium",
+    "text": "A newly commissioned distribution transformer is running hot and its oil temperature alarm keeps tripping. How would you reason through it?"
+  },
+  {
+    "id": "q257",
+    "skill": "Case Study",
+    "role": "Electrical Design Engineer",
+    "difficulty": "hard",
+    "text": "A hospital wants a new electrical supply design for its operation theatres that must never lose power. How would you plan the supply, backup and protection?"
+  },
+  {
+    "id": "q258",
+    "skill": "Case Study",
+    "role": "Control & Automation Engineer",
+    "difficulty": "easy",
+    "text": "A conveyor line's PLC keeps stopping the line at random times, and the operators are frustrated. How would you begin troubleshooting?"
+  },
+  {
+    "id": "q259",
+    "skill": "Case Study",
+    "role": "Control & Automation Engineer",
+    "difficulty": "medium",
+    "text": "A water tank level control loop swings up and down continuously after a new valve was installed. How would you diagnose and fix it?"
+  },
+  {
+    "id": "q260",
+    "skill": "Case Study",
+    "role": "Control & Automation Engineer",
+    "difficulty": "hard",
+    "text": "A factory wants to modernise an old relay-based packaging line with PLC, drives and SCADA while only allowing two days of shutdown. How would you plan it?"
+  },
+  {
+    "id": "q261",
+    "skill": "Case Study",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "easy",
+    "text": "A customer reports that a bracket you designed has bent in use. How would you figure out what went wrong?"
+  },
+  {
+    "id": "q262",
+    "skill": "Case Study",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "medium",
+    "text": "Your gearbox prototype runs noisily and gets hot after an hour of testing. How would you investigate the causes and what changes would you consider?"
+  },
+  {
+    "id": "q263",
+    "skill": "Case Study",
+    "role": "Mechanical Design Engineer",
+    "difficulty": "hard",
+    "text": "You are asked to reduce the weight of a machine frame by 20% without losing stiffness or raising cost much. How would you approach it?"
+  },
+  {
+    "id": "q264",
+    "skill": "Case Study",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "easy",
+    "text": "Rejection of a turned component has jumped from 2% to 8% this week. How would you start finding the cause?"
+  },
+  {
+    "id": "q265",
+    "skill": "Case Study",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "medium",
+    "text": "Your assembly line is missing its daily target by 15%, though all machines appear to be running. How would you find the real constraint and improve output?"
+  },
+  {
+    "id": "q266",
+    "skill": "Case Study",
+    "role": "Production / Manufacturing Engineer",
+    "difficulty": "hard",
+    "text": "You must set up a new production line for a product, planning layout, process, quality checks and energy use, with a tight budget. How would you go about it?"
+  },
+  {
+    "id": "q267",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a statically determinate and a statically indeterminate structure, and why does it matter when you analyse a beam?"
+  },
+  {
+    "id": "q268",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "Explain what a bending moment diagram tells you and why the location of maximum moment matters for design."
+  },
+  {
+    "id": "q269",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "What is an influence line, and what does the ordinate at a point actually represent?"
+  },
+  {
+    "id": "q270",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "You have analysed a continuous beam by moment distribution. How would you sanity-check the final support moments without running software?"
+  },
+  {
+    "id": "q271",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "Two portal frames carry the same load, one with pinned bases and one with fixed bases. How do sway, moments and foundation demands differ, and when would you choose each?"
+  },
+  {
+    "id": "q272",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "In an indeterminate frame, how does member stiffness decide how load is shared, and what happens to the force distribution if you increase one column's section?"
+  },
+  {
+    "id": "q273",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "A simply supported beam is retrofitted with an extra intermediate support. How do the moments, shear and deflection change, and what new risks could appear at that support?"
+  },
+  {
+    "id": "q274",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "How would you decide whether P-delta effects must be considered in a tall slender frame, and what would you do if they are significant?"
+  },
+  {
+    "id": "q275",
+    "skill": "Structural Analysis",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "A truss analysed as pin-jointed performs fine on paper, but the built truss has stiff welded joints and cracking near a gusset plate. How would you explain the difference and investigate the cause?"
+  },
+  {
+    "id": "q276",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "Why is steel provided in the tension zone of a reinforced concrete beam, and why is concrete still needed?"
+  },
+  {
+    "id": "q277",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between working stress and limit state design, and which does IS 456 primarily follow?"
+  },
+  {
+    "id": "q278",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "What is the purpose of cover to reinforcement, and what factors decide the cover you specify?"
+  },
+  {
+    "id": "q279",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "Explain under-reinforced, balanced and over-reinforced beam sections. Why does IS 456 want us to design under-reinforced sections?"
+  },
+  {
+    "id": "q280",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "A slab spans 4 m by 6 m and is supported on all four sides. How do you decide whether to design it as one-way or two-way, and how does the reinforcement layout change?"
+  },
+  {
+    "id": "q281",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "A beam is failing the deflection check in your design. What options do you have to fix it, and which would you try first and why?"
+  },
+  {
+    "id": "q282",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "A short column in a building is subjected to a large axial load and a moment. Explain how you would check its design and why minimum eccentricity and confinement by ties matter."
+  },
+  {
+    "id": "q283",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "A ground-floor column of an existing building must carry an additional floor. How would you assess whether it can be strengthened, and what failure modes worry you most?"
+  },
+  {
+    "id": "q284",
+    "skill": "RCC Design",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "Explain why shear failure is considered more dangerous than flexural failure in RC beams, and how detailing of stirrups and anchorage reflects that in design."
+  },
+  {
+    "id": "q285",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "What types of input data do you need before building a model in STAAD.Pro or ETABS, and why must units and sign conventions be consistent?"
+  },
+  {
+    "id": "q286",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "In a building model, what is a rigid diaphragm assumption, and why is it commonly used for floor slabs?"
+  },
+  {
+    "id": "q287",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "Why do we need to apply load combinations in software rather than just running dead and live load separately?"
+  },
+  {
+    "id": "q288",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "The ETABS base reactions do not match your hand-calculated total gravity load. What would you check, and in what order?"
+  },
+  {
+    "id": "q289",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "A STAAD model gives a warning about instability or a singular matrix. What are common causes, and how would you track down the offending joint or member?"
+  },
+  {
+    "id": "q290",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "You are modelling a flat slab in SAFE. What modelling choices, such as mesh size and column stiffness, affect the punching shear and moment results, and how would you check them?"
+  },
+  {
+    "id": "q291",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "How would you decide between modelling beams as frame elements and slab as shell elements versus treating the slab load as simple area load, and what accuracy do you gain or lose?"
+  },
+  {
+    "id": "q292",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "Your model's first mode period is far shorter than the empirical IS 1893 value. What does this suggest about your modelling, and how would you correct or justify it?"
+  },
+  {
+    "id": "q293",
+    "skill": "Structural Software",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "A junior colleague accepts software design output of steel areas directly for drawings. What systematic checks would you insist on before it reaches the AutoCAD detailing stage?"
+  },
+  {
+    "id": "q294",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What is a critical path in a project schedule, and why does a site engineer need to know it?"
+  },
+  {
+    "id": "q295",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a bar chart and a CPM network, and when would you use each on a site?"
+  },
+  {
+    "id": "q296",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What are the main things you check before approving a concrete pour, and why do they matter?"
+  },
+  {
+    "id": "q297",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "Your material supply is delayed and the slab casting date is at risk. How would you respond without compromising quality?"
+  },
+  {
+    "id": "q298",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "How do you track and control cost and progress on a site, and what would you do if actual progress is 15% behind plan?"
+  },
+  {
+    "id": "q299",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "Two subcontractors need the same working area on the same day. How do you resolve it, and how do you prevent such clashes later?"
+  },
+  {
+    "id": "q300",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "A cube test report for a cast slab shows low 7-day strength. What do you do on site immediately, and how do you decide whether the slab is acceptable?"
+  },
+  {
+    "id": "q301",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "You are asked to speed up a project by 20% by crashing activities. How do you decide which activities to crash, and what are the risks to cost, quality and safety?"
+  },
+  {
+    "id": "q302",
+    "skill": "Construction Management",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "A serious accident occurs on your site during formwork removal. How do you handle the immediate response, the investigation and the changes you would make to prevent recurrence?"
+  },
+  {
+    "id": "q303",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What is the principle of levelling, and what is the difference between a backsight and a foresight?"
+  },
+  {
+    "id": "q304",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "Why do we use a total station instead of a theodolite and tape on modern sites?"
+  },
+  {
+    "id": "q305",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What is a benchmark, and why must every level on a site be tied back to one?"
+  },
+  {
+    "id": "q306",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "Your levelling loop does not close and the misclosure is larger than permissible. What could have gone wrong and how would you correct it?"
+  },
+  {
+    "id": "q307",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "How would you set out the centre lines of columns for a multi-storey building, and how do you check that the grid is square?"
+  },
+  {
+    "id": "q308",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "What is the difference between a random and a systematic error in surveying, and how can you reduce the effect of each in field readings?"
+  },
+  {
+    "id": "q309",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "You are transferring levels to the 15th floor of a building. What methods can you use, and what errors would you watch out for?"
+  },
+  {
+    "id": "q310",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "A boundary pillar at the edge of your plot appears displaced after neighbouring construction. How would you verify and re-establish the correct position using survey data?"
+  },
+  {
+    "id": "q311",
+    "skill": "Surveying",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "Your total station set-up over a control point shows a persistent small error in distances that grows with length. What possible instrument or atmospheric causes would you investigate?"
+  },
+  {
+    "id": "q312",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What are Atterberg limits, and what do they tell you about a soil?"
+  },
+  {
+    "id": "q313",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between bearing capacity and settlement, and why do we check both for a foundation?"
+  },
+  {
+    "id": "q314",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "Why is the standard penetration test done, and what does the N-value help you decide?"
+  },
+  {
+    "id": "q315",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "How does the water table affect the bearing capacity and excavation stability of a site, and how would you handle it during construction?"
+  },
+  {
+    "id": "q316",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "When would you choose a raft foundation or pile foundation instead of isolated footings, and what site conditions point to each?"
+  },
+  {
+    "id": "q317",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "Explain how you would decide the type and spacing of shoring for a deep excavation next to an existing building."
+  },
+  {
+    "id": "q318",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "During excavation you find soft clay where the soil report showed medium stiff soil. How do you proceed technically and contractually?"
+  },
+  {
+    "id": "q319",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "A building on clayey soil is showing differential settlement within a year of completion. What causes would you investigate, and what remedial options exist?"
+  },
+  {
+    "id": "q320",
+    "skill": "Geotechnical Engineering",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "How would you assess liquefaction potential at a site in a seismic zone, and what ground improvement or foundation measures could you use?"
+  },
+  {
+    "id": "q321",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What are the three modes of heat transfer, and where would you see each in a simple shell and tube heat exchanger?"
+  },
+  {
+    "id": "q322",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What does the Reynolds number tell you, and why does it matter for heat transfer coefficient calculations?"
+  },
+  {
+    "id": "q323",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "Why is a counter-current heat exchanger usually more efficient than a co-current one?"
+  },
+  {
+    "id": "q324",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "What is fouling in a heat exchanger, and how does it show up in plant operating data?"
+  },
+  {
+    "id": "q325",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "A shell and tube exchanger is not reaching its outlet temperature. How would you decide whether the cause is fouling, flow rate changes or a fluid property change?"
+  },
+  {
+    "id": "q326",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "In a distillation column, how does the mass transfer driving force relate to the number of stages, and what happens to separation if the reflux ratio is reduced?"
+  },
+  {
+    "id": "q327",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "Why might you add fins to a surface, and when does adding fins stop being beneficial?"
+  },
+  {
+    "id": "q328",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "You must cool a viscous fluid using cooling water. How would you choose which fluid goes on the shell side and which on the tube side, and what trade-offs do you consider?"
+  },
+  {
+    "id": "q329",
+    "skill": "Heat and Mass Transfer",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "An absorber removing a solute from gas starts performing poorly after a throughput increase. Explain the possible mass-transfer and hydraulic reasons, including flooding and channelling."
+  },
+  {
+    "id": "q330",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What is a feedback control loop, and what are its basic components in a process plant?"
+  },
+  {
+    "id": "q331",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "Explain what the P, I and D actions in a PID controller each do."
+  },
+  {
+    "id": "q332",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a control valve that is air-to-open and air-to-close, and how do you decide which to use?"
+  },
+  {
+    "id": "q333",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "A temperature loop oscillates continuously. What are the likely causes, and how would you change the controller settings or hardware to fix it?"
+  },
+  {
+    "id": "q334",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "When would you use cascade control instead of a single feedback loop, and can you give a process example?"
+  },
+  {
+    "id": "q335",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "What is integral windup, and in which situations in a plant does it occur?"
+  },
+  {
+    "id": "q336",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "How would you tune a PID loop on a process that has a long dead time, and what limitations does dead time impose?"
+  },
+  {
+    "id": "q337",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "A level control loop on a surge tank is tuned tightly and passes disturbances to downstream units. How would you reconsider the control objective and tuning?"
+  },
+  {
+    "id": "q338",
+    "skill": "Process Control",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "A flow control valve operates between 95 and 100 per cent open and the loop does not respond well. What does this say about the valve sizing, and what would you recommend?"
+  },
+  {
+    "id": "q339",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between conversion and yield, and why do we need both?"
+  },
+  {
+    "id": "q340",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What is the rate law of a reaction, and how does temperature affect the rate constant?"
+  },
+  {
+    "id": "q341",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "Compare a CSTR and a plug flow reactor for the same reaction. Which needs a larger volume for a given conversion and why?"
+  },
+  {
+    "id": "q342",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "Why do many industrial reactions need catalysts, and what practical issues like deactivation do you see in plants?"
+  },
+  {
+    "id": "q343",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "An exothermic reaction in a CSTR is showing multiple steady states. Explain why this happens and how you would operate safely."
+  },
+  {
+    "id": "q344",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "How would you decide between running a reaction in batch versus continuous mode for a small-volume, high-value product?"
+  },
+  {
+    "id": "q345",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "Your reactor selectivity to the desired product drops after a feed change. What would you investigate and how would temperature and concentration changes affect selectivity?"
+  },
+  {
+    "id": "q346",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "A catalytic packed-bed reactor shows a rising pressure drop and falling conversion over months. What are the possible causes, and how would you diagnose and respond to each?"
+  },
+  {
+    "id": "q347",
+    "skill": "Reaction Engineering",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "Explain how you would scale up a lab reactor to pilot scale, and which parameters such as mixing and heat removal might not scale simply."
+  },
+  {
+    "id": "q348",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between hazard and risk, and why does it matter in a chemical plant?"
+  },
+  {
+    "id": "q349",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What does a pressure relief valve do, and why should it never be isolated while the equipment is in service?"
+  },
+  {
+    "id": "q350",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "What is HAZOP, and what kinds of questions does the team ask during the study?"
+  },
+  {
+    "id": "q351",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "Explain the fire triangle and how it guides the way we control ignition sources in a plant handling flammable liquids."
+  },
+  {
+    "id": "q352",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "A pressure transmitter on a reactor starts reading low and the operator wants to bypass the high pressure trip. How do you respond and why?"
+  },
+  {
+    "id": "q353",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "What is a layers of protection analysis in simple terms, and how does it help decide whether a safety instrumented function is needed?"
+  },
+  {
+    "id": "q354",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "Why is management of change important, and what could go wrong if a pump impeller is replaced by a larger one without a review?"
+  },
+  {
+    "id": "q355",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "After a near miss involving a tank overflow, how would you perform the root cause investigation and which engineering controls would you prefer to procedural ones?"
+  },
+  {
+    "id": "q356",
+    "skill": "Process Safety",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "Describe what could happen in a runaway reaction scenario, and how you would design the relief and emergency shutdown protection for it."
+  },
+  {
+    "id": "q357",
+    "skill": "Case Study",
+    "role": "Structural Engineer",
+    "difficulty": "easy",
+    "text": "A small residential building's beam shows hairline cracks near mid-span. How would you decide whether it is a structural concern?"
+  },
+  {
+    "id": "q358",
+    "skill": "Case Study",
+    "role": "Structural Engineer",
+    "difficulty": "medium",
+    "text": "A client wants to remove an internal wall in a two-storey RC building to create an open hall. How would you decide whether it is safe, and what would you check?"
+  },
+  {
+    "id": "q359",
+    "skill": "Case Study",
+    "role": "Structural Engineer",
+    "difficulty": "hard",
+    "text": "A five-storey school building is to be converted into a hospital with heavier equipment loads. How would you assess the existing structure and decide on strengthening versus rebuilding?"
+  },
+  {
+    "id": "q360",
+    "skill": "Case Study",
+    "role": "Site / Construction Engineer",
+    "difficulty": "easy",
+    "text": "The foundation excavation on your site fills with water after rain. What would you do immediately and what longer-term measures would you take?"
+  },
+  {
+    "id": "q361",
+    "skill": "Case Study",
+    "role": "Site / Construction Engineer",
+    "difficulty": "medium",
+    "text": "Concrete deliveries from the ready-mix plant are arriving late, causing cold joints in a column pour. How do you diagnose and manage this situation?"
+  },
+  {
+    "id": "q362",
+    "skill": "Case Study",
+    "role": "Site / Construction Engineer",
+    "difficulty": "hard",
+    "text": "A bridge project's pile load test shows settlement more than the specified limit on two of twenty piles. How would you analyse the situation and decide what to do about cost, schedule and safety?"
+  },
+  {
+    "id": "q363",
+    "skill": "Case Study",
+    "role": "Process Engineer",
+    "difficulty": "easy",
+    "text": "A heat exchanger's outlet temperature has gradually drifted over months. How would you figure out what has changed?"
+  },
+  {
+    "id": "q364",
+    "skill": "Case Study",
+    "role": "Process Engineer",
+    "difficulty": "medium",
+    "text": "A distillation column's product purity has dropped after a feed rate increase. How would you troubleshoot and what are your options?"
+  },
+  {
+    "id": "q365",
+    "skill": "Case Study",
+    "role": "Process Engineer",
+    "difficulty": "hard",
+    "text": "A new reactor has a high-temperature alarm trip repeatedly during startup, and the team wants to raise the alarm setpoint. How do you evaluate this and what do you recommend?"
+  },
+  {
+    "id": "q366",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "What is the role of a business analyst, and how is it different from a project manager?"
+  },
+  {
+    "id": "q367",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "Why do we gather requirements before building anything, and what can go wrong if we skip it?"
+  },
+  {
+    "id": "q368",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "What is a user story, and why do we write acceptance criteria alongside it?"
+  },
+  {
+    "id": "q369",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "Two stakeholders give you conflicting requirements for the same feature. How would you resolve it?"
+  },
+  {
+    "id": "q370",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "How would you prioritise a backlog of twenty requests when the team can only deliver five this quarter?"
+  },
+  {
+    "id": "q371",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "You are asked to map an as-is process before proposing improvements. How would you do it, and how do you find the real bottleneck?"
+  },
+  {
+    "id": "q372",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "Midway through a project the sponsor adds a major requirement without extending the deadline or budget. How do you handle it?"
+  },
+  {
+    "id": "q373",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "A feature you specified was delivered exactly as written, yet users hate it. Where did the analysis fail, and what would you do now?"
+  },
+  {
+    "id": "q374",
+    "skill": "Business Analysis",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "You must justify a 50 lakh rupee process-automation project to a sceptical CFO with limited data. How would you build the business case?"
+  },
+  {
+    "id": "q375",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between primary and secondary market research, and when would you use each?"
+  },
+  {
+    "id": "q376",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "Why do we segment a market instead of treating all customers the same?"
+  },
+  {
+    "id": "q377",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between qualitative and quantitative research? Give an example of each."
+  },
+  {
+    "id": "q378",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "You are asked to estimate the market size for a new cold-pressed juice brand in Bengaluru. How would you approach it?"
+  },
+  {
+    "id": "q379",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "How would you design a short survey to find out why customers prefer a competitor, and what biases would you guard against?"
+  },
+  {
+    "id": "q380",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "How would you do a competitor analysis for a fintech start-up entering UPI-based lending, and what would you actually deliver?"
+  },
+  {
+    "id": "q381",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "Your survey says 70% of people would buy the product, but early sales are far lower. How do you explain and use that gap?"
+  },
+  {
+    "id": "q382",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "Two research sources give very different market-size numbers and your deadline is tomorrow. What do you present to leadership?"
+  },
+  {
+    "id": "q383",
+    "skill": "Market Research",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "A client wants research that proves their pet idea is right. How do you handle the pressure while staying credible?"
+  },
+  {
+    "id": "q384",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "What is the difference between SEO and SEM, and when would a business choose one over the other?"
+  },
+  {
+    "id": "q385",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "What do CTR and conversion rate tell you, and why do we look at both?"
+  },
+  {
+    "id": "q386",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "Why is a content calendar useful, and how would you plan one for a new brand on Instagram?"
+  },
+  {
+    "id": "q387",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "You have a Rs 1 lakh monthly budget. How would you split it across Google Ads, Meta Ads and email, and how would you adjust after the first month?"
+  },
+  {
+    "id": "q388",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "Your ad gets many clicks but almost no purchases. How would you diagnose the problem?"
+  },
+  {
+    "id": "q389",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "How would you set up an A/B test for an email subject line, and how do you decide when the result is trustworthy?"
+  },
+  {
+    "id": "q390",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "Leadership wants to cut brand spend and move everything to performance marketing. What is your view and how would you argue it?"
+  },
+  {
+    "id": "q391",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "Last-click attribution shows Google Search driving most sales, but you suspect social is doing the groundwork. How would you test that?"
+  },
+  {
+    "id": "q392",
+    "skill": "Digital Marketing",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "A post from your brand goes viral for the wrong reasons overnight. What do you do in the first few hours?"
+  },
+  {
+    "id": "q393",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "What is a CRM system, and how does it help a sales team?"
+  },
+  {
+    "id": "q394",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "Can you explain the sales funnel, and why do leads drop off at each stage?"
+  },
+  {
+    "id": "q395",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "What is the difference between a lead and an opportunity?"
+  },
+  {
+    "id": "q396",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "How would you score and prioritise leads so the sales team focuses on the ones most likely to buy?"
+  },
+  {
+    "id": "q397",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "Customer retention is dropping. How would you use CRM data to find at-risk customers and win them back?"
+  },
+  {
+    "id": "q398",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "Sales say the leads marketing sends are poor, while marketing says sales don't follow up. How would you resolve this?"
+  },
+  {
+    "id": "q399",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "A top salesperson refuses to update the CRM and says it wastes selling time. How do you handle it, given the data gaps it causes?"
+  },
+  {
+    "id": "q400",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "You can either acquire new customers or invest in upselling existing ones with the same budget. How do you decide?"
+  },
+  {
+    "id": "q401",
+    "skill": "Sales and CRM",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "Your CRM has years of duplicate and outdated records, and a big campaign is due in two weeks. What do you do?"
+  },
+  {
+    "id": "q402",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "Can you explain the accounting equation and why the balance sheet must always balance?"
+  },
+  {
+    "id": "q403",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between cash accounting and accrual accounting?"
+  },
+  {
+    "id": "q404",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "What is depreciation, and why do we charge it if no cash goes out?"
+  },
+  {
+    "id": "q405",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "Walk me through how a credit sale to a customer, then the later collection, flows through the three financial statements."
+  },
+  {
+    "id": "q406",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "How does the choice between FIFO and weighted-average inventory valuation affect profit when prices are rising?"
+  },
+  {
+    "id": "q407",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "A company shows a profit but is running out of cash. How can that happen, and what would you look at?"
+  },
+  {
+    "id": "q408",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "Management asks you to recognise a large order's revenue this quarter although delivery happens next quarter. How do you respond?"
+  },
+  {
+    "id": "q409",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "How would you decide whether a software development cost should be capitalised or expensed, and why does it matter?"
+  },
+  {
+    "id": "q410",
+    "skill": "Financial Accounting",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "During year-end close you find a Rs 20 lakh unexplained difference in the bank reconciliation. How do you proceed?"
+  },
+  {
+    "id": "q411",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "What does the current ratio tell you, and what are its limits?"
+  },
+  {
+    "id": "q412",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "What is working capital, and why does a growing business often need more of it?"
+  },
+  {
+    "id": "q413",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "Why is the time value of money important in valuation?"
+  },
+  {
+    "id": "q414",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "How would you value a stable, profitable company using a simple DCF, and which assumptions matter most?"
+  },
+  {
+    "id": "q415",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "Your budget for the year is 15% off by the end of Q2. How do you do a variance analysis and what do you report?"
+  },
+  {
+    "id": "q416",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "A company's debtor days have gone from 45 to 70 over a year. What could be the causes and what would you recommend?"
+  },
+  {
+    "id": "q417",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "Two companies in the same industry have very different P/E multiples. How would you decide which one is actually cheaper?"
+  },
+  {
+    "id": "q418",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "Management wants to cut working capital by stretching supplier payments. What are the benefits and the hidden risks?"
+  },
+  {
+    "id": "q419",
+    "skill": "Financial Analysis",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "ROE looks excellent for a company, but you suspect it is misleading. How would you investigate using the DuPont breakdown?"
+  },
+  {
+    "id": "q420",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "What are the main stages of the recruitment process, from requisition to joining?"
+  },
+  {
+    "id": "q421",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "What is the difference between sourcing and screening, and why does each matter?"
+  },
+  {
+    "id": "q422",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "Why is a structured interview better than an unstructured conversation?"
+  },
+  {
+    "id": "q423",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "Many candidates accept offers but do not join. How would you find the reasons and reduce the drop-off?"
+  },
+  {
+    "id": "q424",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "A hiring manager wants a role filled in a week while your pipeline is empty. How do you manage this?"
+  },
+  {
+    "id": "q425",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "How would you measure whether your recruitment process is working, and which metrics would you track?"
+  },
+  {
+    "id": "q426",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "A candidate is brilliant technically but clearly a poor cultural fit, and the manager is pushing to hire. What do you do?"
+  },
+  {
+    "id": "q427",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "You discover your shortlists for a role are consistently lacking diversity. How would you investigate and fix it without lowering the bar?"
+  },
+  {
+    "id": "q428",
+    "skill": "Recruitment",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "A candidate has two competing offers and asks you to match a salary that breaks your internal pay band. How do you handle it?"
+  },
+  {
+    "id": "q429",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "What is Provident Fund in India, and what are the employee and employer contribution rates?"
+  },
+  {
+    "id": "q430",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "Who is eligible for gratuity, and what is the basic idea behind it?"
+  },
+  {
+    "id": "q431",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "What is the POSH Act, and why must every organisation have an Internal Committee?"
+  },
+  {
+    "id": "q432",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "How would you explain the ESI scheme to a new employee, and who is covered under it?"
+  },
+  {
+    "id": "q433",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "How would you design a fair appraisal cycle for a company of 300 employees, and how do you reduce rating bias?"
+  },
+  {
+    "id": "q434",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "What should a good onboarding programme cover in the first 90 days, and how would you check it is working?"
+  },
+  {
+    "id": "q435",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "An employee alleges harassment by a senior leader who is also a close friend of the CEO. How do you handle the complaint under POSH?"
+  },
+  {
+    "id": "q436",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "A long-serving employee is to be terminated for poor performance. What legal and procedural steps would you check, including final settlement and gratuity?"
+  },
+  {
+    "id": "q437",
+    "skill": "HR Policies and Labour Law",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "A low performer is on a performance improvement plan but has just gone on approved maternity leave. How do you proceed lawfully and fairly?"
+  },
+  {
+    "id": "q438",
+    "skill": "Case Study",
+    "role": "Business Analyst",
+    "difficulty": "easy",
+    "text": "A retail chain's online orders have a high cancellation rate. How would you analyse the cause and suggest what to fix first?"
+  },
+  {
+    "id": "q439",
+    "skill": "Case Study",
+    "role": "Business Analyst",
+    "difficulty": "medium",
+    "text": "Two departments use different spreadsheets to track the same customer complaints and report conflicting numbers. How would you step in and design a better process?"
+  },
+  {
+    "id": "q440",
+    "skill": "Case Study",
+    "role": "Business Analyst",
+    "difficulty": "hard",
+    "text": "A company wants to enter a new city but has a small budget and mixed internal opinions. How would you structure the analysis and give a go or no-go recommendation?"
+  },
+  {
+    "id": "q441",
+    "skill": "Case Study",
+    "role": "Marketing Executive",
+    "difficulty": "easy",
+    "text": "A local bakery wants more customers but has very little money for marketing. What would you suggest first?"
+  },
+  {
+    "id": "q442",
+    "skill": "Case Study",
+    "role": "Marketing Executive",
+    "difficulty": "medium",
+    "text": "A premium headphone brand's website traffic doubled after a campaign, but sales stayed flat. How would you work out what went wrong and what to change?"
+  },
+  {
+    "id": "q443",
+    "skill": "Case Study",
+    "role": "Marketing Executive",
+    "difficulty": "hard",
+    "text": "Your company must launch a new product in two weeks after a competitor pre-empted you with a cheaper rival. How do you reposition the launch and allocate a limited budget?"
+  },
+  {
+    "id": "q444",
+    "skill": "Case Study",
+    "role": "Finance Analyst",
+    "difficulty": "easy",
+    "text": "A small manufacturer's profit rose this year, yet the owner says there is never enough cash. What would you check first?"
+  },
+  {
+    "id": "q445",
+    "skill": "Case Study",
+    "role": "Finance Analyst",
+    "difficulty": "medium",
+    "text": "A division has been missing its budget for three quarters. How would you analyse the reasons and what would you tell the CFO?"
+  },
+  {
+    "id": "q446",
+    "skill": "Case Study",
+    "role": "Finance Analyst",
+    "difficulty": "hard",
+    "text": "A company is deciding between buying a Rs 2 crore machine and outsourcing production. How would you compare the options and what else would you consider beyond the numbers?"
+  },
+  {
+    "id": "q447",
+    "skill": "Case Study",
+    "role": "HR Executive",
+    "difficulty": "easy",
+    "text": "Employees at a mid-size firm have started resigning in larger numbers. How would you begin to understand why?"
+  },
+  {
+    "id": "q448",
+    "skill": "Case Study",
+    "role": "HR Executive",
+    "difficulty": "medium",
+    "text": "A team's morale has dropped after a new manager joined, and two members have complained informally. How would you handle the situation?"
+  },
+  {
+    "id": "q449",
+    "skill": "Case Study",
+    "role": "HR Executive",
+    "difficulty": "hard",
+    "text": "A fast-growing start-up must hire 50 people in three months while keeping quality and onboarding strong. How would you plan it, and what could go wrong?"
+  },
+  {
+    "id": "q450",
+    "skill": "Python",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "What does the GIL do in CPython, and why should it influence how you choose between threads and processes?"
+  },
+  {
+    "id": "q451",
+    "skill": "Python",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "You have a Python API that makes many slow calls to third-party services and also does some heavy number crunching. How would you decide between asyncio, threads, and multiprocessing for each part?"
+  },
+  {
+    "id": "q452",
+    "skill": "Python",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "Your Python service has to process a multi-gigabyte file on a machine with limited memory. How would you design the processing so memory stays flat, and what failure modes would you plan for if it crashes midway?"
+  },
+  {
+    "id": "q453",
+    "skill": "FastAPI",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "Why does FastAPI use Pydantic models and type hints, and what benefits does that give you beyond validation?"
+  },
+  {
+    "id": "q454",
+    "skill": "FastAPI",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "You have a FastAPI endpoint declared with async def that calls a blocking database driver, and the whole service starts to stall under load. How would you explain and fix that?"
+  },
+  {
+    "id": "q455",
+    "skill": "FastAPI",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "How would you design authentication, request tracing, and graceful shutdown for a FastAPI service running as many replicas behind a load balancer on Kubernetes?"
+  },
+  {
+    "id": "q456",
+    "skill": "SQL",
+    "role": "Backend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between WHERE and HAVING, and why does that distinction exist?"
+  },
+  {
+    "id": "q457",
+    "skill": "SQL",
+    "role": "Backend Developer",
+    "difficulty": "medium",
+    "text": "A report query joins three large tables and sorts the result, and it is timing out in production. What would you check, and what trade-offs would you consider when adding indexes?"
+  },
+  {
+    "id": "q458",
+    "skill": "SQL",
+    "role": "Backend Developer",
+    "difficulty": "hard",
+    "text": "How would you handle concurrent updates to an account balance so that no money is lost or double-counted, and what do isolation levels and locking mean for your design?"
+  },
+  {
+    "id": "q459",
+    "skill": "React",
+    "role": "Frontend Developer",
+    "difficulty": "easy",
+    "text": "Why does React ask you to give a stable key to items in a list, and what can go wrong if you use the array index?"
+  },
+  {
+    "id": "q460",
+    "skill": "React",
+    "role": "Frontend Developer",
+    "difficulty": "medium",
+    "text": "When would you reach for useMemo or useCallback, and when would adding them actually hurt or be pointless?"
+  },
+  {
+    "id": "q461",
+    "skill": "React",
+    "role": "Frontend Developer",
+    "difficulty": "hard",
+    "text": "How would you design the data fetching, caching, and error handling for a large React dashboard so it stays responsive and avoids stale or inconsistent data?"
+  },
+  {
+    "id": "q462",
+    "skill": "JavaScript",
+    "role": "Frontend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between let, const, and var, and why do most teams avoid var today?"
+  },
+  {
+    "id": "q463",
+    "skill": "JavaScript",
+    "role": "Frontend Developer",
+    "difficulty": "medium",
+    "text": "How does prototypal inheritance work in JavaScript, and how does it differ from the class syntax you might know from other languages?"
+  },
+  {
+    "id": "q464",
+    "skill": "JavaScript",
+    "role": "Frontend Developer",
+    "difficulty": "hard",
+    "text": "How would you track down and fix a memory leak in a single-page application that gets slower the longer a user keeps the tab open?"
+  },
+  {
+    "id": "q465",
+    "skill": "CSS",
+    "role": "Frontend Developer",
+    "difficulty": "easy",
+    "text": "What is the difference between margin and padding, and how does the box-sizing property change the way widths behave?"
+  },
+  {
+    "id": "q466",
+    "skill": "CSS",
+    "role": "Frontend Developer",
+    "difficulty": "medium",
+    "text": "Explain how CSS specificity and the cascade work, and how you would debug a style that is not applying as you expect."
+  },
+  {
+    "id": "q467",
+    "skill": "CSS",
+    "role": "Frontend Developer",
+    "difficulty": "hard",
+    "text": "How would you architect the CSS for a large design system used by many teams, covering scoping, theming, responsiveness, and avoiding style conflicts as it grows?"
+  },
+  {
+    "id": "q468",
+    "skill": "Machine Learning",
+    "role": "Data Scientist",
+    "difficulty": "easy",
+    "text": "What is the bias-variance trade-off, and how does it help you think about model complexity?"
+  },
+  {
+    "id": "q469",
+    "skill": "Machine Learning",
+    "role": "Data Scientist",
+    "difficulty": "medium",
+    "text": "Your model scores very well in cross-validation but poorly after deployment. What could explain the gap, and how would you investigate it?"
+  },
+  {
+    "id": "q470",
+    "skill": "Machine Learning",
+    "role": "Data Scientist",
+    "difficulty": "hard",
+    "text": "How would you design a system that retrains and redeploys a model safely, including monitoring for data drift, rollback, and avoiding training-serving skew?"
+  },
+  {
+    "id": "q471",
+    "skill": "Pandas",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between loc and iloc in pandas, and when would you use each?"
+  },
+  {
+    "id": "q472",
+    "skill": "Pandas",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "You need to merge two DataFrames and the row count unexpectedly grows. How would you figure out what happened and prevent it?"
+  },
+  {
+    "id": "q473",
+    "skill": "Pandas",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "You have a dataset too large to fit in memory and need to produce aggregated reports with pandas. What strategies would you use, and when would you move to another tool?"
+  },
+  {
+    "id": "q474",
+    "skill": "Statistics",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What does a p-value actually tell you, and what are some common ways people misinterpret it?"
+  },
+  {
+    "id": "q475",
+    "skill": "Statistics",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "How would you decide the sample size and run time for an A/B test, and what could go wrong if you check results every day and stop early?"
+  },
+  {
+    "id": "q476",
+    "skill": "Statistics",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "You are running dozens of metrics and segments across an experiment and several look significant. How would you handle multiple comparisons and decide what to trust?"
+  },
+  {
+    "id": "q477",
+    "skill": "Docker",
+    "role": "DevOps Engineer",
+    "difficulty": "easy",
+    "text": "Why would a team use Docker volumes instead of storing data inside a container's writable layer?"
+  },
+  {
+    "id": "q478",
+    "skill": "Docker",
+    "role": "DevOps Engineer",
+    "difficulty": "medium",
+    "text": "A container keeps restarting in production and its logs are empty. How would you debug it?"
+  },
+  {
+    "id": "q479",
+    "skill": "Docker",
+    "role": "DevOps Engineer",
+    "difficulty": "hard",
+    "text": "How would you harden the security of container images and runtime for a production environment, covering the supply chain, privileges, and secrets?"
+  },
+  {
+    "id": "q480",
+    "skill": "CI/CD",
+    "role": "DevOps Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between continuous delivery and continuous deployment, and why would a team choose one over the other?"
+  },
+  {
+    "id": "q481",
+    "skill": "CI/CD",
+    "role": "DevOps Engineer",
+    "difficulty": "medium",
+    "text": "Your pipeline takes forty minutes and developers have started avoiding it. How would you speed it up without sacrificing safety?"
+  },
+  {
+    "id": "q482",
+    "skill": "CI/CD",
+    "role": "DevOps Engineer",
+    "difficulty": "hard",
+    "text": "How would you design a deployment strategy with zero downtime and fast rollback for a critical service, and how would you handle database schema changes within it?"
+  },
+  {
+    "id": "q483",
+    "skill": "Testing",
+    "role": "QA / Test Engineer",
+    "difficulty": "easy",
+    "text": "What is a test case versus a test plan, and why does the distinction matter when documenting your work?"
+  },
+  {
+    "id": "q484",
+    "skill": "Testing",
+    "role": "QA / Test Engineer",
+    "difficulty": "medium",
+    "text": "You have limited time before a release and hundreds of possible tests. How do you decide what to test first?"
+  },
+  {
+    "id": "q485",
+    "skill": "Testing",
+    "role": "QA / Test Engineer",
+    "difficulty": "hard",
+    "text": "How would you build a testing strategy for a system with many microservices, covering contract testing, test data, environments, and tests that stay reliable over time?"
+  },
+  {
+    "id": "q486",
+    "skill": "Selenium",
+    "role": "QA / Test Engineer",
+    "difficulty": "easy",
+    "text": "What are the different locator strategies in Selenium, and how do you decide which one to use?"
+  },
+  {
+    "id": "q487",
+    "skill": "Selenium",
+    "role": "QA / Test Engineer",
+    "difficulty": "medium",
+    "text": "How would you structure a Selenium framework using the Page Object pattern, and what problems does that solve as the suite grows?"
+  },
+  {
+    "id": "q488",
+    "skill": "Selenium",
+    "role": "QA / Test Engineer",
+    "difficulty": "hard",
+    "text": "How would you scale Selenium tests to run in parallel across browsers in CI, and what issues around shared state, test data, and infrastructure would you plan for?"
+  },
+  {
+    "id": "q489",
+    "skill": "Power BI",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "Why would you use Power Query to shape data before loading it into a Power BI model rather than fixing it later with DAX?"
+  },
+  {
+    "id": "q490",
+    "skill": "Power BI",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "A stakeholder says the year-to-date total on your card visual is wrong when a slicer is applied. How would you debug it, and what role does the date table play?"
+  },
+  {
+    "id": "q491",
+    "skill": "Power BI",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "You must refresh a fact table with hundreds of millions of rows daily without reloading all of it. How would you design incremental refresh and what pitfalls would you watch for?"
+  },
+  {
+    "id": "q492",
+    "skill": "Excel",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What does a PivotTable do, and why is it often faster than writing formulas to summarise data?"
+  },
+  {
+    "id": "q493",
+    "skill": "Excel",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "Your INDEX-MATCH formulas across a large workbook make it slow to open and recalculate. What would you check and change to speed it up?"
+  },
+  {
+    "id": "q494",
+    "skill": "Excel",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "You inherit a workbook with hardcoded numbers, volatile functions and links to other files that breaks every month. How would you restructure it to be reliable and auditable?"
+  },
+  {
+    "id": "q495",
+    "skill": "Tableau",
+    "role": "Data Analyst",
+    "difficulty": "easy",
+    "text": "What is the difference between a discrete and a continuous field in Tableau, and how does that change a chart?"
+  },
+  {
+    "id": "q496",
+    "skill": "Tableau",
+    "role": "Data Analyst",
+    "difficulty": "medium",
+    "text": "A dashboard with several filters takes ages to load for users. What steps would you take in Tableau to improve its performance?"
+  },
+  {
+    "id": "q497",
+    "skill": "Tableau",
+    "role": "Data Analyst",
+    "difficulty": "hard",
+    "text": "Two data sources at different granularity give inflated totals when you join them in Tableau. How would you diagnose it and decide between a join, a relationship and data blending?"
+  },
+  {
+    "id": "q498",
+    "skill": "Embedded C",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "Why do embedded programmers often use fixed-width types like uint8_t and uint32_t instead of plain int?"
+  },
+  {
+    "id": "q499",
+    "skill": "Embedded C",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "What problems can arise from using dynamic memory allocation like malloc in a small embedded system, and what would you use instead?"
+  },
+  {
+    "id": "q500",
+    "skill": "Embedded C",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Your firmware works at -O0 but misbehaves at -O2. Walk me through the likely causes and how you would track them down."
+  },
+  {
+    "id": "q501",
+    "skill": "Microcontrollers",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What is the role of the watchdog timer in a microcontroller, and why is it useful?"
+  },
+  {
+    "id": "q502",
+    "skill": "Microcontrollers",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "Your battery-powered device must last months on a coin cell. How would you use the microcontroller's low-power modes and peripherals to achieve that?"
+  },
+  {
+    "id": "q503",
+    "skill": "Microcontrollers",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "A microcontroller occasionally resets in the field with no clear pattern. How would you determine the cause, considering brownout, stack overflow and watchdog events?"
+  },
+  {
+    "id": "q504",
+    "skill": "Communication Protocols",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What is baud rate in UART, and what happens if two devices are set to different baud rates?"
+  },
+  {
+    "id": "q505",
+    "skill": "Communication Protocols",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "How do SPI clock polarity and phase (modes 0 to 3) affect communication, and what do you do if the data you read is shifted or garbage?"
+  },
+  {
+    "id": "q506",
+    "skill": "Communication Protocols",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "You are choosing between CAN and RS-485 for a noisy industrial network of many nodes. How would you decide, and how does each handle arbitration, errors and noise?"
+  },
+  {
+    "id": "q507",
+    "skill": "RTOS",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What is a context switch in an RTOS, and what information must be saved during it?"
+  },
+  {
+    "id": "q508",
+    "skill": "RTOS",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "Why shouldn't you call blocking functions or use long loops inside an interrupt handler in an RTOS, and what pattern do you use to defer the work?"
+  },
+  {
+    "id": "q509",
+    "skill": "RTOS",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "Your RTOS system occasionally deadlocks after running for hours. How would you find the cause and what design rules would you apply to prevent it?"
+  },
+  {
+    "id": "q510",
+    "skill": "Sensors and Interfacing",
+    "role": "Embedded Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between an analog sensor and a digital sensor, and how does each connect to a microcontroller?"
+  },
+  {
+    "id": "q511",
+    "skill": "Sensors and Interfacing",
+    "role": "Embedded Engineer",
+    "difficulty": "medium",
+    "text": "An accelerometer on I2C gives occasional corrupted readings when a motor runs nearby. How would you investigate and fix it?"
+  },
+  {
+    "id": "q512",
+    "skill": "Sensors and Interfacing",
+    "role": "Embedded Engineer",
+    "difficulty": "hard",
+    "text": "You need to fuse a gyroscope and accelerometer to estimate tilt. Why does each sensor alone fall short, and what trade-offs are there in a complementary filter versus a Kalman filter on a small MCU?"
+  },
+  {
+    "id": "q513",
+    "skill": "Analog Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is the purpose of biasing a transistor, and what happens if the bias point is set badly?"
+  },
+  {
+    "id": "q514",
+    "skill": "Analog Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "How does negative feedback in an op-amp circuit improve gain stability, bandwidth and distortion, and what do you give up?"
+  },
+  {
+    "id": "q515",
+    "skill": "Analog Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "Your op-amp circuit oscillates or rings when driving a capacitive load. Why does it happen and how would you stabilise it?"
+  },
+  {
+    "id": "q516",
+    "skill": "Digital Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "Why are NAND and NOR called universal gates?"
+  },
+  {
+    "id": "q517",
+    "skill": "Digital Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "What is a glitch or hazard in a combinational circuit, and when does it become a real problem?"
+  },
+  {
+    "id": "q518",
+    "skill": "Digital Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "You need to read a mechanical button and a fast asynchronous signal reliably in a synchronous design. How do you handle debouncing and synchronisation, and what can still go wrong?"
+  },
+  {
+    "id": "q519",
+    "skill": "Network Theory",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between a series and a parallel connection of resistors, and how do you find the equivalent resistance in each?"
+  },
+  {
+    "id": "q520",
+    "skill": "Network Theory",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "What is the time constant of an RC circuit, and how would you use it to estimate how long a capacitor takes to charge?"
+  },
+  {
+    "id": "q521",
+    "skill": "Network Theory",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "What is resonance in a series RLC circuit, and how do quality factor and bandwidth relate to the selectivity of a filter in practice?"
+  },
+  {
+    "id": "q522",
+    "skill": "Power Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What does a MOSFET do as a switch, and why is it preferred over a BJT in many power circuits?"
+  },
+  {
+    "id": "q523",
+    "skill": "Power Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "How would you choose between a boost and a buck-boost converter for a battery that drops below the load voltage?"
+  },
+  {
+    "id": "q524",
+    "skill": "Power Electronics",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "A MOSFET in your switching converter fails intermittently. What causes would you consider, such as voltage spikes, gate drive and shoot-through, and how would you verify each?"
+  },
+  {
+    "id": "q525",
+    "skill": "PCB Design",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What are vias and why do we use them, and what are the differences between through-hole, blind and buried vias?"
+  },
+  {
+    "id": "q526",
+    "skill": "PCB Design",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "How do you decide trace width for a power line on a PCB, and what factors affect how much current it can carry?"
+  },
+  {
+    "id": "q527",
+    "skill": "PCB Design",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "You have a board with an ADC, a switching regulator and a wireless module. How would you plan placement, stack-up and routing to prevent noise coupling?"
+  },
+  {
+    "id": "q528",
+    "skill": "Signals and Systems",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "easy",
+    "text": "What is an LTI system, and why are linearity and time invariance such useful properties?"
+  },
+  {
+    "id": "q529",
+    "skill": "Signals and Systems",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "medium",
+    "text": "What does the convolution of an input with an impulse response represent, and how does it connect to filtering?"
+  },
+  {
+    "id": "q530",
+    "skill": "Signals and Systems",
+    "role": "Electronics / Hardware Engineer",
+    "difficulty": "hard",
+    "text": "What is aliasing in practice, and how do you decide an anti-aliasing filter and sampling rate for an ADC measuring a noisy signal?"
+  },
+  {
+    "id": "q531",
+    "skill": "Verilog",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between wire and reg in Verilog, and does reg always mean a flip-flop?"
+  },
+  {
+    "id": "q532",
+    "skill": "Verilog",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Why can a missing default case in a case statement or an incomplete if-else cause problems in synthesis, and how do you avoid them?"
+  },
+  {
+    "id": "q533",
+    "skill": "Verilog",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "Your RTL simulates correctly but gate-level simulation or synthesis results differ. What are the common causes such as races, X-propagation and sensitivity list mistakes?"
+  },
+  {
+    "id": "q534",
+    "skill": "Digital Design",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between synchronous and asynchronous reset, and what are the trade-offs of each?"
+  },
+  {
+    "id": "q535",
+    "skill": "Digital Design",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "How would you design a clock divider or a pulse synchroniser, and why is using a divided clock directly sometimes risky?"
+  },
+  {
+    "id": "q536",
+    "skill": "Digital Design",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "How would you design an asynchronous FIFO, and how do Gray-coded pointers help avoid errors when crossing clock domains?"
+  },
+  {
+    "id": "q537",
+    "skill": "CMOS and VLSI",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between an NMOS and a PMOS transistor, and why does PMOS pass a strong 1 while NMOS passes a strong 0?"
+  },
+  {
+    "id": "q538",
+    "skill": "CMOS and VLSI",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "What are noise margins in a CMOS inverter and how do they relate to the voltage transfer characteristic?"
+  },
+  {
+    "id": "q539",
+    "skill": "CMOS and VLSI",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "What causes latch-up in CMOS circuits, and how do layout and process techniques prevent it?"
+  },
+  {
+    "id": "q540",
+    "skill": "Computer Architecture",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "What is the difference between RISC and CISC architectures?"
+  },
+  {
+    "id": "q541",
+    "skill": "Computer Architecture",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "Why do branch instructions hurt pipeline performance, and how does branch prediction help?"
+  },
+  {
+    "id": "q542",
+    "skill": "Computer Architecture",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "How does virtual memory with a TLB work, and what happens on a TLB miss versus a page fault?"
+  },
+  {
+    "id": "q543",
+    "skill": "FPGA",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "easy",
+    "text": "Why is a LUT-based structure flexible, and how does a 4-input LUT implement an arbitrary logic function?"
+  },
+  {
+    "id": "q544",
+    "skill": "FPGA",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "medium",
+    "text": "What do timing constraints such as clock period and input and output delays tell the FPGA tools, and what happens if you leave them out?"
+  },
+  {
+    "id": "q545",
+    "skill": "FPGA",
+    "role": "VLSI / Digital Design Engineer",
+    "difficulty": "hard",
+    "text": "Your FPGA design uses too many resources and misses timing. What strategies would you use to optimise area and frequency, and what trade-offs do they involve?"
+  },
+  {
+    "id": "q546",
+    "skill": "Power BI",
+    "role": "Any",
+    "difficulty": "easy",
+    "text": "What is the difference between Import mode and DirectQuery in Power BI, and when would you pick each?"
+  },
+  {
+    "id": "q547",
+    "skill": "Power BI",
+    "role": "Any",
+    "difficulty": "medium",
+    "text": "How do relationships and filter direction work in Power BI, and what problems can bidirectional filtering cause?"
+  },
+  {
+    "id": "q548",
+    "skill": "Power BI",
+    "role": "Any",
+    "difficulty": "hard",
+    "text": "How would you plan governance for Power BI across an organisation, including workspaces, datasets shared across reports, and deployment from development to production?"
+  }
+]

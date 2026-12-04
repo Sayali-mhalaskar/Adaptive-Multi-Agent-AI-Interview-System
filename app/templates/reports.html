@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}Your Reports — Interview Practice{% endblock %}
+{% block extra_style %}
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+.empty-state a { color: var(--accent-deep); }
+
+.session-card {
+    background: var(--paper-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 22px; margin-bottom: 12px; cursor: pointer;
+}
+.session-card:hover { border-color: var(--ink-line); }
+.session-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.session-role { font-weight: 600; font-size: 17px; }
+.session-date { font-size: 14px; color: var(--text-muted); }
+
+.readiness-pill {
+    display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 11px;
+    border-radius: 999px; text-transform: capitalize;
+}
+.readiness-pill.ready { background: #e4ece9; color: var(--teal); }
+.readiness-pill.close { background: #efe6d0; color: var(--accent-deep); }
+.readiness-pill.some { background: #fbe8cf; color: #a8631a; }
+.readiness-pill.significant { background: #e3eaf6; color: #2f5597; }
+.status-pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--border); color: var(--text-muted); }
+
+.session-summary { font-size: 15.5px; color: var(--text); line-height: 1.55; margin-bottom: 10px; }
+.avg-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.avg-item { font-size: 13.5px; color: var(--text-muted); }
+.avg-item strong { color: var(--text); font-size: 16px; }
+
+/* Phase 3: progress panel */
+.progress-panel { background: var(--paper-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 24px; margin-bottom: 18px; display: none; }
+.progress-panel h2 { font-size: 20px; margin-bottom: 4px; }
+.progress-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+.spark { width: 100%; max-width: 520px; height: 90px; display: block; margin-bottom: 6px; }
+.spark-labels { display: flex; justify-content: space-between; max-width: 520px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+.skill-row { display: grid; grid-template-columns: 150px 1fr 90px; gap: 12px; align-items: center; padding: 7px 0; font-size: 15px; }
+.skill-bar { height: 8px; border-radius: 4px; background: var(--paper); border: 1px solid var(--border); overflow: hidden; }
+.skill-bar span { display: block; height: 100%; background: var(--teal); }
+.skill-bar span.weak { background: var(--accent); }
+.skill-trend { font-size: 13.5px; color: var(--text-muted); text-align: right; }
+.skill-trend.improving { color: var(--teal); font-weight: 600; }
+.skill-trend.slipping { color: #a8631a; font-weight: 600; }
+.retry-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.retry-btn { background: var(--ink); color: #fdfcf9; border: none; border-radius: 8px; padding: 11px 18px; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+.retry-btn:disabled { opacity: 0.6; cursor: default; }
+.retry-msg { margin-top: 10px; font-size: 14.5px; color: var(--danger); display: none; }
+@media (max-width: 560px) { .skill-row { grid-template-columns: 110px 1fr 70px; } }
+{% endblock %}
+
+{% block body %}
+{% set active = 'reports' %}{% include "_nav.html" %}
+
+<div class="page narrow">
+    <div class="page-head">
+    <h1 class="title">Your practice feedback</h1>
+    <p class="subtitle">Every practice session you've completed, with feedback on what went well and what to work on next.</p>
+    </div>
+    <div class="progress-panel" id="progressPanel">
+        <h2>Your progress</h2>
+        <div class="progress-sub" id="progressSub"></div>
+        <svg class="spark" id="spark" viewBox="0 0 520 90" preserveAspectRatio="none"></svg>
+        <div class="spark-labels"><span id="sparkFirst"></span><span id="sparkLast"></span></div>
+        <div id="skillRows"></div>
+        <div class="retry-box" id="retryBox" style="display:none;">
+            <div class="progress-sub" id="retryText" style="margin-bottom:12px;"></div>
+            <button class="retry-btn" id="retryBtn">Practise my weak topics</button>
+            <div class="retry-msg" id="retryMsg"></div>
+        </div>
+    </div>
+
+    <div class="practice-note" style="margin-bottom:22px;">Scores here are for practice only. Use them to see how you improve over time, not as a grade or a judgement of you.</div>
+    <div id="sessionList"></div>
+</div>
+
+<script>
+const token = localStorage.getItem("access_token");
+if (!token) window.location.href = "/login";
+const authHeaders = { "Authorization": "Bearer " + token };
+
+const sessionList = document.getElementById("sessionList");
+
+function readinessLabel(readiness) {
+    const labels = {
+        "ready": "Interview-ready",
+        "close to ready": "Almost there",
+        "needs some practice": "Building up",
+        "needs significant practice": "Just getting started"
+    };
+    return labels[readiness] || readiness;
+}
+
+function readinessClass(readiness) {
+    if (readiness === "ready") return "ready";
+    if (readiness === "close to ready") return "close";
+    if (readiness === "needs some practice") return "some";
+    return "significant";
+}
+
+function formatDate(iso) {
+    // session objects don't carry a date field currently besides implicit ordering;
+    // fall back to a neutral label if not present.
+    return "";
+}
+
+let sessionsShown = 5;
+function renderSessions(sessions) {
+    if (sessions.length === 0) {
+        sessionList.innerHTML = `
+            <div class="empty-state">
+                No interview sessions yet. <a href="/interview">Start your first practice interview</a>.
+            </div>
+        `;
+        return;
+    }
+
+    const visible = sessions.slice(0, sessionsShown);
+    sessionList.innerHTML = visible.map(s => {
+        const scoredCount = s.turns.filter(t => t.overall_score !== null && t.overall_score !== undefined).length;
+        const report = s.report;
+        const avgs = report ? (report.averages || {}) : {};
+
+        let statusBadge = s.status === "active"
+            ? `<span class="status-pill">In progress</span>`
+            : (report ? `<span class="readiness-pill ${readinessClass(report.readiness)}">${readinessLabel(report.readiness)}</span>` : `<span class="status-pill">Generating report…</span>`);
+
+        return `
+            <div class="session-card" onclick="window.location.href='/interview?session=${s.id}'">
+                <div class="session-head">
+                    <span class="session-role">${s.job_role}</span>
+                    ${statusBadge}
+                </div>
+                ${report ? `<div class="session-summary">${report.summary}</div>` : ""}
+                <div class="avg-row">
+                    <span class="avg-item"><strong>${scoredCount}</strong>/${s.turns.length} questions scored</span>
+                    ${avgs.overall !== undefined && avgs.overall !== null ? `<span class="avg-item">Avg overall <strong>${avgs.overall}/10</strong></span>` : ""}
+                </div>
+            </div>
+        `;
+    }).join("") + (sessions.length > visible.length
+        ? `<button class="more-btn" id="moreSessions" type="button">Show more (${sessions.length - visible.length} older)</button>` : "");
+    const more = document.getElementById("moreSessions");
+    if (more) more.addEventListener("click", () => { sessionsShown += 10; renderSessions(sessions); });
+}
+
+async function loadSessions() {
+    const res = await fetch("/interview/me", { headers: authHeaders });
+    if (!res.ok) { window.location.href = "/login"; return; }
+    const sessions = await res.json();
+    renderSessions(sessions);
+}
+
+const TREND_TEXT = { improving: "improving", steady: "steady", slipping: "needs a refresh", "new": "new" };
+
+function esc2(t) { const d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+
+function renderProgress(p) {
+    if (!p || p.sessions_completed < 1) return;
+    document.getElementById("progressPanel").style.display = "block";
+
+    const pts = p.timeline.filter(t => t.overall !== null);
+    const first = pts[0], last = pts[pts.length - 1];
+    let sub = `${p.sessions_completed} practice session${p.sessions_completed === 1 ? "" : "s"} completed. `;
+    if (pts.length >= 2) {
+        const word = { improving: "You're improving. ", steady: "You're holding steady. ", slipping: "Your latest session dipped a little, which is normal. ", "new": "" }[p.overall_trend] || "";
+        sub += `${word}Average score went from ${first.overall} to ${last.overall}.`;
+    } else {
+        sub += "Do another session to start seeing your trend.";
+    }
+    document.getElementById("progressSub").textContent = sub;
+
+    // Sparkline of per-session overall average (0-10).
+    const svg = document.getElementById("spark");
+    if (pts.length >= 2) {
+        const x = i => 10 + (500 * i) / (pts.length - 1);
+        const y = v => 80 - (v / 10) * 70;
+        const path = pts.map((t, i) => `${i ? "L" : "M"}${x(i)},${y(t.overall)}`).join(" ");
+        svg.innerHTML = `<path d="${path}" fill="none" stroke="#12786b" stroke-width="2.5" vector-effect="non-scaling-stroke"/>` +
+            pts.map((t, i) => `<circle cx="${x(i)}" cy="${y(t.overall)}" r="3.5" fill="#12786b"/>`).join("");
+        document.getElementById("sparkFirst").textContent = "First session";
+        document.getElementById("sparkLast").textContent = "Latest session";
+    } else {
+        svg.style.display = "none";
+    }
+
+    document.getElementById("skillRows").innerHTML = p.skills.map(s => `
+        <div class="skill-row">
+            <span>${esc2(s.skill)}</span>
+            <div class="skill-bar"><span class="${s.recent_average < 6 ? "weak" : ""}" style="width:${Math.max(4, s.recent_average * 10)}%"></span></div>
+            <span class="skill-trend ${s.trend}">${s.recent_average}/10 · ${TREND_TEXT[s.trend] || s.trend}</span>
+        </div>`).join("");
+
+    if (p.weak_topics.length && p.latest) {
+        document.getElementById("retryBox").style.display = "block";
+        document.getElementById("retryText").textContent =
+            "Topics to work on next: " + p.weak_topics.slice(0, 4).map(w => w.skill).join(", ") +
+            ". Start a short session focused on them.";
+        document.getElementById("retryBtn").addEventListener("click", async (e) => {
+            const btn = e.target, msg = document.getElementById("retryMsg");
+            btn.disabled = true; btn.textContent = "Preparing your session…"; msg.style.display = "none";
+            try {
+                const res = await fetch("/interview/start", {
+                    method: "POST",
+                    headers: { ...authHeaders, "Content-Type": "application/json" },
+                    body: JSON.stringify({ resume_id: p.latest.resume_id, level: p.latest.level || "medium",
+                                           max_questions: 5, time_limit_minutes: 30, retry_weak: true })
+                });
+                const data = await res.json();
+                if (res.ok) { window.location.href = "/interview?session=" + data.id; return; }
+                msg.textContent = data.detail || "Could not start the session.";
+                msg.style.display = "block";
+            } catch (err) {
+                msg.textContent = "Could not reach the server."; msg.style.display = "block";
+            }
+            btn.disabled = false; btn.textContent = "Practise my weak topics";
+        });
+    }
+}
+
+async function loadProgress() {
+    try {
+        const res = await fetch("/progress/me", { headers: authHeaders });
+        if (res.ok) renderProgress(await res.json());
+    } catch (e) { /* progress is optional; the session list still works */ }
+}
+
+loadSessions();
+loadProgress();
+</script>
+{% endblock %}

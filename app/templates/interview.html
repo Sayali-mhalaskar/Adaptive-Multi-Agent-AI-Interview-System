@@ -1,0 +1,1796 @@
+{% extends "base.html" %}
+{% block title %}Practice Interview — Interview Practice{% endblock %}
+{% block extra_style %}
+
+
+/* Compact setup: numbered steps, pill choices, 2x2 options */
+#setupCard { counter-reset: step; }
+.section-title.step { counter-increment: step; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.section-title.step::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.checks.pills { flex-direction: row; flex-wrap: wrap; gap: 8px; border: 0; }
+.checks.pills > label { border: 1px solid var(--border) !important; border-radius: 99px; padding: 8px 14px 8px 12px; align-items: center; }
+.checks.pills > label:has(input:checked) { border-color: var(--primary) !important; background: #f3faf9; }
+.checks.pills input[type=checkbox] { margin-top: 0; }
+.checks.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; }
+.checks.opts > label { border: 1px solid var(--border) !important; border-radius: var(--r-md); padding: 12px 14px; }
+.checks.opts > label:has(input:checked) { border-color: var(--primary) !important; background: #f3faf9; }
+.checks.opts label small { font-size: 13.5px; line-height: 1.4; }
+@media (max-width: 620px) { .checks.opts { grid-template-columns: 1fr; } }
+
+/* Q&A transcript */
+.turn { margin-bottom: 28px; }
+.turn-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+
+.q-bubble {
+    background: var(--ink); color: #fdfcf9; border-radius: 12px; padding: 16px 18px;
+    font-size: 16.5px; line-height: 1.5; margin-bottom: 10px;
+}
+.a-bubble {
+    background: var(--paper); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; font-size: 16px; line-height: 1.55; color: var(--text);
+    margin-bottom: 10px;
+}
+
+.eval-box {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
+    background: #fbfaf7;
+}
+.eval-scores { display: flex; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+.eval-score { font-size: 14px; color: var(--text-muted); }
+.eval-score strong { color: var(--text); font-size: 15.5px; }
+.eval-feedback { font-size: 15px; color: var(--text); line-height: 1.5; }
+.eval-error { font-size: 14.5px; color: var(--text-muted); font-style: italic; }
+
+.end-card { text-align: center; padding: 40px 32px; }
+.end-card h2 { font-size: 22px; margin-bottom: 10px; }
+.end-card p { color: var(--text-muted); font-size: 16px; line-height: 1.6; }
+
+.report-box { text-align: left; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 24px; }
+.readiness-pill {
+    display: inline-block; font-size: 14px; font-weight: 700; padding: 5px 13px;
+    border-radius: 999px; margin-bottom: 16px; text-transform: capitalize;
+}
+.readiness-pill.ready { background: #e4ece9; color: var(--teal); }
+.readiness-pill.close { background: #efe6d0; color: var(--accent-deep); }
+.readiness-pill.some { background: #fbe8cf; color: #a8631a; }
+.readiness-pill.significant { background: #e3eaf6; color: #2f5597; }
+.report-summary { font-size: 16px; line-height: 1.6; margin-bottom: 18px; }
+.report-col-title { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.feedback-heading { font-family: var(--font-body); font-size: 18.5px; font-weight: 600; margin: 8px 0 16px; }
+.report-list { margin: 0 0 18px; padding-left: 18px; font-size: 15.5px; line-height: 1.7; }
+.report-recommendation { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 15.5px; line-height: 1.55; }
+.avg-row { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.avg-item { font-size: 14px; color: var(--text-muted); }
+.avg-item strong { color: var(--text); font-size: 17.5px; display: block; }
+
+
+.page.narrow.wide { max-width: 1040px; }
+
+/* ---- Finished report: scannable layout ---- */
+.page.narrow.report-page { max-width: 900px; }
+.end-card.report-card { text-align: left; padding: 26px 30px; }
+.end-card.report-card h2 { font-size: 21px; margin: 0 0 4px; }
+.end-card.report-card #endReason { font-size: 14.5px; margin: 0; }
+.end-card.report-card .report-box { border-top: none; margin-top: 16px; padding-top: 0; }
+.rp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.rp-head .readiness-pill { margin-bottom: 0; font-size: 15px; padding: 6px 15px; }
+.rp-head .report-actions { margin: 0; }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.score-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.score-tile strong { display: block; font-size: 28px; line-height: 1.1; color: var(--text); }
+.score-tile strong small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+.score-tile span { font-size: 13.5px; color: var(--text-muted); text-transform: capitalize; }
+.score-tile.overall { background: var(--primary); border-color: var(--primary); }
+.score-tile.overall strong, .score-tile.overall strong small, .score-tile.overall span { color: #fff; }
+.rp-summary { font-size: 16.5px; line-height: 1.6; background: var(--surface-2); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin-bottom: 18px; }
+.rp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.rp-col { border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px 4px; }
+.rp-col.good { border-top: 3px solid var(--primary); }
+.rp-col.work { border-top: 3px solid var(--accent); }
+.rp-next { margin-bottom: 4px; }
+details.rp-more { margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; padding: 0 16px; }
+details.rp-more > summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 15.5px; }
+details.rp-more[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.rp-foot { margin-top: 10px; }
+
+/* Answers and feedback */
+.review-head { margin: 30px 0 4px; }
+.review-head .feedback-heading { margin: 0 0 4px; }
+.review-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 14px; }
+.review-sub { color: var(--text-muted); font-size: 14.5px; margin: 0; }
+.rv-tools button { font-size: 14px; color: var(--primary); background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0 0 0 12px; }
+details.turn > summary { align-items: flex-start; }
+details.turn > summary::before { margin-top: 1px; }
+details.turn:not([open]) > summary .sum-q { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+details.turn[open] > summary .sum-q { white-space: normal; overflow: visible; }
+details.turn[open] { border-color: var(--line-strong); }
+details.turn[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.sum-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sum-chip { font-size: 12px; font-weight: 600; color: var(--primary); background: #e4ece9; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+details.turn > summary .sum-score { border-radius: 8px; padding: 2px 9px; background: #e4ece9; }
+details.turn > summary .sum-score.mid { background: #fbe8cf; color: #a8631a; }
+details.turn > summary .sum-score.lo { background: #f9dcd9; color: var(--danger); }
+.ans-label { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 6px; }
+details.turn .turn-body .a-bubble { margin-bottom: 0; }
+/* One question at a time */
+.q-card { background: var(--paper-2); border: 1px solid var(--border); border-left: 6px solid var(--primary); border-radius: var(--r-lg); padding: 28px 32px; margin-bottom: 20px; }
+.q-card .turn-meta { margin-bottom: 14px; flex-wrap: wrap; }
+.q-card .q-text { font-family: var(--font-display); font-size: 25px; line-height: 1.4; color: var(--text); margin: 0 0 14px; font-weight: 500; }
+.q-card .speak-btn { color: var(--primary); font-size: 15px; padding: 8px 0 0; }
+.q-card .speak-btn:hover { color: var(--primary-strong); text-decoration: underline; }
+.q-card .speak-btn.speaking { color: var(--accent-deep); }
+.step-track { height: 6px; background: #dde2ec; border-radius: 99px; overflow: hidden; margin: -8px 0 20px; }
+.step-track > i { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width .3s ease; }
+@media (max-width: 620px) { .q-card { padding: 22px 18px; } .q-card .q-text { font-size: 21px; } }
+
+
+/* Interviewer avatar */
+.stage { display: block; }
+.stage.with-avatar { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; }
+.side-col { display: none; position: sticky; top: 150px; flex-direction: column; gap: 14px; max-height: calc(100vh - 165px); overflow-y: auto; scrollbar-width: thin; }
+/* with the camera card showing, make the interviewer card more compact so both fit on screen */
+.side-col:has(.cam-card.on) .avatar-pane { padding: 16px 14px 14px; }
+.side-col:has(.cam-card.on) .avatar-frame { width: 112px; height: 112px; margin-bottom: 10px; }
+.side-col:has(.cam-card.on) .avatar-settings { margin-top: 10px; padding-top: 4px; }
+.side-col:has(.cam-card.on) .avatar-settings label { margin: 6px 0 3px; }
+@media (max-height: 880px) { .cam-note { display: none; } }
+.stage.with-avatar .side-col { display: flex; }
+/* Your camera, shown under the interviewer */
+.cam-card { display: none; background: var(--ink); color: #fdfcf9; border-radius: var(--r-lg); padding: 12px; }
+.cam-card.on { display: block; }
+.cam-video-wrap { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #1d2438; }
+.cam-video-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.cam-card.denied .cam-video-wrap, .cam-card.loading .cam-video-wrap { opacity: .55; }
+.cam-label { position: absolute; left: 8px; top: 8px; font-size: 12.5px; font-weight: 600; background: rgba(0,0,0,.55); padding: 2px 8px; border-radius: 99px; }
+.cam-status { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: #d3d7e2; line-height: 1.35; }
+.cam-dot { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: #8b93a8; }
+.cam-card.face .cam-dot { background: #5fd18b; }
+.cam-card.noface .cam-dot { background: #e9c46a; }
+.cam-card.denied .cam-dot { background: #e5736a; }
+.cam-note { margin: 8px 0 0; font-size: 12.5px; color: #aab1c4; line-height: 1.4; }
+.avatar-pane { display: none; text-align: center; background: var(--ink); color: #fdfcf9; border-radius: var(--r-lg); padding: 24px 16px 20px; }
+.stage.with-avatar .avatar-pane { display: block; }
+.avatar-frame { position: relative; width: 168px; height: 168px; margin: 0 auto 14px; }
+.avatar-frame::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid transparent; transition: border-color .2s; }
+.avatar-pane.speaking .avatar-frame::before { border-color: var(--accent); animation: ring 1.1s ease-in-out infinite; }
+@keyframes ring { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: .5; } }
+.avatar-svg { width: 100%; height: 100%; border-radius: 50%; background: #dfe9ee; display: block; }
+.av-mouth-open { display: none; transform-box: fill-box; transform-origin: 50% 0; }
+.avatar-pane.speaking .av-mouth-open { display: block; animation: talk .42s ease-in-out infinite; }
+.avatar-pane.speaking .av-mouth-smile { display: none; }
+@keyframes talk { 0%,100% { transform: scaleY(.2); } 30% { transform: scaleY(1); } 55% { transform: scaleY(.4); } 80% { transform: scaleY(.8); } }
+.av-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+.av-head { transform-origin: 50% 90%; }
+.avatar-pane.speaking .av-head { animation: nod 2.4s ease-in-out infinite; }
+@keyframes nod { 0%,100% { transform: rotate(0); } 50% { transform: rotate(1.2deg) translateY(1px); } }
+.avatar-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.avatar-pane.speaking .avatar-photo { animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.avatar-settings { margin-top: 14px; text-align: left; border-top: 1px solid var(--ink-line); padding-top: 12px; }
+.avatar-settings label { display: block; font-size: 14px; color: #d3d7e2; margin: 8px 0 4px; font-weight: 600; }
+.avatar-settings select { width: 100%; min-height: 40px; font-size: 14.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid #55607e; background: #1d2438; color: #fdfcf9; }
+.voice-note { font-size: 13.5px; color: #e9c46a; margin: 8px 0 0; line-height: 1.45; }
+@media (max-width: 860px) { .avatar-settings { display: none; } }
+.avatar-name { font-family: var(--font-display); font-size: 20px; }
+.avatar-status { margin-top: 6px; font-size: 15px; color: #d3d7e2; min-height: 24px; }
+.avatar-pane.speaking .avatar-status { color: var(--accent); font-weight: 600; }
+@media (max-width: 860px) {
+    .stage.with-avatar { grid-template-columns: 1fr; gap: 16px; }
+    .side-col { position: static; max-height: none; overflow: visible; }
+    .side-col:has(.cam-card.on) .avatar-frame { width: 72px; height: 72px; margin: 0; }
+    .cam-card .cam-video-wrap { max-width: 220px; margin: 0 auto; }
+    .avatar-pane { position: static; display: none; padding: 14px 16px; text-align: left; }
+    .stage.with-avatar .avatar-pane { display: flex; align-items: center; gap: 16px; }
+    .avatar-frame { width: 72px; height: 72px; margin: 0; flex-shrink: 0; }
+    .avatar-frame::before { inset: -4px; border-width: 2px; }
+    .avatar-status { margin-top: 2px; }
+}
+
+/* Session limits */
+
+.progress-bar {
+    display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 20px;
+    background: var(--paper-2); border: 1px solid var(--border); border-radius: 12px;
+    font-size: 15px; font-weight: 600; position: sticky; top: 72px; z-index: 5;
+}
+.progress-bar .timer { color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+.progress-bar .timer.low { color: var(--danger); }
+.progress-bar .retry-btn { margin: 0 0 0 auto; }
+
+/* Voice I/O */
+.speak-btn {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600;
+    color: #b8b4a8; background: none; border: none; cursor: pointer; padding: 4px 0 0;
+}
+.speak-btn:hover { color: #fdfcf9; }
+.speak-btn.speaking { color: var(--accent); }
+
+.answer-input-row { position: relative; }
+.mic-btn {
+    position: absolute; right: 10px; bottom: 24px; width: 38px; height: 38px;
+    border-radius: 50%; border: 1px solid var(--border); background: var(--paper);
+    color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.mic-btn:hover { border-color: var(--ink-line); color: var(--text); }
+.mic-btn.recording { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
+.mic-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,70,70,0.4); } 50% { box-shadow: 0 0 0 8px rgba(200,70,70,0); } }
+.code-problem { background: var(--ink); color: #fdfcf9; border-radius: 12px; padding: 16px 18px; white-space: pre-wrap; font-size: 16px; line-height: 1.55; margin-bottom: 14px; }
+.page textarea.code-editor { width:100%; box-sizing:border-box; min-height: 300px; font-family: Consolas, 'Courier New', monospace; font-size: 15.5px; line-height: 1.5;
+    padding: 14px; border: 1px solid var(--ink-line); border-radius: 10px; background: #fffef9; color: #1d1b16; tab-size: 4; white-space: pre; overflow: auto; resize: vertical; margin-bottom: 6px; }
+.code-meta { display:flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
+.code-answer { background: #1d1b16; color: #f3efe2; border-radius: 12px; padding: 14px 18px; font-family: Consolas, 'Courier New', monospace; font-size: 15px; line-height: 1.5; white-space: pre; overflow: auto; margin-top: 10px; }
+.hf-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin: 0 0 12px; font-size: 14px; color: var(--text-muted); }
+.hf-btn { padding:7px 12px; border-radius:8px; border:1px solid var(--ink-line); background:transparent; color:var(--text); cursor:pointer; font-size: 14.5px; }
+.hf-btn.on { border-color: var(--accent); color: var(--accent); }
+.hf-row select { padding:5px 8px; font-size: 14px; width:auto; }
+.voice-status { font-size: 14px; color: var(--text-muted); margin: -8px 0 14px; min-height: 16px; }
+
+.tag.cat { background: #e6e4f3; color: #4a3f8f; }
+.tag.stretch { background: #e8f0fb; color: #2a5db0; }
+.stretch-note { font-size: 14px; color: #2a5db0; margin-top: 6px; }
+.session-meta { font-size: 14.5px; color: var(--text-muted); margin-bottom: 10px; }
+
+/* ---- Compact layout: less scrolling ---- */
+.page { padding: 24px 32px 40px; }
+.page-head { margin-bottom: 16px; }
+.card { padding: 20px 24px; margin-bottom: 14px; }
+.form-section { padding: 16px 0; }
+.form-section:last-of-type { padding-bottom: 14px; }
+.section-help { margin-bottom: 10px; }
+.checks > label, .checks > div > label { padding: 10px 14px; }
+.seg label.opt { padding: 10px 14px; }
+.q-card { padding: 20px 24px; margin-bottom: 14px; }
+.q-card .q-text { font-size: 23px; margin-bottom: 8px; }
+.page textarea { min-height: 96px; }
+.field-row.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 700px) { .field-row.three { grid-template-columns: 1fr; } }
+.progress-bar { margin-bottom: 14px; }
+.end-card { padding: 24px; }
+.report-box { margin-top: 14px; padding-top: 14px; }
+@media (max-width: 620px) { .page { padding: 18px 16px 32px; } .card, .q-card { padding: 16px 14px; } }
+
+/* Review: one collapsed row per question, open to see answer + feedback */
+details.turn { margin-bottom: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper-2); }
+details.turn > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; font-size: 15.5px; font-weight: 500;
+}
+details.turn > summary::-webkit-details-marker { display: none; }
+details.turn > summary::before { content: "▸"; color: var(--text-muted); transition: transform .15s; }
+details.turn[open] > summary::before { transform: rotate(90deg); }
+details.turn > summary .sum-q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.turn > summary .sum-score { font-weight: 700; color: var(--primary); white-space: nowrap; }
+details.turn .turn-body { padding: 0 16px 14px; }
+.review-tools { display: flex; justify-content: flex-end; margin: -6px 0 10px; }
+
+/* ---- Live difficulty adaptation badge ---- */
+.adapt-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 9px 12px; margin: 0 0 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.adapt-badge { font-size: 14.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: #e8ebf3; color: var(--text); white-space: nowrap; }
+.adapt-badge .arrow { font-size: 16px; margin-left: 2px; }
+.adapt-banner.up .adapt-badge { background: #fbeccf; color: #8a5a10; }
+.adapt-banner.down .adapt-badge { background: #e3edf7; color: #2f6f9f; }
+.adapt-banner.same .adapt-badge, .adapt-banner.start .adapt-badge, .adapt-banner.followup .adapt-badge { background: #e0efec; color: var(--primary); }
+.adapt-banner.changed .adapt-badge { animation: adapt-pop .7s ease-out; }
+@keyframes adapt-pop { 0% { transform: scale(.85); box-shadow: 0 0 0 0 rgba(224,165,44,.7); } 60% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(224,165,44,0); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .adapt-banner.changed .adapt-badge { animation: none; } }
+.adapt-note { flex: 1; min-width: 180px; font-size: 14px; color: var(--text-muted); line-height: 1.4; }
+.journey-dots { display: flex; gap: 5px; align-items: center; }
+.jdot { width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; color: #fff; opacity: .55; }
+.jdot.easy { background: var(--primary); } .jdot.medium { background: #d98a1b; } .jdot.hard { background: var(--danger); }
+.jdot.now { opacity: 1; outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* ---- Difficulty journey chart (report) ---- */
+.journey-card { margin: 4px 0 18px; }
+.journey-chart { display: flex; align-items: flex-end; gap: 12px; height: 118px; margin: 6px 0 4px; overflow-x: auto; padding-bottom: 2px; }
+.jcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 34px; }
+.jbar { width: 28px; border-radius: 6px 6px 0 0; }
+.jbar.easy { background: var(--primary); } .jbar.medium { background: #d98a1b; } .jbar.hard { background: var(--danger); }
+.jscore { font-weight: 700; font-size: 13px; margin-bottom: 3px; } .jlabel { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.journey-note { font-size: 13.5px; color: var(--text-muted); }
+
+/* ---- Suggestions to improve an answer ---- */
+.sugg-wrap { margin-top: 12px; }
+.sugg-btn { font-size: 14.5px; font-weight: 600; color: var(--primary); background: var(--paper-2); border: 1.5px solid var(--primary); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.sugg-btn:hover { background: #e0efec; }
+.sugg-btn:disabled { opacity: .6; cursor: progress; }
+.sugg-card { border: 1px solid #b9d9d3; background: #eaf4f2; border-radius: 12px; padding: 14px 16px; }
+.sugg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.sugg-head strong { font-size: 14.5px; color: var(--primary); flex: 1; }
+.sugg-head button { font-size: 13.5px; color: var(--primary); background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0; }
+.sugg-list { margin: 0; padding-left: 20px; }
+.sugg-list li { font-size: 15.5px; line-height: 1.5; margin-bottom: 6px; }
+.sugg-error { font-size: 14px; color: var(--danger); margin-top: 6px; }
+
+/* ---- Report actions: PDF + share ---- */
+.report-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+.share-box { border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; }
+.share-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.share-row input { flex: 1; min-width: 200px; font-size: 14px; padding: 8px 10px; min-height: 40px; }
+.share-box .hint { margin: 8px 0 0; }
+
+{% endblock %}
+
+{% block body %}
+{% set active = 'interview' %}{% include "_nav.html" %}
+
+<div class="page narrow">
+    <div class="page-head">
+        <h1 class="title">Practice interview</h1>
+        <p class="subtitle" id="pageSubtitle">Choose what to practise, then answer each question as you would in a real interview. Scores and feedback for every answer arrive in your report when the interview ends.</p>
+    </div>
+
+    <div class="practice-note" style="margin-bottom:24px;">Practice mode. Take your time, there is no pass or fail. Use the feedback to improve.</div>
+
+    <div class="card" id="setupCard">
+        <section class="form-section">
+            <h2 class="section-title step">Choose your resume</h2>
+            <div class="field">
+                <select id="resumeSelect" aria-label="Resume"></select>
+                <div class="hint" id="resumeHint"></div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-title step">Pick the interview type</h2>
+            <div class="seg" id="typeSeg" style="margin-bottom:16px;">
+                <label class="opt"><input type="radio" name="itype" value="hr"> HR<small>Behavioral and situational</small></label>
+                <label class="opt"><input type="radio" name="itype" value="technical" checked> Technical<small>Topics, skills, case studies</small></label>
+            </div>
+
+            <label id="focusLabel">Questions based on (pick one or more)</label>
+            <div class="checks pills" id="focusChecks"></div>
+
+            <div id="topicsWrap" class="field" style="display:none; margin-top:14px;">
+                <label for="topicsInput">Topics (comma separated)</label>
+                <input class="text-in" id="topicsInput" type="text" placeholder="e.g. Power BI, SQL">
+                <div class="chips" id="topicChips"></div>
+            </div>
+
+            <div class="checks pills" id="domainWrap" style="display:none; margin-top:12px;">
+                <label title="Every 3rd question checks your knowledge and mindset in your target role's field."><input type="checkbox" id="domainMix" checked>
+                    <span>Add a few job-domain questions</span></label>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-title step">Set level and length</h2>
+            <div class="field-row three">
+                <div class="field">
+                    <label for="levelSelect">Level</label>
+                    <select id="levelSelect">
+                        <option value="low">Low: beginner friendly</option>
+                        <option value="medium" selected>Medium: practical</option>
+                        <option value="hard">Hard: senior level</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="questionCount">Questions</label>
+                    <select id="questionCount">
+                        <option value="3">3 (quick)</option>
+                        <option value="5" selected>5</option>
+                        <option value="8">8</option>
+                        <option value="10">10</option>
+                        <option value="15">15 (full)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="timeLimit">Time limit</label>
+                    <select id="timeLimit">
+                        <option value="10">10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30" selected>30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">60 minutes</option>
+                    </select>
+                </div>
+            </div>
+            <div class="hint" id="levelHint" style="margin-top:8px;"></div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-title step">Turn options on or off</h2>
+            <div class="checks opts">
+                <label><input type="checkbox" id="handsFree" checked>
+                    <span>Voice conversation<small>Interviewer speaks, you answer aloud. Needs a mic.</small></span></label>
+                <label><input type="checkbox" id="camOn" checked>
+                    <span>Camera for confidence<small>Your face adds to the confidence score. Video stays in your browser.</small></span></label>
+                <label><input type="checkbox" id="followups" checked>
+                    <span>Follow-up questions<small>May dig deeper into what you said.</small></span></label>
+                <label id="codingRoundLabel"><input type="checkbox" id="codingRound">
+                    <span><span id="codingRoundTitle">Coding questions at the end</span><small id="codingRoundHint">Two practical problems, reviewed not run.</small>
+                        <select id="codingLang" style="display:none; margin: 10px 0 0; width:auto;">
+                            <optgroup label="Software">
+                                <option value="python">Python</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="java">Java</option>
+                                <option value="cpp">C++</option>
+                                <option value="sql">SQL</option>
+                            </optgroup>
+                            <optgroup label="Hardware / embedded" id="langGroupHardware">
+                                <option value="embedded_c">Embedded C (microcontrollers)</option>
+                                <option value="verilog">Verilog (digital design)</option>
+                            </optgroup>
+                            <optgroup label="Calculations and cases" id="langGroupWorked">
+                                <option value="worked">Worked problem (calculation / case)</option>
+                            </optgroup>
+                        </select></span></label>
+            </div>
+        </section>
+
+        <button class="submit-btn" id="startBtn" style="margin-top:8px;">Start interview</button>
+        <div class="status-line" id="setupStatus"></div>
+    </div>
+
+    <div class="progress-bar" id="progressBar" style="display:none;">
+        <span id="progressText"></span>
+        <span class="timer" id="timerText"></span>
+        <button class="retry-btn" id="endEarlyBtn" type="button">End interview</button>
+    </div>
+
+    <div class="step-track" id="stepTrack" style="display:none;"><i id="stepFill" style="width:0"></i></div>
+
+
+    <div class="stage" id="stage">
+    <div class="side-col">
+    <aside class="avatar-pane" id="avatarPane" aria-live="polite">
+        <div class="avatar-frame" id="avatarArt"></div>
+        <div>
+            <div class="avatar-name" id="avatarName">Priya</div>
+            <div class="avatar-status" id="avatarStatus">Getting ready…</div>
+            <div class="avatar-settings">
+                <label for="avatarPicker">Interviewer</label>
+                <select id="avatarPicker"><option value="priya">Priya</option><option value="arjun">Arjun</option></select>
+                <label for="voiceSelect">Voice</label>
+                <select id="voiceSelect"><option value="">Browser default</option></select>
+                <p class="voice-note" id="voiceNote" style="display:none;">No Indian-English voice found on this device. Chrome or Edge on Windows or Android usually has one. Add "English (India)" in your system's speech settings.</p>
+            </div>
+        </div>
+    </aside>
+    <aside class="cam-card" id="camCard" aria-label="Your camera">
+        <div class="cam-video-wrap">
+            <video id="camVideo" autoplay muted playsinline></video>
+            <span class="cam-label">You</span>
+        </div>
+        <div class="cam-status"><i class="cam-dot"></i><span id="camStatus">Camera off</span></div>
+        <p class="cam-note">Your video stays in this browser. Only expression numbers are sent, and they feed your confidence score in the report.</p>
+    </aside>
+    </div>
+    <div class="stage-main">
+    <h2 class="feedback-heading" id="feedbackHeading" style="display:none;">Your answers and feedback</h2>
+    <div id="transcript"></div>
+
+    <div class="card" id="answerCard" style="display:none;">
+        <div class="hf-row">
+            <button class="hf-btn" id="hfBtn" type="button">Hands-free: OFF (click to turn on)</button>
+            <span>Answer is complete after a pause of
+                <select id="hfSilence">
+                    <option value="2000">2 s</option>
+                    <option value="3000" selected>3 s</option>
+                    <option value="4500">4.5 s</option>
+                </select>
+            </span>
+            <span>(tap the mic while listening to finish right away)</span>
+        </div>
+        <label for="answerBox">Your answer</label>
+        <div class="answer-input-row">
+            <textarea id="answerBox" placeholder="Type your answer here, or tap the mic to speak it..."></textarea>
+            <button class="mic-btn" id="micBtn" type="button" title="Speak your answer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+            </button>
+        </div>
+        <div class="voice-status" id="voiceStatus"></div>
+        <button class="submit-btn" id="answerBtn">Submit answer</button>
+        <div class="status-line" id="answerStatus"></div>
+    </div>
+
+    <div class="card" id="codingCard" style="display:none;">
+        <h2 style="margin:0 0 14px; font-family:var(--font-body); font-size: 18.5px; font-weight:600; display:flex; align-items:center; gap:8px;">Practical question <span class="tag cat" id="codingProgressTag"></span> <span class="tag cat" id="codingLangTag"></span></h2>
+        <div class="code-problem" id="codingProblem"></div>
+        <label for="codeEditor" id="codeEditorLabel">Your solution (plain editor, nothing is run)</label>
+        <textarea class="code-editor" id="codeEditor" spellcheck="false" autocomplete="off" autocapitalize="off"
+                  placeholder="Write your code here. Tab inserts spaces."></textarea>
+        <div class="code-meta"><span id="codeCount">0 lines</span><span id="codeDraft"></span></div>
+        <label for="codeExplain" id="codeExplainLabel">Explain your approach and time complexity (recommended)</label>
+        <textarea id="codeExplain" rows="3" placeholder="e.g. I use a dictionary to count words, so it runs in O(n) time and O(k) extra space..."></textarea>
+        <button class="submit-btn" id="codeSubmitBtn" style="margin-top:14px;">Submit solution</button>
+        <div class="status-line" id="codeStatus"></div>
+    </div>
+
+    <div class="card end-card report-card" id="endCard" style="display:none;">
+        <h2>Session complete</h2>
+        <p id="endReason"></p>
+        <div id="reportBox"></div>
+    </div>
+    </div>
+    </div>
+</div>
+
+<script src="/static/js/face_expression.js"></script>
+<script>
+const token = localStorage.getItem("access_token");
+if (!token) window.location.href = "/login";
+const authHeaders = { "Authorization": "Bearer " + token };
+
+const setupCard = document.getElementById("setupCard");
+const resumeSelect = document.getElementById("resumeSelect");
+const resumeHint = document.getElementById("resumeHint");
+const startBtn = document.getElementById("startBtn");
+const setupStatus = document.getElementById("setupStatus");
+const transcript = document.getElementById("transcript");
+const answerCard = document.getElementById("answerCard");
+const answerBox = document.getElementById("answerBox");
+const answerBtn = document.getElementById("answerBtn");
+const answerStatus = document.getElementById("answerStatus");
+const endCard = document.getElementById("endCard");
+const endReason = document.getElementById("endReason");
+const reportBox = document.getElementById("reportBox");
+const micBtn = document.getElementById("micBtn");
+const voiceStatus = document.getElementById("voiceStatus");
+
+function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const CATEGORY_LABELS = { resume_role: "Resume + role", behavioral: "Behavioral", situational: "Situational",
+                          topic: "Topic", case: "Case study", domain: "Job domain", coding: "Practical question" };
+const FOCUS_OPTIONS = {
+    hr: [
+        ["resume_role", "Resume + job role", "Why this role, your projects, your background"],
+        ["behavioral", "Behavioral", "\"Tell me about a time…\" questions"],
+        ["situational", "Situational", "\"What would you do if…\" scenarios"]
+    ],
+    technical: [
+        ["topic", "Specific topics", "Tools or skills you type, e.g. Power BI, SQL"],
+        ["resume_role", "Skills from resume + job role", "Your resume skills and what the role needs"],
+        ["case", "Case study", "Business / technical scenarios to reason through"]
+    ]
+};
+const LEVEL_HINTS = {
+    low: "Questions stay on fundamentals. You may get one slightly deeper question; a weak answer to it is never counted against you.",
+    medium: "Practical, applied questions at a steady level.",
+    hard: "Starts in depth (senior level) and stays between medium and hard."
+};
+let currentSession = null;
+let resumesById = {};
+// Hands-free voice mode state (declared up here so nothing touches it before init)
+let hfOn = false, hfBusy = false, hfAbort = false, hfForce = false;
+let hfStream = null, hfCtx = null, hfAnalyser = null, hfTimer = null, hfEmptyRounds = 0;
+let ttsToken = 0;
+
+const itypeRadios = document.querySelectorAll('input[name="itype"]');
+const focusChecks = document.getElementById("focusChecks");
+const topicsWrap = document.getElementById("topicsWrap");
+const topicsInput = document.getElementById("topicsInput");
+const domainWrap = document.getElementById("domainWrap");
+const levelSelect = document.getElementById("levelSelect");
+
+function currentType() { return document.querySelector('input[name="itype"]:checked').value; }
+
+function renderFocus() {
+    const type = currentType();
+    const defaults = type === "hr" ? ["resume_role", "behavioral", "situational"] : ["topic", "resume_role"];
+    focusChecks.innerHTML = FOCUS_OPTIONS[type].map(([val, label, sub]) => `
+        <label title="${sub}"><input type="checkbox" name="focus" value="${val}" ${defaults.includes(val) ? "checked" : ""}>
+            <span>${label}</span></label>`).join("");
+    focusChecks.querySelectorAll("input").forEach(i => i.addEventListener("change", syncFocusUi));
+    domainWrap.style.display = type === "hr" ? "flex" : "none";
+    syncFocusUi();
+}
+function selectedFocus() { return [...focusChecks.querySelectorAll("input:checked")].map(i => i.value); }
+function syncFocusUi() {
+    const show = currentType() === "technical" && selectedFocus().includes("topic");
+    topicsWrap.style.display = show ? "block" : "none";
+    if (show) renderTopicChips();
+}
+function renderTopicChips() {
+    const r = resumesById[resumeSelect.value];
+    const fromResume = (r && r.extracted && r.extracted.skills) ? r.extracted.skills.slice(0, 6) : [];
+    const common = ["Power BI", "SQL", "Excel", "Python", "Tableau", "React"];
+    const all = [...new Set([...fromResume, ...common])].slice(0, 10);
+    document.getElementById("topicChips").innerHTML =
+        all.map(t => `<button type="button" class="chip" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("");
+    document.querySelectorAll("#topicChips .chip").forEach(b => b.addEventListener("click", () => {
+        const cur = topicsInput.value.split(",").map(x => x.trim()).filter(Boolean);
+        if (!cur.some(x => x.toLowerCase() === b.dataset.t.toLowerCase())) cur.push(b.dataset.t);
+        topicsInput.value = cur.join(", ");
+    }));
+}
+itypeRadios.forEach(r => r.addEventListener("change", renderFocus));
+levelSelect.addEventListener("change", () => { document.getElementById("levelHint").textContent = LEVEL_HINTS[levelSelect.value]; });
+document.getElementById("levelHint").textContent = LEVEL_HINTS[levelSelect.value];
+renderFocus();
+
+
+// --- Live difficulty adaptation (shown while the interview runs) ---
+const DIFF_RANK = { easy: 1, medium: 2, hard: 3 };
+const cap = w => w ? w.charAt(0).toUpperCase() + w.slice(1) : "";
+let lastAdaptSeq = -1;          // so the badge only "pops" the first time a question is shown
+
+function adaptInfo(session, idx) {
+    const turns = session.turns, t = turns[idx], prev = idx > 0 ? turns[idx - 1] : null;
+    if (!prev) return { kind: "start", text: `Difficulty: ${cap(t.difficulty)}`, note: "Questions adapt to your answers as you go." };
+    if (t.is_followup) return { kind: "followup", text: `Follow-up · ${cap(t.difficulty)}`, note: "Digging a little deeper into your last answer." };
+    const a = DIFF_RANK[prev.difficulty] || 2, b = DIFF_RANK[t.difficulty] || 2;
+    if (b > a) return { kind: "up", text: `Difficulty: ${cap(prev.difficulty)} → ${cap(t.difficulty)}`, arrow: "↑",
+                        note: "Your recent answers were strong, so the questions are getting tougher." };
+    if (b < a) return { kind: "down", text: `Difficulty: ${cap(prev.difficulty)} → ${cap(t.difficulty)}`, arrow: "↓",
+                        note: "Let's firm up the fundamentals before stretching again. That's how practice works." };
+    return { kind: "same", text: `Difficulty: ${cap(t.difficulty)} (steady)`, note: "Holding this level while we see how you handle it." };
+}
+
+function journeyDots(session, idx) {
+    const items = session.turns.slice(0, idx + 1).map((t, i) => [t, i]).filter(([t]) => t.category !== "coding");
+    return `<span class="journey-dots" aria-label="Difficulty so far">` + items.map(([t, i]) =>
+        `<span class="jdot ${t.difficulty} ${i === idx ? "now" : ""}" title="Question ${i + 1}: ${cap(t.difficulty)}">${(t.difficulty || "?")[0].toUpperCase()}</span>`
+    ).join("") + `</span>`;
+}
+
+function adaptBannerHtml(session, idx) {
+    const info = adaptInfo(session, idx);
+    const changed = (info.kind === "up" || info.kind === "down") && idx !== lastAdaptSeq;
+    lastAdaptSeq = idx;
+    return `<div class="adapt-banner ${info.kind} ${changed ? "changed" : ""}" aria-live="polite">
+        <span class="adapt-badge">${esc(info.text)}${info.arrow ? ` <span class="arrow">${info.arrow}</span>` : ""}</span>
+        <span class="adapt-note">${esc(info.note)}</span>
+        ${journeyDots(session, idx)}
+    </div>`;
+}
+
+// Report: bar per question (height = difficulty, number = score)
+function journeyChartHtml(session) {
+    const items = session.turns.filter(t => t.answer_text !== null && t.category !== "coding");
+    if (!items.length) return "";
+    const H = { easy: 28, medium: 52, hard: 76 };
+    const cols = items.map((t, n) => `<div class="jcol" title="${cap(t.difficulty)}${t.is_followup ? " (follow-up)" : ""}">
+            <span class="jscore">${t.overall_score ?? "–"}</span>
+            <div class="jbar ${t.difficulty}" style="height:${H[t.difficulty] || 52}px"></div>
+            <span class="jlabel">Q${n + 1}</span></div>`).join("");
+    return `<div class="journey-card">
+        <div class="journey-chart">${cols}</div>
+        <div class="journey-note">Bar height is the question difficulty (short = easy, tall = hard). The number above each bar is your score for that answer.</div></div>`;
+}
+
+function difficultyTag(d) {
+    return `<span class="tag difficulty-${d}">${d}</span>`;
+}
+
+const EXPLAIN_MARK = "=== Candidate's explanation ===";
+function renderAnswer(t) {
+    if (t.category !== "coding") return `<div class="a-bubble" style="margin-top:10px;">${esc(t.answer_text)}</div>`;
+    const [code, expl] = t.answer_text.split(EXPLAIN_MARK);
+    return `<div class="code-answer">${esc(code.trimEnd())}</div>` +
+        (expl && expl.trim() ? `<div class="a-bubble" style="margin-top:10px;"><strong>Explanation:</strong> ${esc(expl.trim())}</div>` : "");
+}
+
+function turnMeta(t) {
+    return `<span class="tag skill">${esc(t.skill)}</span>
+                ${difficultyTag(t.difficulty)}
+                ${t.category && CATEGORY_LABELS[t.category] ? `<span class="tag cat">${CATEGORY_LABELS[t.category]}</span>` : ""}
+                ${t.is_followup ? `<span class="tag cat" title="Based on your previous answer">follow-up</span>` : ""}
+                ${t.is_stretch ? `<span class="tag stretch" title="Deeper than your selected level — won't count against you">stretch</span>` : ""}`;
+}
+const LISTEN_BTN = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> Listen to the question`;
+
+function renderTranscript(session) {
+    if (session.status === "active") {
+        // During the interview: exactly one question on screen, no history, no chat bubbles.
+        const i = session.turns.length - 1;
+        const t = session.turns[i];
+        if (!t || t.answer_text !== null || t.category === "coding") { transcript.innerHTML = ""; return; }
+        transcript.innerHTML = `
+        <div class="q-card" role="group" aria-label="Current question">
+            ${adaptBannerHtml(session, i)}
+            <div class="turn-meta">${turnMeta(t)}</div>
+            <p class="q-text">${esc(t.question_text)}</p>
+            <button class="speak-btn" data-idx="${i}" type="button">${LISTEN_BTN}</button>
+        </div>`;
+        transcript.querySelectorAll(".speak-btn").forEach(btn => {
+            btn.addEventListener("click", () => speakText(t.question_text, btn));
+        });
+        return;
+    }
+    // After the interview: review every question with your answer, feedback and suggestions.
+    const shown = session.turns.map((t, i) => [t, i]).filter(([t]) => !(t.category === "coding" && t.answer_text === null));
+    const tools = `<div class="review-bar">
+        <p class="review-sub">Tap a question to see your answer, the feedback and suggestions to improve it.</p>
+        <div class="rv-tools"><button type="button" data-rv="open">Expand all</button><button type="button" data-rv="close">Collapse all</button></div>
+    </div>`;
+    transcript.innerHTML = tools + shown.map(([t, i], n) => {
+        const has = t.overall_score !== null && t.overall_score !== undefined;
+        const cls = !has ? "" : (t.overall_score >= 8 ? "hi" : t.overall_score >= 5 ? "mid" : "lo");
+        const coding = t.category === "coding";
+        return `
+        <details class="turn">
+            <summary><span class="sum-q">${n + 1}. ${esc(t.question_text)}</span>
+                <span class="sum-right">${t.suggestions ? '<span class="sum-chip">Suggestions saved</span>' : ""}${has ? `<span class="sum-score ${cls}">${t.overall_score}/10</span>` : ""}</span></summary>
+            <div class="turn-body">
+                <div class="turn-meta">${turnMeta(t)}</div>
+                ${coding ? `<div class="q-bubble" style="white-space:pre-wrap;">${esc(t.question_text)}</div>` : ""}
+                ${t.answer_text ? `<div class="ans-label">Your answer</div>${renderAnswer(t)}` : ""}
+                ${has || t.eval_error ? `<div class="ans-label">Feedback</div>` : ""}
+                ${renderEval(t)}
+            </div>
+        </details>`;
+    }).join("");
+}
+
+transcript.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rv]");
+    if (!b) return;
+    transcript.querySelectorAll("details.turn").forEach(d => { d.open = b.dataset.rv === "open"; });
+});
+
+// --- Text-to-speech (browser SpeechSynthesis — no server round trip) ---
+const avatarPane = document.getElementById("avatarPane");
+const avatarStatus = document.getElementById("avatarStatus");
+function setAvatarSpeaking(on) {
+    avatarPane.classList.toggle("speaking", on);
+    avatarStatus.textContent = on ? "Asking the question…" : "Your turn. Take your time.";
+}
+
+// ---------- Your camera + facial-expression tracking ----------
+const camCard = document.getElementById("camCard");
+const camStatus = document.getElementById("camStatus");
+const faceTracker = new FaceExpression.Tracker({
+    video: document.getElementById("camVideo"),
+    // Count frames only while the candidate is answering a spoken/typed question, not while the interviewer talks.
+    shouldSample: () => answerCard.style.display === "block" && !avatarPane.classList.contains("speaking"),
+    onStatus: (state, text) => {
+        camCard.classList.remove("loading", "denied", "face", "noface");
+        if (state === "off") { camCard.classList.remove("on"); return; }
+        camCard.classList.add("on");
+        if (["loading", "denied", "face", "noface"].includes(state)) camCard.classList.add(state);
+        camStatus.textContent = text;
+    },
+});
+// ---------- Interviewer avatar (two characters + optional real photo) ----------
+const AV_PEOPLE = {
+    priya: { name: "Priya", gender: "f" },
+    arjun: { name: "Arjun", gender: "m" }
+};
+function avEyes(cx, iris) {
+    return `<g class="av-eyes">
+        <path d="M${cx-12} 90 Q${cx} 80 ${cx+12} 90 Q${cx} 97 ${cx-12} 90Z" fill="#fbf7f3"/>
+        <circle cx="${cx}" cy="89.5" r="5.2" fill="${iris}"/><circle cx="${cx}" cy="89.5" r="2.4" fill="#120c0a"/>
+        <circle cx="${cx+1.8}" cy="87.7" r="1.5" fill="#fff"/>
+        <path d="M${cx-13} 90 Q${cx} 79 ${cx+13} 90" fill="none" stroke="#1a110e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M${cx-9} 94.5 Q${cx} 98 ${cx+9} 94.5" fill="none" stroke="#00000022" stroke-width="1.2"/>
+    </g>`;
+}
+function avMouth(lip, lipDark) {
+    return `
+    <path class="av-mouth-smile" d="M85 119 Q92 115.5 100 117.5 Q108 115.5 115 119 Q108 128.5 100 128.8 Q92 128.5 85 119Z" fill="${lip}"/>
+    <path class="av-mouth-smile" d="M86 119.4 Q100 123.4 114 119.4" fill="none" stroke="${lipDark}" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="av-mouth-open">
+        <path d="M86.5 118.5 Q100 114 113.5 118.5 Q113 134 100 135 Q87 134 86.5 118.5Z" fill="#4a1511"/>
+        <path d="M90 118.2 Q100 115.8 110 118.2 L109.4 122.6 Q100 121 90.6 122.6Z" fill="#fbf7f3"/>
+        <ellipse cx="100" cy="130" rx="6.5" ry="3.4" fill="#c4585a"/>
+        <path d="M86.5 118.5 Q100 114 113.5 118.5" fill="none" stroke="${lipDark}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M88 126 Q100 137 112 126" fill="none" stroke="${lip}" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+}
+function avSvg(who) {
+    const f = who === "priya";
+    const skin = f ? "#c98f68" : "#bb8058", skinHi = f ? "#e0a981" : "#d49a70", skinLo = f ? "#a8714f" : "#9a6340";
+    const hairHi = "#4a3835", iris = f ? "#4a2b1b" : "#3d2416";
+    const lip = f ? "#a8453f" : "#9b5446", lipDark = f ? "#7d2c2a" : "#6e3329";
+    const id = "a" + who;
+    const defs = `<defs>
+        <radialGradient id="${id}s" cx="46%" cy="38%" r="68%"><stop offset="0" stop-color="${skinHi}"/><stop offset=".6" stop-color="${skin}"/><stop offset="1" stop-color="${skinLo}"/></radialGradient>
+        <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hairHi}"/><stop offset=".45" stop-color="#171110"/><stop offset="1" stop-color="#0d0908"/></linearGradient>
+        <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef2"/><stop offset="1" stop-color="#c9d5dd"/></linearGradient>
+        <linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00000055"/><stop offset="1" stop-color="#00000000"/></linearGradient>
+        <linearGradient id="${id}j" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${f ? "#26335a" : "#2e3440"}"/><stop offset="1" stop-color="${f ? "#161e3a" : "#1a1e27"}"/></linearGradient>
+    </defs>`;
+    const bg = `<rect width="200" height="200" fill="url(#${id}b)"/>
+        <rect x="10" y="30" width="46" height="90" rx="4" fill="#ffffff55"/><rect x="150" y="20" width="40" height="70" rx="4" fill="#ffffff40"/>`;
+    const body = f
+      ? `<path d="M44 196 C42 150 40 118 54 84 L146 84 C160 118 158 150 156 196Z" fill="url(#${id}h)"/>
+         <path d="M10 200 C12 170 40 154 76 148 L124 148 C160 154 188 170 190 200Z" fill="url(#${id}j)"/>
+         <path d="M76 148 L100 184 L124 148 L114 144 L100 158 L86 144Z" fill="#f6f2ee"/>
+         <path d="M76 148 L100 184 L88 200 L60 200Z M124 148 L100 184 L112 200 L140 200Z" fill="#1d2848"/>`
+      : `<path d="M8 200 C10 168 40 152 74 148 L126 148 C160 152 190 168 192 200Z" fill="url(#${id}j)"/>
+         <path d="M74 148 L100 166 L126 148 L120 142 L100 154 L80 142Z" fill="#f6f2ee"/>
+         <path d="M94 160 L106 160 L110 200 L90 200Z" fill="#7a1f2b"/><path d="M94 156 L106 156 L104 164 L96 164Z" fill="#8c2634"/>
+         <path d="M74 148 L96 176 L84 200 L56 200Z M126 148 L104 176 L116 200 L144 200Z" fill="#232833"/>`;
+    const neck = `<path d="M${f?84:82} 118 L${f?116:118} 118 L${f?118:122} 154 Q100 166 ${f?82:78} 154Z" fill="url(#${id}s)"/>
+        <path d="M${f?84:82} 118 L${f?116:118} 118 L${f?116:118} 140 Q100 150 ${f?84:82} 140Z" fill="url(#${id}n)"/>`;
+    const headPath = f
+      ? "M59 86 C59 54 78 38 100 38 C122 38 141 54 141 86 C141 114 124 140 100 142 C76 140 59 114 59 86Z"
+      : "M57 86 C57 54 77 38 100 38 C123 38 143 54 143 86 C143 116 128 143 100 145 C72 143 57 116 57 86Z";
+    const ears = `<ellipse cx="${f?58:56}" cy="94" rx="5.5" ry="10" fill="${skinLo}"/><ellipse cx="${f?142:144}" cy="94" rx="5.5" ry="10" fill="${skinLo}"/>`
+        + (f ? `<circle cx="58" cy="106" r="2.6" fill="#f0c860"/><circle cx="142" cy="106" r="2.6" fill="#f0c860"/>` : "");
+    const hair = f
+      ? `<path d="M56 94 C48 52 72 28 102 29 C134 30 154 56 144 98 C142 74 130 58 112 50 C98 62 74 66 62 90 Z" fill="url(#${id}h)"/>
+         <path d="M100 32 C86 44 70 62 60 90 C64 70 78 52 100 32Z" fill="${hairHi}" opacity=".55"/>`
+      : `<path d="M55 90 C50 50 72 28 102 28 C134 29 152 52 145 90 C143 72 134 60 118 56 C96 62 74 60 64 78 Z" fill="url(#${id}h)"/>
+         <path d="M66 50 C80 36 100 32 118 36" stroke="${hairHi}" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`;
+    const brows = f
+      ? `<path d="M69 78 Q81 70 94 76" fill="none" stroke="#1d1412" stroke-width="3.2" stroke-linecap="round"/><path d="M106 76 Q119 70 131 78" fill="none" stroke="#1d1412" stroke-width="3.2" stroke-linecap="round"/>`
+      : `<path d="M68 79 Q81 70 95 76" fill="none" stroke="#17100e" stroke-width="4.6" stroke-linecap="round"/><path d="M105 76 Q119 70 132 79" fill="none" stroke="#17100e" stroke-width="4.6" stroke-linecap="round"/>`;
+    const stubble = f ? "" : `<path d="M62 100 C64 130 82 142 100 143 C118 142 136 130 138 100 C130 128 114 134 100 134 C86 134 70 128 62 100Z" fill="#2a1c17" opacity=".16"/>
+        <path d="M86 112 Q100 108 114 112 Q108 114 100 113 Q92 114 86 112Z" fill="#2a1c17" opacity=".35"/>`;
+    const face = `<g class="av-head">
+        ${ears}
+        <path d="${headPath}" fill="url(#${id}s)"/>
+        <ellipse cx="78" cy="108" rx="9" ry="6" fill="#c8605a" opacity=".16"/><ellipse cx="122" cy="108" rx="9" ry="6" fill="#c8605a" opacity=".16"/>
+        ${stubble}
+        ${hair}${brows}
+        ${avEyes(82, iris)}${avEyes(118, iris)}
+        <path d="M100 90 C98 100 95 105 97.5 108.5 Q100 110.5 104 108.5" fill="none" stroke="${skinLo}" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="96.4" cy="108.4" rx="1.6" ry="1" fill="#6b3b28" opacity=".5"/><ellipse cx="103.6" cy="108.4" rx="1.6" ry="1" fill="#6b3b28" opacity=".5"/>
+        ${avMouth(lip, lipDark)}
+    </g>`;
+    return `<svg class="avatar-svg" viewBox="0 0 200 200" role="img" aria-label="Your interviewer ${AV_PEOPLE[who].name}">${defs}${bg}${body}${neck}${face}</svg>`;
+}
+
+let avatarWho = "priya", avatarPhotoOk = false;
+function paintAvatar() {
+    const art = document.getElementById("avatarArt");
+    if (avatarPhotoOk) { art.innerHTML = `<img class="avatar-photo" src="/static/interviewer.jpg" alt="Your interviewer">`; return; }
+    art.innerHTML = avSvg(avatarWho);
+}
+function setAvatar(who) {
+    avatarWho = who;
+    document.getElementById("avatarPicker").value = who;
+    try { localStorage.setItem("iv_avatar", who); } catch (e) {}
+    document.getElementById("avatarName").textContent = AV_PEOPLE[who].name;
+    paintAvatar();
+    pickVoice(true);
+}
+(function initAvatar() {
+    try { const w = localStorage.getItem("iv_avatar"); if (AV_PEOPLE[w]) avatarWho = w; } catch (e) {}
+    const probe = new Image();
+    probe.onload = () => { avatarPhotoOk = true; document.getElementById("avatarPicker").style.display = "none"; paintAvatar(); };
+    probe.src = "/static/interviewer.jpg?v=" + Date.now();
+    document.getElementById("avatarPicker").value = avatarWho;
+    document.getElementById("avatarName").textContent = AV_PEOPLE[avatarWho].name;
+    paintAvatar();
+})();
+
+// ---------- Indian-English voice ----------
+const FEMALE_HINT = /neerja|heera|veena|swara|priya|kalpana|female|zira|aditi|raveena/i;
+const MALE_HINT = /prabhat|ravi|rishi|hemant|madhur|male|kabir/i;
+let chosenVoice = null;
+function listVoices() { return ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : []; }
+function pickVoice(auto) {
+    const sel = document.getElementById("voiceSelect");
+    const all = listVoices();
+    const indian = all.filter(v => /^en[-_]IN$/i.test(v.lang));
+    const english = all.filter(v => /^en/i.test(v.lang));
+    // fill dropdown: Indian voices first
+    const opts = [...indian, ...english.filter(v => !indian.includes(v))];
+    sel.innerHTML = opts.map(v => `<option value="${esc(v.name)}">${esc(v.name.replace(/^Microsoft |^Google /, ""))} (${esc(v.lang)})</option>`).join("") || `<option value="">Browser default</option>`;
+    let saved = null;
+    try { saved = auto === true ? null : localStorage.getItem("iv_voice"); } catch (e) {}
+    const wantF = AV_PEOPLE[avatarWho].gender === "f";
+    const rank = v => (/natural|online/i.test(v.name) ? 3 : 0) + ((wantF ? FEMALE_HINT : MALE_HINT).test(v.name) ? 2 : 0) + ((wantF ? MALE_HINT : FEMALE_HINT).test(v.name) ? -2 : 0);
+    let v = saved && opts.find(o => o.name === saved);
+    if (!v) v = (indian.slice().sort((a, b) => rank(b) - rank(a))[0]) || (english.find(o => /india/i.test(o.name))) || null;
+    chosenVoice = v;
+    if (v) sel.value = v.name;
+    document.getElementById("voiceNote").style.display = (indian.length || !all.length) ? "none" : "block";
+}
+document.getElementById("voiceSelect").addEventListener("change", e => {
+    chosenVoice = listVoices().find(v => v.name === e.target.value) || null;
+    try { localStorage.setItem("iv_voice", e.target.value); } catch (er) {}
+    speakText("Hello, I am your interviewer. Let's begin.", null);
+});
+document.getElementById("avatarPicker").addEventListener("change", e => setAvatar(e.target.value));
+if ("speechSynthesis" in window) {
+    pickVoice();
+    window.speechSynthesis.addEventListener("voiceschanged", () => pickVoice());
+}
+
+function speakText(text, triggerBtn, onDone) {
+    const myToken = ++ttsToken;
+    let finished = false, fallback = null;
+    const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(fallback);
+        if (triggerBtn) triggerBtn.classList.remove("speaking");
+        if (myToken === ttsToken) setAvatarSpeaking(false);
+        // A newer utterance (or a cancel) supersedes this one: don't fire its callback.
+        if (onDone && myToken === ttsToken) onDone();
+    };
+    if (!("speechSynthesis" in window)) {
+        if (triggerBtn) triggerBtn.title = "Speech playback isn't supported in this browser.";
+        finish();
+        return;
+    }
+    window.speechSynthesis.cancel(); // don't overlap multiple readings
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.95;
+    utterance.lang = chosenVoice ? chosenVoice.lang : "en-IN";
+    if (chosenVoice) utterance.voice = chosenVoice;
+    if (triggerBtn) triggerBtn.classList.add("speaking");
+    setAvatarSpeaking(true);
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    // Some browsers never fire onend for long text; estimate a safety timeout.
+    fallback = setTimeout(finish, text.split(/\s+/).length * 500 + 5000);
+    window.speechSynthesis.speak(utterance);
+}
+
+// Auto-read each new question aloud as soon as it appears, once per question.
+let autoSpokenCount = 0;
+function maybeAutoSpeakLatest(session) {
+    const turns = session.turns;
+    const lastTurn = turns[turns.length - 1];
+    if (turns.length > autoSpokenCount && lastTurn && lastTurn.answer_text === null) {
+        autoSpokenCount = turns.length;
+        if (lastTurn.category === "coding") {
+            const title = (lastTurn.question_text.split("\n")[0] || "").replace("Practical question: ", "");
+            speakText(`Next, a practical question. ${title}. Read the problem on screen and write your solution in the editor.`, null);
+        } else {
+            speakText(lastTurn.question_text, null, () => { if (hfOn) hfListen(); });
+        }
+    }
+}
+
+function renderEval(t) {
+    // Scores and feedback are part of the report: never shown while the interview is running.
+    if (!currentSession || currentSession.status !== "completed") return "";
+    if (t.overall_score !== null && t.overall_score !== undefined) {
+        return `
+            <div class="eval-box">
+                <div class="eval-scores">
+                    <span class="eval-score">${t.category === "coding" ? "Correctness" : (currentSession && currentSession.interview_type === "hr" ? "Content" : "Technical")} <strong>${t.score_technical}/10</strong></span>
+                    <span class="eval-score">${t.category === "coding" ? "Code quality" : "Communication"} <strong>${t.score_communication}/10</strong></span>
+                    <span class="eval-score">${t.category === "coding" ? "Edge cases" : "Confidence"} <strong>${t.score_confidence}/10</strong></span>
+                    ${t.category !== "coding" && t.score_face != null ? `<span class="eval-score">Expression <strong>${t.score_face}/10</strong></span>` : ""}
+                    <span class="eval-score">Overall <strong>${t.overall_score}/10</strong></span>
+                </div>
+                <div class="eval-feedback">${esc(t.eval_feedback || "")}</div>
+                ${suggSectionHtml(t)}
+            </div>
+        `;
+    }
+    if (t.eval_error) {
+        return `<div class="eval-box"><div class="eval-error">Not scored — the local model was unavailable. Use “Regenerate report” to try again.</div></div>`;
+    }
+    return "";
+}
+
+
+// --- "Suggestions to improve my answer" ---
+function suggCardHtml(data) {
+    const items = ((data && data.suggestions) || []).map(x => `<li>${esc(x)}</li>`).join("");
+    return `<div class="sugg-card">
+        <div class="sugg-head"><strong>Suggestions to improve this answer</strong>
+            <button type="button" class="sugg-regen">Get new suggestions</button></div>
+        <ul class="sugg-list">${items}</ul>
+    </div>`;
+}
+function suggSectionHtml(t) {
+    // Only for written answers that exist; practical (code) answers don't get written suggestions.
+    if (t.category === "coding" || !t.answer_text) return "";
+    return `<div class="sugg-wrap" data-turn="${t.id}">${t.suggestions
+        ? suggCardHtml(t.suggestions)
+        : `<button type="button" class="sugg-btn">Give me suggestions to improve this answer</button>`}</div>`;
+}
+async function requestSuggestions(wrap, force) {
+    const turnId = wrap.dataset.turn;
+    const btn = wrap.querySelector(".sugg-btn, .sugg-regen");
+    const oldLabel = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Thinking of suggestions… (5–15 seconds)"; }
+    wrap.querySelectorAll(".sugg-error").forEach(e => e.remove());
+    try {
+        const res = await fetch(`/interview/${currentSession.id}/turns/${turnId}/suggestions${force ? "?force=true" : ""}`,
+                                { method: "POST", headers: authHeaders });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || "Couldn't write suggestions. Please try again.");
+        const i = currentSession.turns.findIndex(x => String(x.id) === String(turnId));
+        if (i >= 0) currentSession.turns[i].suggestions = data.suggestions;
+        wrap.innerHTML = suggCardHtml(data.suggestions);
+    } catch (err) {
+        if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+        wrap.insertAdjacentHTML("beforeend", `<div class="sugg-error">${esc(err.message)}</div>`);
+    }
+}
+transcript.addEventListener("click", (e) => {
+    const wrap = e.target.closest(".sugg-wrap");
+    if (!wrap) return;
+    if (e.target.closest(".sugg-btn")) requestSuggestions(wrap, false);
+    else if (e.target.closest(".sugg-regen")) requestSuggestions(wrap, true);
+});
+
+// --- PDF download + share link ---
+async function downloadReportPdf(btn) {
+    const old = btn.textContent; btn.disabled = true; btn.textContent = "Preparing PDF…";
+    try {
+        const res = await fetch(`/interview/${currentSession.id}/report.pdf`, { headers: authHeaders });
+        if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.detail || "Couldn't create the PDF."); }
+        const url = URL.createObjectURL(await res.blob());
+        const a = document.createElement("a"); a.href = url; a.download = `interview-report-${currentSession.id}.pdf`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) { alert(err.message); }
+    finally { btn.disabled = false; btn.textContent = old; }
+}
+function shareUrl(token) { return `${location.origin}/r/${token}`; }
+function paintShareBox() {
+    const box = document.getElementById("shareBox"), btn = document.getElementById("shareBtn");
+    if (!box || !btn) return;
+    const token = currentSession && currentSession.share_token;
+    if (!token) { box.style.display = "none"; btn.textContent = "Get a shareable link"; return; }
+    btn.textContent = "Show share link";
+    box.style.display = "block";
+    box.innerHTML = `<div class="share-row">
+            <input class="text-in" id="shareUrl" readonly value="${esc(shareUrl(token))}" aria-label="Shareable report link">
+            <button class="btn btn-ghost" id="shareCopy" type="button">Copy link</button>
+            <button class="btn btn-ghost" id="shareOff" type="button">Turn off link</button></div>
+        <p class="hint">Anyone who has this link can read this report, including your answers, until you turn the link off.</p>`;
+    document.getElementById("shareCopy").addEventListener("click", async (e) => {
+        const input = document.getElementById("shareUrl");
+        try { await navigator.clipboard.writeText(input.value); } catch (_) { input.select(); document.execCommand("copy"); }
+        e.target.textContent = "Copied"; setTimeout(() => { e.target.textContent = "Copy link"; }, 1500);
+    });
+    document.getElementById("shareOff").addEventListener("click", async () => {
+        if (!confirm("Turn off the link? Anyone using it will no longer be able to open this report.")) return;
+        const res = await fetch(`/interview/${currentSession.id}/share`, { method: "DELETE", headers: authHeaders });
+        if (res.ok) { currentSession.share_token = null; paintShareBox(); }
+    });
+}
+async function createShareLink(btn) {
+    if (currentSession.share_token) { paintShareBox(); document.getElementById("shareUrl")?.select(); return; }
+    btn.disabled = true;
+    try {
+        const res = await fetch(`/interview/${currentSession.id}/share`, { method: "POST", headers: authHeaders });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(d.detail || "Couldn't create the link.");
+        currentSession.share_token = d.share_token;
+        paintShareBox();
+        document.getElementById("shareUrl")?.select();
+    } catch (err) { alert(err.message); }
+    finally { btn.disabled = false; }
+}
+
+function readinessLabel(readiness) {
+    const labels = {
+        "ready": "Interview-ready",
+        "close to ready": "Almost there",
+        "needs some practice": "Building up",
+        "needs significant practice": "Just getting started"
+    };
+    return labels[readiness] || readiness;
+}
+
+function readinessClass(readiness) {
+    if (readiness === "ready") return "ready";
+    if (readiness === "close to ready") return "close";
+    if (readiness === "needs some practice") return "some";
+    return "significant";
+}
+
+function renderReport(report) {
+    if (!report) {
+        reportBox.innerHTML = `<div class="report-box"><p class="status-line">Scoring your answers and writing your report… this can take a minute.</p></div>`;
+        return;
+    }
+
+    const avgs = report.averages || {};
+    const tiles = ["overall", "technical", "communication", "confidence", "expression"]
+        .filter(k => avgs[k] !== null && avgs[k] !== undefined)
+        .map(k => `<div class="score-tile ${k === "overall" ? "overall" : ""}"><strong>${avgs[k]}<small>/10</small></strong><span>${k}</span></div>`)
+        .join("");
+    const good = report.strengths.length ? `<div class="rp-col good"><div class="report-col-title">Strengths</div>
+            <ul class="report-list">${report.strengths.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+    const work = report.weaknesses.length ? `<div class="rp-col work"><div class="report-col-title">Next steps to work on</div>
+            <ul class="report-list">${report.weaknesses.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+    const journey = currentSession ? journeyChartHtml(currentSession) : "";
+
+    reportBox.innerHTML = `
+        <div class="report-box">
+            <div class="rp-head">
+                <span class="readiness-pill ${readinessClass(report.readiness)}">${readinessLabel(report.readiness)}</span>
+                <div class="report-actions">
+                    <button class="btn btn-primary" id="pdfBtn" type="button">Download PDF report</button>
+                    <button class="btn btn-ghost" id="shareBtn" type="button">Get a shareable link</button>
+                </div>
+            </div>
+            <div class="share-box" id="shareBox" style="display:none;"></div>
+            <div class="score-grid">${tiles}</div>
+            <div class="rp-summary">${report.summary}</div>
+            ${(good || work) ? `<div class="rp-cols">${good}${work}</div>` : ""}
+            <div class="rp-next">
+                <div class="report-col-title">What to practise next</div>
+                <div class="report-recommendation">${report.recommendation}</div>
+            </div>
+            ${journey ? `<details class="rp-more"><summary>How the difficulty adapted to you</summary>${journey}</details>` : ""}
+            <div class="rp-foot"><button class="retry-btn" id="retryReportBtn">Regenerate report</button></div>
+        </div>
+    `;
+
+    document.getElementById("pdfBtn").addEventListener("click", (e) => downloadReportPdf(e.currentTarget));
+    document.getElementById("shareBtn").addEventListener("click", (e) => createShareLink(e.currentTarget));
+    paintShareBox();
+
+    document.getElementById("retryReportBtn").addEventListener("click", async (e) => {
+        e.target.disabled = true;
+        e.target.textContent = "Regenerating…";
+        try {
+            const res = await fetch(`/interview/${currentSession.id}/report/regenerate`, {
+                method: "POST",
+                headers: authHeaders
+            });
+            const data = await res.json();
+            if (res.ok) { currentSession = data; renderTranscript(data); renderReport(data.report); }
+        } finally {
+            if (document.getElementById("retryReportBtn")) {
+                document.getElementById("retryReportBtn").disabled = false;
+            }
+        }
+    });
+}
+
+// --- Session limits: "Question X of N" + countdown ---
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const timerText = document.getElementById("timerText");
+const endEarlyBtn = document.getElementById("endEarlyBtn");
+let timerInterval = null;
+let secondsLeft = 0;
+
+function formatClock(total) {
+    const m = Math.floor(total / 60), s = total % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function updateProgress(session) {
+    clearInterval(timerInterval);
+    if (session.status !== "active") {
+        progressBar.style.display = "none";
+        document.getElementById("stepTrack").style.display = "none";
+        return;
+    }
+    progressBar.style.display = "flex";
+    const total = (session.max_questions || 1) + (session.coding_round ? (session.practical_questions || 0) : 0);
+    document.getElementById("stepTrack").style.display = "block";
+    document.getElementById("stepFill").style.width = Math.min(100, Math.round(100 * (session.turns.length - 1) / total)) + "%";
+    const kind = (session.interview_type === "hr" ? "HR" : "Technical") + " · " + session.level + " level";
+    const lastT = session.turns[session.turns.length - 1];
+    const inCoding = lastT && lastT.category === "coding";
+    if (inCoding) {
+        const n = session.turns.filter(t => t.category === "coding").length;
+        progressText.textContent = `${kind} — Practical question ${n} of ${session.practical_questions || n}`;
+        timerText.textContent = "";          // the practical questions at the end are untimed
+        return;
+    }
+    progressText.textContent = `${kind} — Question ${session.turns.length} of ${session.max_questions}` +
+        (session.coding_round ? ` + ${session.practical_questions} practical` : "");
+    secondsLeft = session.seconds_remaining ?? 0;
+    paintTimer();
+    timerInterval = setInterval(() => {
+        secondsLeft = Math.max(0, secondsLeft - 1);
+        paintTimer();
+        if (secondsLeft === 0) { clearInterval(timerInterval); handleTimeUp(); }
+    }, 1000);
+}
+
+function paintTimer() {
+    timerText.textContent = `${formatClock(secondsLeft)} left`;
+    timerText.classList.toggle("low", secondsLeft <= 60);
+}
+
+async function finishInterview() {
+    const res = await fetch(`/interview/${currentSession.id}/finish`, { method: "POST", headers: authHeaders });
+    if (res.ok) renderSession(await res.json());
+}
+
+function handleTimeUp() {
+    const lastT = currentSession && currentSession.turns[currentSession.turns.length - 1];
+    if (lastT && lastT.category === "coding") return;   // practical questions are untimed
+    // If an answer is half-written, submit it (the server then closes the
+    // session because time is up); otherwise just end the interview.
+    if (answerBox.value.trim()) answerBtn.click();
+    else finishInterview();
+}
+
+endEarlyBtn.addEventListener("click", () => {
+    if (confirm("End the interview now? Questions you've already answered will still be scored in your report.")) {
+        finishInterview();
+    }
+});
+
+// The report is generated in the background after the last answer, so
+// the completion screen appears immediately; poll until it's ready.
+let reportPoller = null;
+function pollForReport(sessionId) {
+    if (reportPoller) return;
+    let attempts = 0;
+    reportPoller = setInterval(async () => {
+        attempts++;
+        try {
+            const res = await fetch(`/interview/${sessionId}`, { headers: authHeaders });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.report) {
+                    clearInterval(reportPoller); reportPoller = null;
+                    currentSession = data;
+                    renderTranscript(data);     // per-answer scores + feedback now exist
+                    renderReport(data.report);
+                    return;
+                }
+            }
+        } catch (e) { /* try again next tick */ }
+        if (attempts >= 300) {  // ~10 minutes (every answer is scored before the report): stop; "Regenerate report" is still available
+            clearInterval(reportPoller); reportPoller = null;
+            reportBox.innerHTML = `<div class="report-box"><p class="status-line">The report is taking longer than expected. <button class="retry-btn" id="retryLateReport" type="button">Try again</button></p></div>`;
+            document.getElementById("retryLateReport").addEventListener("click", async () => {
+                const r = await fetch(`/interview/${sessionId}/report/regenerate`, { method: "POST", headers: authHeaders });
+                if (r.ok) { const d = await r.json(); currentSession = d; renderTranscript(d); renderReport(d.report); }
+            });
+        }
+    }, 2000);
+}
+
+function renderSession(session) {
+    if (hfBusy) hfAbort = true;   // answered some other way (typed/clicked): drop the current listen
+    currentSession = session;
+    document.querySelector('.page-head').style.display = session.status === 'active' ? 'none' : '';
+    document.querySelector('.practice-note').style.display = session.status === 'active' ? 'none' : '';
+    document.getElementById('stage').classList.toggle('with-avatar', session.status === 'active');
+    document.querySelector('.page').classList.toggle('wide', session.status === 'active');
+    if (session.status === 'active') setAvatarSpeaking(false);
+    updateProgress(session);
+    renderTranscript(session);
+    maybeAutoSpeakLatest(session);
+
+    const turns = session.turns;
+    const lastTurn = turns[turns.length - 1];
+
+    if (session.status === "completed") {
+        hfShutdown();
+        faceTracker.stop();
+        answerCard.style.display = "none";
+        codingCard.style.display = "none";
+        endCard.style.display = "block";
+        // Finished: the report comes first, the answer-by-answer feedback below it.
+        transcript.before(endCard);
+        document.getElementById("feedbackHeading").style.display = "block";
+        transcript.before(document.getElementById("feedbackHeading"));
+        endReason.textContent = session.end_reason || "";
+        // A finished session is a report page, not the setup page.
+        document.querySelector('.page').classList.add('report-page');
+        document.querySelector('.page-head').style.display = '';
+        document.querySelector('.page-head .title').textContent = "Your interview report";
+        const sub = document.getElementById("pageSubtitle");
+        sub.style.display = "";
+        sub.textContent = `${session.job_role} · ${session.interview_type === "hr" ? "HR" : "Technical"} interview · ${cap(session.level)} level`;
+        document.querySelector('.practice-note').style.display = 'none';
+        renderReport(session.report);
+        if (!session.report) pollForReport(session.id);
+    } else if (lastTurn && lastTurn.category === "coding" && lastTurn.answer_text === null) {
+        setHf(false);                       // voice conversation is for questions, not for typing code
+        voiceStatus.textContent = "";
+        answerCard.style.display = "none";
+        endCard.style.display = "none";
+        showCodingCard(session, lastTurn);
+    } else if (lastTurn && lastTurn.answer_text === null) {
+        codingCard.style.display = "none";
+        answerCard.style.display = "block";
+        endCard.style.display = "none";
+        answerBox.value = "";
+        faceTracker.reset();            // new question: start a fresh expression sample
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        answerBox.focus({ preventScroll: true });
+    }
+}
+
+async function loadResumes() {
+    const res = await fetch("/resume/me", { headers: authHeaders });
+    if (!res.ok) { window.location.href = "/login"; return; }
+    const resumes = await res.json();
+    // Only resumes with a *confirmed* role (picked from the Resume Analysis
+    // Agent's suggestions on the Resume page) are ready to interview for.
+    // /resume/me is newest-first, so keeping the first of each filename+role
+    // drops older duplicate uploads of the same resume.
+    const seen = new Set();
+    const ready = resumes.filter(r => {
+        if (r.analysis_status !== "done" || !r.job_role) return false;
+        const key = (r.filename + "|" + r.job_role).toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+    const needsRole = resumes.filter(r => r.analysis_status === "done" && !r.job_role);
+
+    if (ready.length === 0) {
+        resumeSelect.style.display = "none";
+        startBtn.style.display = "none";
+        resumeHint.textContent = "";
+        if (needsRole.length > 0) {
+            setupStatus.innerHTML = 'You have an analyzed resume that still needs a role picked. <a href="/resume">Pick a role</a> to continue.';
+        } else {
+            setupStatus.innerHTML = 'No analyzed resume yet. <a href="/resume">Upload one first</a>.';
+        }
+        return;
+    }
+
+    resumesById = Object.fromEntries(ready.map(r => [r.id, r]));
+    resumeSelect.innerHTML = ready.map(r => `<option value="${r.id}">${r.filename} — ${r.job_role}</option>`).join("");
+    updateHint();
+}
+
+// Preselect a sensible coding language for the chosen role (the candidate can still change it).
+const ROLE_DEFAULT_LANG = { "Embedded Engineer": "embedded_c", "Electronics / Hardware Engineer": "embedded_c",
+                            "VLSI / Digital Design Engineer": "verilog",
+                            "Control & Automation Engineer": "python" };
+// Roles that get worked calculation / case problems instead of a code editor (mirrors WORKED_ROLES in main.py).
+const WORKED_ROLES = new Set(["Electrical Design Engineer", "Mechanical Design Engineer", "Production / Manufacturing Engineer",
+    "Structural Engineer", "Site / Construction Engineer", "Process Engineer", "Marketing Executive", "Finance Analyst", "HR Executive"]);
+WORKED_ROLES.forEach(role => { ROLE_DEFAULT_LANG[role] = "worked"; });
+let langChosenByUser = false;
+// Worked-problem roles get a practical round too, but with calculation / case problems, not code:
+// they only see the "Worked problem" language and everyone else never sees it.
+function syncCodingOption() {
+    const r = resumesById[resumeSelect.value];
+    const worked = !!(r && WORKED_ROLES.has(r.job_role));
+    document.querySelectorAll("#codingLang optgroup").forEach(g => {
+        const isWorkedGroup = g.id === "langGroupWorked";
+        const show = worked ? isWorkedGroup : !isWorkedGroup;
+        g.hidden = !show;
+        g.disabled = !show;
+    });
+    document.getElementById("codingRoundTitle").textContent = worked ? "Practical problems at the end" : "Coding questions at the end";
+    document.getElementById("codingRoundHint").textContent = worked
+        ? "Two calculation or case problems for your role. You show your working; nothing is run."
+        : "Two practical problems, reviewed not run.";
+    if (worked) { codingLang.value = "worked"; }
+    else if (codingLang.value === "worked") { codingLang.value = "python"; }
+}
+function suggestCodingLanguage() {
+    if (langChosenByUser) return;
+    const r = resumesById[resumeSelect.value];
+    codingLang.value = (r && ROLE_DEFAULT_LANG[r.job_role]) || "python";
+}
+
+function updateHint() {
+    const r = resumesById[resumeSelect.value];
+    suggestCodingLanguage();
+    syncCodingOption();
+    if (r && r.extracted) {
+        resumeHint.textContent = `Top skill: ${r.extracted.top_skill || "—"} · Experience: ${r.extracted.experience_level}`;
+    }
+    syncFocusUi();
+}
+resumeSelect.addEventListener("change", updateHint);
+
+startBtn.addEventListener("click", async () => {
+    const resumeId = parseInt(resumeSelect.value, 10);
+    startBtn.disabled = true;
+    startBtn.textContent = "Generating first question…";
+    setupStatus.textContent = "";
+
+    try {
+        const res = await fetch("/interview/start", {
+            method: "POST",
+            headers: { ...authHeaders, "Content-Type": "application/json" },
+            body: JSON.stringify({
+                resume_id: resumeId,
+                max_questions: parseInt(document.getElementById("questionCount").value, 10),
+                time_limit_minutes: parseInt(document.getElementById("timeLimit").value, 10),
+                interview_type: currentType(),
+                level: levelSelect.value,
+                focus: selectedFocus(),
+                topics: topicsInput.value.split(",").map(x => x.trim()).filter(Boolean),
+                domain_mix: document.getElementById("domainMix").checked,
+                followups: document.getElementById("followups").checked,
+                coding_round: codingRoundBox.checked,
+                coding_language: codingLang.value
+            })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            setupStatus.className = "status-line error";
+            setupStatus.textContent = data.detail || "Could not start the interview.";
+        } else {
+            setupCard.style.display = "none";
+            document.getElementById("pageSubtitle").style.display = "none";
+            setHf(document.getElementById("handsFree").checked);
+            if (document.getElementById("camOn").checked) faceTracker.start();
+            renderSession(data);
+        }
+    } catch (err) {
+        setupStatus.className = "status-line error";
+        setupStatus.textContent = "Network error.";
+    } finally {
+        startBtn.disabled = false;
+        startBtn.textContent = "Start interview";
+    }
+});
+
+answerBtn.addEventListener("click", async () => {
+    const text = answerBox.value.trim();
+    if (!text || !currentSession) return;
+
+    answerBtn.disabled = true;
+    answerBtn.textContent = "Generating next question…";
+    answerStatus.textContent = "";
+    const face = faceTracker.summary();   // numbers only (null if camera off / no face seen)
+
+    try {
+        const res = await fetch(`/interview/${currentSession.id}/answer`, {
+            method: "POST",
+            headers: { ...authHeaders, "Content-Type": "application/json" },
+            body: JSON.stringify(face ? { answer_text: text, face } : { answer_text: text })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            answerStatus.className = "status-line error";
+            answerStatus.textContent = data.detail || "Could not submit the answer.";
+        } else {
+            answerStatus.className = "status-line";
+            renderSession(data);
+        }
+    } catch (err) {
+        answerStatus.className = "status-line error";
+        answerStatus.textContent = "Network error.";
+    } finally {
+        answerBtn.disabled = false;
+        answerBtn.textContent = "Submit answer";
+    }
+});
+
+// --- Voice input: record via the mic, transcribe server-side (local
+// faster-whisper), drop the text into the answer box for the candidate
+// to review/edit before submitting. ---
+// Clean voice-sized Opus: mono speech at 64 kbps is plenty and keeps uploads small.
+function recorderOptions() {
+    const opts = { audioBitsPerSecond: 64000 };
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+        opts.mimeType = "audio/webm;codecs=opus";
+    }
+    return opts;
+}
+let mediaRecorder = null;
+let recordedChunks = [];
+let isRecording = false;
+
+async function startRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        voiceStatus.textContent = "Microphone access isn't supported in this browser.";
+        return;
+    }
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+        });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream, recorderOptions());
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            submitRecording();
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add("recording");
+        voiceStatus.textContent = "Listening… tap again to stop.";
+    } catch (err) {
+        voiceStatus.textContent = "Couldn't access the microphone — check browser permissions.";
+    }
+}
+
+function stopRecording() {
+    if (mediaRecorder && isRecording) {
+        mediaRecorder.stop();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+    }
+}
+
+async function submitRecording() {
+    if (recordedChunks.length === 0) return;
+    const mime0 = (mediaRecorder && mediaRecorder.mimeType) || "audio/webm";
+    const blob = new Blob(recordedChunks, { type: mime0 });
+
+    micBtn.disabled = true;
+    voiceStatus.textContent = "Transcribing locally…";
+
+    const formData = new FormData();
+    formData.append("file", blob, "answer" + (mime0.includes("ogg") ? ".ogg" : mime0.includes("mp4") ? ".mp4" : ".webm"));
+
+    try {
+        const res = await fetch("/voice/transcribe", {
+            method: "POST",
+            headers: authHeaders,  // no Content-Type — browser sets multipart boundary
+            body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            voiceStatus.textContent = data.detail || "Could not transcribe that recording.";
+        } else {
+            answerBox.value = (answerBox.value.trim() + " " + data.text).trim();
+            voiceStatus.textContent = "Added to your answer — edit as needed, then submit.";
+            answerBox.focus();
+        }
+    } catch (err) {
+        voiceStatus.textContent = "Network error while transcribing.";
+    } finally {
+        micBtn.disabled = false;
+    }
+}
+
+micBtn.addEventListener("click", () => {
+    if (hfBusy) { hfForce = true; return; }   // hands-free listening: "I'm done answering"
+    if (hfOn) setHf(false);                    // manual recording takes over
+    if (isRecording) {
+        stopRecording();
+    } else {
+        voiceStatus.textContent = "";
+        startRecording();
+    }
+});
+
+// --- Hands-free voice conversation -------------------------------------
+// Loop: interviewer speaks question (TTS) -> mic opens -> voice-activity
+// detection waits for you to speak, then for a pause (default 3 s) ->
+// recording is transcribed locally (faster-whisper) -> answer is submitted ->
+// next question is spoken -> repeat until the interview ends.
+const hfBtn = document.getElementById("hfBtn");
+const hfSilence = document.getElementById("hfSilence");
+const HF_MAX_MS = 180000;        // hard cap per answer (3 min)
+const HF_NO_SPEECH_MS = 25000;   // restart listening if nothing is said for this long
+
+function setHf(on) {
+    hfOn = on;
+    hfBtn.textContent = on ? "Hands-free: ON (click to pause)" : "Hands-free: OFF (click to turn on)";
+    hfBtn.classList.toggle("on", on);
+    if (!on) micBtn.classList.remove("recording");
+}
+hfBtn.addEventListener("click", () => {
+    if (hfOn) {
+        setHf(false);
+        voiceStatus.textContent = "Hands-free paused. Type, use the mic, or turn it back on.";
+    } else {
+        setHf(true);
+        hfEmptyRounds = 0;
+        voiceStatus.textContent = "";
+        if (!hfBusy && !("speechSynthesis" in window && window.speechSynthesis.speaking)) hfListen();
+    }
+});
+
+function hfShutdown() {
+    setHf(false);
+    hfAbort = true;
+    if (hfStream) { hfStream.getTracks().forEach(t => t.stop()); hfStream = null; }
+    if (hfCtx) { hfCtx.close().catch(() => {}); hfCtx = null; }
+    voiceStatus.textContent = "";
+}
+
+async function hfEnsureStream() {
+    if (hfStream && hfStream.active && hfCtx) return;
+    hfStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+    });
+    hfCtx = new (window.AudioContext || window.webkitAudioContext)();
+    hfAnalyser = hfCtx.createAnalyser();
+    hfAnalyser.fftSize = 1024;
+    hfCtx.createMediaStreamSource(hfStream).connect(hfAnalyser);
+}
+
+function hfLevel() {
+    const buf = new Float32Array(hfAnalyser.fftSize);
+    hfAnalyser.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (const v of buf) sum += v * v;
+    return Math.sqrt(sum / buf.length);
+}
+
+function hfPause(msg) {
+    setHf(false);
+    voiceStatus.textContent = msg;
+}
+
+async function hfListen() {
+    if (!hfOn || hfBusy || isRecording) return;
+    if (!currentSession || currentSession.status === "completed") return;
+    const last = currentSession.turns[currentSession.turns.length - 1];
+    if (!last || last.answer_text !== null || last.category === "coding") return;
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        hfPause("This browser can't record audio. Use Chrome/Edge on http://localhost or https, or type your answer.");
+        return;
+    }
+    hfBusy = true; hfAbort = false; hfForce = false;
+    try {
+        await hfEnsureStream();
+        if (hfCtx.state === "suspended") await hfCtx.resume();
+    } catch (err) {
+        hfBusy = false;
+        hfPause("Couldn't access the microphone — allow it in the browser's address bar, then turn hands-free back on.");
+        return;
+    }
+
+    const sessionId = currentSession.id;
+    const chunks = [];
+    const rec = new MediaRecorder(hfStream, recorderOptions());
+    rec.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+    const stopped = new Promise(res => { rec.onstop = res; });
+    rec.start();
+    micBtn.classList.add("recording");
+    voiceStatus.textContent = "Listening… answer now; pause when you're finished.";
+
+    // Voice-activity detection: calibrate noise for 0.6 s, then watch for speech and a closing pause.
+    const TICK = 100, started = performance.now();
+    let noise = 0, nSamples = 0, speechMs = 0, lastVoice = 0, heard = false;
+    await new Promise(resolve => {
+        hfTimer = setInterval(() => {
+            if (!hfOn || hfAbort || hfForce) return resolve();
+            const now = performance.now(), elapsed = now - started, level = hfLevel();
+            if (elapsed < 600) { noise += level; nSamples++; return; }
+            const threshold = Math.min(0.06, Math.max(0.015, (noise / Math.max(nSamples, 1)) * 2.5));
+            if (level > threshold) {
+                speechMs += TICK; lastVoice = now;
+                if (speechMs >= 400) heard = true;
+            }
+            if (heard && now - lastVoice > parseInt(hfSilence.value, 10)) return resolve();
+            if (!heard && elapsed > HF_NO_SPEECH_MS) return resolve();
+            if (elapsed > HF_MAX_MS) return resolve();
+        }, TICK);
+    });
+    clearInterval(hfTimer); hfTimer = null;
+    if (rec.state !== "inactive") rec.stop();
+    await stopped;
+    micBtn.classList.remove("recording");
+    hfBusy = false;
+
+    // Paused, aborted, or session moved on while we listened: throw the audio away.
+    if (!hfOn || hfAbort || !currentSession || currentSession.id !== sessionId) { hfAbort = false; return; }
+
+    if (!heard) {
+        if (++hfEmptyRounds >= 3) { hfPause("I didn't hear anything, so hands-free is paused. Turn it back on when ready, or type your answer."); return; }
+        voiceStatus.textContent = "Didn't hear anything — still listening…";
+        return hfListen();
+    }
+    hfEmptyRounds = 0;
+
+    voiceStatus.textContent = "Transcribing locally…";
+    const mime = rec.mimeType || "audio/webm";
+    const ext = mime.includes("ogg") ? ".ogg" : mime.includes("mp4") ? ".mp4" : ".webm";
+    const fd = new FormData();
+    fd.append("file", new Blob(chunks, { type: mime }), "answer" + ext);
+    let res, data;
+    try {
+        res = await fetch("/voice/transcribe", { method: "POST", headers: authHeaders, body: fd });
+        data = await res.json();
+    } catch (err) {
+        hfPause("Network error while transcribing — hands-free paused.");
+        return;
+    }
+    if (!hfOn || hfAbort) { hfAbort = false; return; }
+    if (!res.ok) {
+        if (res.status === 422) {   // recording had no recognisable speech
+            if (++hfEmptyRounds >= 3) { hfPause("I couldn't make out your speech, so hands-free is paused."); return; }
+            voiceStatus.textContent = "Couldn't make that out — please say it again…";
+            return hfListen();
+        }
+        hfPause((data && data.detail) || "Transcription failed — hands-free paused. You can type your answer.");
+        return;
+    }
+    answerBox.value = data.text;
+    voiceStatus.textContent = "Got it — submitting your answer…";
+    answerBtn.click();   // same path as a typed answer; the next question is spoken, then we listen again
+}
+
+
+// --- Practical questions ---------------------------------------------------------
+const codingRoundBox = document.getElementById("codingRound");
+const codingLang = document.getElementById("codingLang");
+const codingCard = document.getElementById("codingCard");
+const codeEditor = document.getElementById("codeEditor");
+const codeExplain = document.getElementById("codeExplain");
+const codeSubmitBtn = document.getElementById("codeSubmitBtn");
+const codeStatus = document.getElementById("codeStatus");
+const LANG_NAMES = { python: "Python", javascript: "JavaScript", java: "Java", cpp: "C++", sql: "SQL",
+                     embedded_c: "Embedded C", verilog: "Verilog", worked: "Worked problem" };
+let codingShownFor = null;
+
+codingLang.addEventListener("change", () => { langChosenByUser = true; });
+codingRoundBox.addEventListener("change", () => { codingLang.style.display = codingRoundBox.checked ? "block" : "none"; });
+
+function draftKey(sessionId) { return `coding_draft_${sessionId}`; }
+function saveDraft() {
+    if (!currentSession) return;
+    try { localStorage.setItem(draftKey(currentSession.id), JSON.stringify({ code: codeEditor.value, expl: codeExplain.value })); }
+    catch (e) { /* storage unavailable: drafts just aren't kept */ }
+}
+function updateCodeCount() {
+    const lines = codeEditor.value ? codeEditor.value.split("\n").length : 0;
+    document.getElementById("codeCount").textContent = `${lines} line${lines === 1 ? "" : "s"} · ${codeEditor.value.length} characters`;
+}
+
+function showCodingCard(session, turn) {
+    codingCard.style.display = "block";
+    if (codingShownFor === turn.id) return;      // already set up for this problem
+    codingShownFor = turn.id;
+    const nPrac = session.turns.filter(t => t.category === "coding").length;
+    document.getElementById("codingProgressTag").textContent = `${nPrac} of ${session.practical_questions || nPrac}`;
+    document.getElementById("codingLangTag").textContent = LANG_NAMES[session.coding_language] || session.coding_language;
+    const isWorked = session.coding_language === "worked";
+    document.getElementById("codeEditorLabel").textContent = isWorked
+        ? "Your working and answer (plain editor, nothing is run)"
+        : "Your solution (plain editor, nothing is run)";
+    document.getElementById("codeExplainLabel").textContent = isWorked
+        ? "State your assumptions and what would change your answer (recommended)"
+        : "Explain your approach and time complexity (recommended)";
+    codeEditor.placeholder = isWorked
+        ? "Write the data given, the formula, the substitution with units, and your final answer. Tab inserts spaces."
+        : "Write your code here. Tab inserts spaces.";
+    codeExplain.placeholder = isWorked
+        ? "e.g. I assumed unity power factor and a 25% margin; if the load were higher I would move to the next standard size..."
+        : "e.g. I use a dictionary to count words, so it runs in O(n) time and O(k) extra space...";
+    // The problem is shown in the card; hide the duplicate dark bubble for this turn.
+    document.getElementById("codingProblem").textContent = turn.question_text;
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(draftKey(session.id)) || "null"); } catch (e) {}
+    codeEditor.value = draft ? draft.code : "";
+    codeExplain.value = draft ? draft.expl : "";
+    codeStatus.textContent = "";
+    updateCodeCount();
+    codeEditor.focus();
+}
+
+codeEditor.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {          // behave like a code editor: Tab inserts 4 spaces
+        e.preventDefault();
+        const { selectionStart: a, selectionEnd: b } = codeEditor;
+        codeEditor.value = codeEditor.value.slice(0, a) + "    " + codeEditor.value.slice(b);
+        codeEditor.selectionStart = codeEditor.selectionEnd = a + 4;
+        updateCodeCount(); saveDraft();
+    }
+});
+codeEditor.addEventListener("input", () => { updateCodeCount(); saveDraft(); });
+codeExplain.addEventListener("input", saveDraft);
+
+codeSubmitBtn.addEventListener("click", async () => {
+    const code = codeEditor.value.trim();
+    if (!code || !currentSession) { codeStatus.className = "status-line error"; codeStatus.textContent = "Write your solution first."; return; }
+    const expl = codeExplain.value.trim();
+    const submission = code + (expl ? "\n\n=== Candidate's explanation ===\n" + expl : "");
+
+    codeSubmitBtn.disabled = true;
+    codeSubmitBtn.textContent = "Submitting…";
+    codeStatus.className = "status-line"; codeStatus.textContent = "";
+    try {
+        const res = await fetch(`/interview/${currentSession.id}/answer`, {
+            method: "POST",
+            headers: { ...authHeaders, "Content-Type": "application/json" },
+            body: JSON.stringify({ answer_text: submission })
+        });
+        const data = await res.json();
+        if (!res.ok) { codeStatus.className = "status-line error"; codeStatus.textContent = data.detail || "Could not submit."; }
+        else {
+            try { localStorage.removeItem(draftKey(currentSession.id)); } catch (e) {}
+            renderSession(data);
+        }
+    } catch (err) {
+        codeStatus.className = "status-line error"; codeStatus.textContent = "Network error.";
+    } finally {
+        codeSubmitBtn.disabled = false;
+        codeSubmitBtn.textContent = "Submit solution";
+    }
+});
+
+loadResumes();
+
+// If linked from /reports with a specific session, load it directly
+// instead of showing the "pick a resume" setup card.
+const urlParams = new URLSearchParams(window.location.search);
+const linkedSessionId = urlParams.get("session");
+if (linkedSessionId) {
+    (async () => {
+        const res = await fetch(`/interview/${linkedSessionId}`, { headers: authHeaders });
+        if (res.ok) {
+            const session = await res.json();
+            setupCard.style.display = "none";
+            document.getElementById("pageSubtitle").style.display = "none";
+            renderSession(session);
+        }
+    })();
+}
+</script>
+{% endblock %}

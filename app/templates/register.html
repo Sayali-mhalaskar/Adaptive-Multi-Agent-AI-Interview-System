@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}Create account | Sanjivani Interview Practice{% endblock %}
+{% block extra_style %}
+/* ===== Layout: header, left column (photo card + text card), form panel ===== */
+body { background: var(--paper); min-height: 100vh; }
+
+.site-header {
+    height: 68px; background: var(--paper-2); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 36px; box-sizing: border-box;
+}
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.header-brand-icon {
+    width: 42px; height: 42px; border-radius: 12px; background: #f6efd9; color: var(--accent-deep);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.header-brand-text h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--ink); margin: 0; }
+.header-brand-text p { font-size: .9rem; color: var(--text-muted); margin: 2px 0 0; }
+.header-right { display: flex; align-items: center; gap: 22px; font-size: .98rem; font-weight: 600; }
+.header-right a { color: var(--text-muted); text-decoration: none; }
+.header-right a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+.drive-pill {
+    display: inline-flex; align-items: center; gap: 7px; background: #f6efd9; color: var(--accent-deep);
+    padding: 6px 14px; border-radius: 999px; font-size: .88rem; font-weight: 700;
+}
+
+.screen { display: flex; min-height: calc(100vh - 68px); }
+
+.left-column { flex: 1.2; display: flex; flex-direction: column; gap: 20px; padding: 28px; box-sizing: border-box; }
+
+.left-upper-image {
+    flex: 1.2; min-height: 300px; border-radius: 20px; overflow: hidden; position: relative;
+    border: 1px solid var(--border); box-shadow: 0 10px 28px -10px rgba(21,27,44,.25);
+    background: linear-gradient(180deg, rgba(21,27,44,.02), rgba(21,27,44,.2)), url("/static/images/college.jpg") center 30% / cover no-repeat;
+    background-color: #dfe5ee;
+}
+.campus-location-badge {
+    position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(21,27,44,.82); color: #fff; padding: 8px 15px; border-radius: 999px;
+    font-size: .92rem; font-weight: 600; border: 1px solid rgba(255,255,255,.2);
+}
+.campus-location-badge .pin { color: var(--accent); display: inline-flex; }
+
+.left-lower-content {
+    flex: 1; background: var(--paper-2); border: 1px solid var(--border); border-radius: 20px; padding: 28px 32px;
+    display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; min-height: 230px;
+    border-top: 4px solid var(--accent);
+}
+.content-tag {
+    display: inline-flex; align-items: center; gap: 7px; background: #f6efd9; color: var(--accent-deep);
+    padding: 5px 13px; border-radius: 999px; font-size: .88rem; font-weight: 700; margin-bottom: 14px;
+}
+.left-lower-content h2 { font-size: clamp(1.7rem, 2.4vw, 2.1rem); line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+.left-lower-content h2 span { box-shadow: inset 0 -.38em 0 rgba(224,165,44,.45); }
+.left-lower-content p { font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); margin: 0; max-width: 56ch; }
+.lower-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--border); }
+.lower-foot .caption { font-size: .95rem; color: var(--text-muted); font-weight: 600; }
+
+/* ===== Form panel ===== */
+.panel-form {
+    flex: 1; background: var(--paper-2); border-left: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; padding: 40px 32px; box-sizing: border-box;
+}
+.form-box { width: 100%; max-width: 410px; }
+.form-box h2 { font-size: 2.1rem; color: var(--ink); margin: 0 0 8px; }
+.form-box .sub { color: var(--text-muted); font-size: 1.05rem; margin: 0 0 28px; }
+
+.field { margin-bottom: 20px; }
+.field label { display: block; font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+.field input {
+    width: 100%; min-height: 52px; padding: 13px 15px; font-size: 1.05rem; color: var(--text);
+    background: var(--paper-2); border: 1.5px solid var(--line-strong); border-radius: 10px; box-sizing: border-box;
+    transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(15,107,98,.22); }
+.field-hint { font-size: .92rem; color: var(--text-muted); margin-top: 6px; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 78px; }
+.pw-toggle {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; cursor: pointer;
+    color: var(--primary); font-weight: 700; font-size: .98rem; padding: 9px 11px; border-radius: 8px; font-family: inherit;
+}
+.pw-toggle:hover { background: #e8f2f1; }
+.pw-toggle:focus-visible, .btn-primary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.role-toggle { display: flex; gap: 12px; }
+.role-option {
+    flex: 1; text-align: center; padding: 14px; font-size: 1.02rem; font-weight: 600; cursor: pointer;
+    border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--paper-2); color: var(--text-muted);
+}
+.role-option.active { background: var(--ink); border-color: var(--ink); color: #fdfcf9; }
+.role-option input { display: none; }
+
+.btn-primary {
+    width: 100%; margin-top: 6px; min-height: 54px; padding: 14px; background: var(--ink); color: #fdfcf9;
+    border: 0; border-radius: 10px; font-size: 1.08rem; font-weight: 600; cursor: pointer; transition: background .15s;
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+.btn-primary:hover:not(:disabled) { background: var(--ink-soft); }
+.btn-primary:disabled { opacity: .7; cursor: not-allowed; }
+
+.error-msg {
+    display: none; margin-top: 16px; padding: 12px 14px; background: #fbeaea; border: 1px solid #ecb7b3;
+    color: #8f1d17; font-size: 1rem; font-weight: 500; border-radius: 8px; line-height: 1.5;
+}
+.switch-row { margin-top: 26px; font-size: 1.02rem; color: var(--text-muted); text-align: center; }
+.switch-row a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); }
+.switch-row a:hover { background: #f6efd9; }
+.form-foot-note { margin-top: 18px; font-size: .92rem; color: var(--text-muted); text-align: center; line-height: 1.55; }
+
+
+/* ===== One photo, one floating text card ===== */
+.hero {
+    flex: 1; position: relative; min-height: 520px; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 12px 32px -12px rgba(21,27,44,.35);
+    background: url("/static/images/college.jpg") 100% 62% / cover no-repeat; background-color: #bcd7ee;
+}
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(21,27,44,0) 62%, rgba(21,27,44,.42) 100%); }
+.hero-card {
+    position: absolute; z-index: 2; left: 22px; top: 22px; right: 22px; max-width: 500px;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-radius: 16px; padding: 20px 24px 22px;
+    border-top: 4px solid var(--accent); box-shadow: 0 10px 28px -10px rgba(21,27,44,.4);
+}
+.hero-card .content-tag { margin-bottom: 10px; }
+.hero-card h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.2; color: var(--ink); margin: 0 0 8px; }
+.hero-card h2 span { box-shadow: inset 0 -.38em 0 rgba(224,165,44,.45); }
+.hero-card p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+.hero-bottom { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hero-bottom .campus-location-badge { position: static; }
+.hero-listen { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,.95); padding: 8px 16px; border-radius: 999px; }
+.hero-listen .waveform { height: 24px; gap: 4px; }
+.hero-listen .waveform span { width: 3px; }
+.hero-listen .caption { font-size: .92rem; font-weight: 600; color: var(--ink); }
+@media (max-height: 780px) and (min-width: 981px) { .hero-card p { display: none; } }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) { .left-column { padding: 20px; } .header-brand-text p { display: none; } }
+@media (max-width: 980px) {
+    .left-column { display: none; }
+    .panel-form { flex: 1 1 100%; border-left: 0; padding: 36px 22px; }
+}
+@media (max-width: 640px) {
+    .site-header { height: 62px; padding: 0 18px; }
+    .drive-pill, .header-right a { display: none; }
+    .screen { min-height: calc(100vh - 62px); }
+    .form-box h2 { font-size: 1.8rem; }
+}
+@media (max-height: 720px) and (min-width: 981px) {
+    .left-upper-image { min-height: 230px; }
+    .left-lower-content { padding: 20px 26px; min-height: 190px; }
+}
+{% endblock %}
+{% block body %}
+<header class="site-header">
+    <div class="header-brand">
+        <div class="header-brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <div class="header-brand-text">
+            <h3>Sanjivani Group of Institutes</h3>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="drive-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg> Interview practice</span>
+        <a href="#help" onclick="alert('For login issues, contact your department placement coordinator or T&P cell.'); return false;">Need help?</a>
+    </div>
+</header>
+<div class="screen">
+    <div class="left-column">
+        <div class="hero" role="img" aria-label="Sanjivani Group of Institutes main gate">
+            <div class="hero-card">
+                <h2>Your practice starts <span>here.</span></h2>
+                <p>Set up your profile once. Every practice interview adapts to your skills and your role.</p>
+            </div>
+            <div class="hero-bottom">
+                <span class="campus-location-badge"><span class="pin"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Sanjivani Main Campus, Kopargaon</span></span>
+                <span class="hero-listen"><span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span></span><span class="caption">Your interviewer is ready</span></span>
+            </div>
+        </div>
+    </div>
+    <div class="panel-form">
+        <div class="form-box">
+            <h2>Create your account</h2>
+            <div class="sub">Takes under a minute.</div>
+            <form id="registerForm">
+                <div class="field">
+                    <label for="full_name">Full name</label>
+                    <input id="full_name" type="text" name="full_name" placeholder="Your name" required minlength="2" autocomplete="name" />
+                </div>
+                <div class="field">
+                    <label for="emailInput">Institutional email</label>
+                    <input id="emailInput" type="email" name="email" placeholder="student@sanjivani.org.in" required autocomplete="email" />
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="pw-wrap"><input id="password" type="password" name="password" placeholder="Enter your password" required minlength="6" autocomplete="new-password" />
+                    <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false">Show</button></div>
+                    <div class="field-hint">At least 6 characters.</div>
+                </div>
+                <div class="field">
+                    <label id="roleLbl">I am a</label>
+                    <div class="role-toggle" role="radiogroup" aria-labelledby="roleLbl">
+                        <label class="role-option active" id="roleCandidateLabel"><input type="radio" name="role" value="candidate" checked /> Student</label>
+                        <label class="role-option" id="roleAdminLabel"><input type="radio" name="role" value="admin" /> Admin</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="regBtn">Create account</button>
+                <div class="error-msg" id="errorMsg" role="alert"></div>
+            </form>
+            <div class="switch-row">Already have an account? <a href="/login">Log in</a></div>
+        </div>
+    </div>
+</div>
+<script>
+(function(){var b=document.getElementById("pwToggle"),i=document.getElementById("password");
+b.addEventListener("click",function(){var s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"Hide":"Show";b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",s?"Hide password":"Show password");});})();
+const cL = document.getElementById("roleCandidateLabel"), aL = document.getElementById("roleAdminLabel");
+function syncRole() { cL.classList.toggle("active", cL.querySelector("input").checked); aL.classList.toggle("active", aL.querySelector("input").checked); }
+cL.addEventListener("click", () => { cL.querySelector("input").checked = true; syncRole(); });
+aL.addEventListener("click", () => { aL.querySelector("input").checked = true; syncRole(); });
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target, errorBox = document.getElementById("errorMsg"), btn = document.getElementById("regBtn");
+    errorBox.style.display = "none"; btn.disabled = true; btn.textContent = "Creating account...";
+    try {
+        const res = await fetch("/auth/register", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ full_name: form.full_name.value, email: form.email.value, password: form.password.value,
+                                   role: form.querySelector('input[name="role"]:checked').value }) });
+        if (res.ok) { window.location.href = "/login"; }
+        else { let d; try { d = await res.json(); } catch { d = {}; }
+               errorBox.textContent = d.detail || "Could not create the account. Check your details and try again."; errorBox.style.display = "block"; }
+    } catch (err) { errorBox.textContent = "Can't reach the server. Check that the app is running, then try again."; errorBox.style.display = "block"; }
+    finally { btn.disabled = false; btn.textContent = "Create account"; }
+});
+</script>
+{% endblock %}

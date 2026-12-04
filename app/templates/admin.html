@@ -1,0 +1,523 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Interview Practice{% endblock %}
+{% block extra_style %}
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.tab-btn {
+    padding: 11px 18px; font-size: 15.5px; font-weight: 600; color: var(--text-muted);
+    background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer;
+}
+.tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card { background: var(--paper-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+
+/* --- Stat grid (Trends tab) --- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-box { background: var(--paper-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.stat-box .num { font-family: var(--font-display); font-size: 26px; }
+.stat-box .label { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+
+.section-title { font-size: 14.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 22px 0 10px; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 15px; }
+.bar-label { width: 150px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 10px; background: var(--paper); border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); }
+.bar-fill.weak { background: var(--danger); }
+.bar-value { width: 70px; text-align: right; flex-shrink: 0; color: var(--text-muted); font-size: 14px; }
+
+.readiness-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.readiness-chip { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--border); }
+.readiness-chip strong { margin-left: 4px; }
+
+/* --- Candidates tab --- */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); }
+td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--paper); }
+.score-pill { font-weight: 600; }
+
+.detail-back { font-size: 14.5px; color: var(--accent-deep); cursor: pointer; margin-bottom: 16px; display: inline-block; }
+.detail-name { font-size: 20px; margin-bottom: 4px; }
+.detail-email { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+.mini-session { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+.mini-session:hover { border-color: var(--ink-line); }
+.mini-session .row1 { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; }
+.mini-session .row2 { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+/* --- Question bank tab --- */
+.qb-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.qb-add-btn, .qb-reindex-btn {
+    font-size: 14.5px; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--paper-2); cursor: pointer; color: var(--text);
+}
+.qb-add-btn { background: var(--accent); border-color: transparent; color: var(--ink); }
+.qb-filter { font-size: 14.5px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper-2); }
+
+.q-row { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.q-row:last-child { border-bottom: none; }
+.q-meta { display: flex; gap: 6px; flex-shrink: 0; width: 220px; flex-wrap: wrap; }
+.q-tag { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+.q-tag.skill { background: #efe6d0; color: var(--accent-deep); }
+.q-tag.difficulty-easy { background: #e4ece9; color: var(--teal); }
+.q-tag.difficulty-medium { background: #fbe8cf; color: #a8631a; }
+.q-tag.difficulty-hard { background: #f6dede; color: var(--danger); }
+.q-text { flex: 1; font-size: 15px; line-height: 1.5; }
+.q-role { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.q-delete { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 14px; text-decoration: underline; flex-shrink: 0; }
+.q-delete:hover { color: var(--danger); }
+
+.modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(18,20,28,0.5);
+    align-items: center; justify-content: center; z-index: 10;
+}
+.modal-overlay.show { display: flex; }
+.modal-box { background: var(--paper-2); border-radius: 14px; padding: 28px 30px; width: 440px; max-width: 90vw; }
+.modal-box h3 { font-size: 19.5px; margin-bottom: 16px; }
+.modal-box label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; margin-top: 12px; }
+.modal-box input, .modal-box select, .modal-box textarea {
+    width: 100%; box-sizing: border-box; font-size: 15.5px; padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--paper); color: var(--text); font-family: inherit;
+}
+.modal-box textarea { min-height: 80px; resize: vertical; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.modal-actions button { flex: 1; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.modal-cancel { background: var(--paper); border: 1px solid var(--border); color: var(--text); }
+.modal-submit { background: var(--accent); border: none; color: var(--ink); }
+
+.status-line { font-size: 14.5px; color: var(--text-muted); margin-top: 10px; }
+.status-line.error { color: var(--danger); }
+.empty-state { text-align: center; padding: 40px; color: var(--text-muted); font-size: 15.5px; }
+{% endblock %}
+
+{% block body %}
+{% set active = 'admin' %}{% include "_nav.html" %}
+
+<div class="page">
+    <div class="page-head">
+    <h1 class="title">Admin dashboard</h1>
+    <p class="subtitle">Candidate activity, aggregate scoring trends, and the question bank grounding the Question Generation Agent.</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="candidates">Candidates</button>
+        <button class="tab-btn" data-tab="trends">Trends</button>
+        <button class="tab-btn" data-tab="questions">Question bank</button>
+        <button class="tab-btn" data-tab="rules">Role rules</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-candidates">
+        <div id="candidateListView">
+            <div class="card">
+                <table id="candidateTable">
+                    <thead>
+                        <tr><th>Name</th><th>Resumes</th><th>Sessions</th><th>Completed</th><th>Avg score</th><th>Last activity</th></tr>
+                    </thead>
+                    <tbody id="candidateTableBody"></tbody>
+                </table>
+                <div id="candidateEmpty" class="empty-state" style="display:none;">No candidates have registered yet.</div>
+            </div>
+        </div>
+        <div id="candidateDetailView" style="display:none;">
+            <span class="detail-back" id="backToCandidates">&larr; All candidates</span>
+            <div class="card">
+                <div class="detail-name" id="detailName"></div>
+                <div class="detail-email" id="detailEmail"></div>
+                <div class="section-title">Interview sessions</div>
+                <div id="detailSessions"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panel-trends">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="card">
+            <div class="section-title">Readiness across completed sessions</div>
+            <div class="readiness-row" id="readinessRow"></div>
+        </div>
+        <div class="card">
+            <div class="section-title">Weakest skills (lowest average score)</div>
+            <div id="weakestSkills"></div>
+        </div>
+        <div class="card">
+            <div class="section-title">Strongest skills</div>
+            <div id="strongestSkills"></div>
+        </div>
+        <div class="card">
+            <div class="section-title">Sessions by job role</div>
+            <div id="rolesBreakdown"></div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panel-rules">
+        <div class="card">
+            <p style="margin-top:0; font-size: 15px; color:var(--text-muted);">
+                Controls which roles a candidate is offered after resume analysis. A role is shown when the
+                candidate's branch is ticked for it. A candidate from another branch can still unlock a role
+                if their resume shows enough skill groups for it (unless the role is set to <em>branch only</em>).
+            </p>
+            <label for="ruleThreshold" style="font-weight:600; font-size: 14.5px;">Skill groups needed to unlock a role from another branch</label>
+            <input id="ruleThreshold" type="number" min="1" max="6" style="width:80px; margin:6px 0 16px;" />
+            <div id="rulesTable" style="overflow-x:auto;"></div>
+            <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+                <button class="qb-add-btn" id="saveRulesBtn">Save rules</button>
+                <button class="qb-reindex-btn" id="resetRulesBtn">Discard changes</button>
+            </div>
+            <div class="status-line" id="rulesStatus"></div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panel-questions">
+        <div class="qb-toolbar">
+            <select class="qb-filter" id="skillFilter"><option value="">All skills</option></select>
+            <div style="display:flex; gap:10px;">
+                <button class="qb-reindex-btn" id="reindexBtn">Reindex embeddings</button>
+                <button class="qb-add-btn" id="addQuestionBtn">+ Add question</button>
+            </div>
+        </div>
+        <div class="status-line" id="qbStatus"></div>
+        <div class="card">
+            <div id="questionList"></div>
+            <div id="questionEmpty" class="empty-state" style="display:none;">No questions match this filter.</div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="addModal">
+    <div class="modal-box">
+        <h3>Add a question</h3>
+        <label for="qSkill">Skill</label>
+        <input id="qSkill" placeholder="e.g. Python" />
+        <label for="qRole">Job role</label>
+        <input id="qRole" list="roleOptions" placeholder="e.g. Embedded Engineer (or Any)" />
+        <datalist id="roleOptions"></datalist>
+        <label for="qDifficulty">Difficulty</label>
+        <select id="qDifficulty">
+            <option value="easy">easy</option>
+            <option value="medium" selected>medium</option>
+            <option value="hard">hard</option>
+        </select>
+        <label for="qText">Question text</label>
+        <textarea id="qText" placeholder="What would you ask a candidate about this skill?"></textarea>
+        <div class="status-line" id="modalStatus"></div>
+        <div class="modal-actions">
+            <button class="modal-cancel" id="modalCancel">Cancel</button>
+            <button class="modal-submit" id="modalSubmit">Add question</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const token = localStorage.getItem("access_token");
+if (!token) window.location.href = "/login";
+const authHeaders = { "Authorization": "Bearer " + token };
+
+// --- Tabs ---
+document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+    });
+});
+
+// --- Auth / access check ---
+(async () => {
+    const res = await fetch("/users/me", { headers: authHeaders });
+    if (!res.ok) { localStorage.clear(); window.location.href = "/login"; return; }
+    const user = await res.json();
+    if (user.role !== "admin") { window.location.href = "/home"; return; }
+    loadCandidates();
+    fetch("/resume/job-roles").then(r => r.json()).then(d => {
+        document.getElementById("roleOptions").innerHTML = ["Any", ...d.roles].map(r => `<option value="${r}">`).join("");
+    }).catch(() => {});
+    loadTrends();
+    loadRoleRules();
+    loadQuestions();
+})();
+
+// --- Candidates tab ---
+const candidateListView = document.getElementById("candidateListView");
+const candidateDetailView = document.getElementById("candidateDetailView");
+const candidateTableBody = document.getElementById("candidateTableBody");
+
+function fmtDate(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
+async function loadCandidates() {
+    const res = await fetch("/admin/candidates", { headers: authHeaders });
+    if (!res.ok) return;
+    const candidates = await res.json();
+
+    document.getElementById("candidateEmpty").style.display = candidates.length === 0 ? "block" : "none";
+    candidateTableBody.innerHTML = candidates.map(c => `
+        <tr class="clickable" onclick="openCandidate(${c.id})">
+            <td>${c.full_name}<div style="color:var(--text-muted); font-size: 13.5px;">${c.email}</div></td>
+            <td>${c.resume_count}</td>
+            <td>${c.session_count}</td>
+            <td>${c.completed_session_count}</td>
+            <td class="score-pill">${c.avg_overall_score !== null ? c.avg_overall_score + "/10" : "—"}</td>
+            <td>${fmtDate(c.last_activity)}</td>
+        </tr>
+    `).join("");
+}
+
+async function openCandidate(userId) {
+    const res = await fetch(`/admin/candidates/${userId}`, { headers: authHeaders });
+    if (!res.ok) return;
+    const c = await res.json();
+
+    candidateListView.style.display = "none";
+    candidateDetailView.style.display = "block";
+    document.getElementById("detailName").textContent = c.full_name;
+    document.getElementById("detailEmail").textContent = c.email;
+
+    const detailSessions = document.getElementById("detailSessions");
+    if (c.sessions.length === 0) {
+        detailSessions.innerHTML = `<div class="empty-state">No sessions yet.</div>`;
+        return;
+    }
+    detailSessions.innerHTML = c.sessions.map(s => {
+        const readinessNames = {"ready": "Interview-ready", "close to ready": "Almost there",
+            "needs some practice": "Building up", "needs significant practice": "Just getting started"};
+        const readiness = s.report ? (readinessNames[s.report.readiness] || s.report.readiness) : (s.status === "active" ? "in progress" : "generating…");
+        const avg = s.report && s.report.averages ? s.report.averages.overall : null;
+        return `
+            <div class="mini-session" onclick="window.location.href='/interview?session=${s.id}'">
+                <div class="row1"><span>${s.job_role}</span><span>${avg !== null && avg !== undefined ? avg + "/10" : ""}</span></div>
+                <div class="row2">${s.turns.length} questions · ${readiness}</div>
+            </div>
+        `;
+    }).join("");
+}
+
+document.getElementById("backToCandidates").addEventListener("click", () => {
+    candidateDetailView.style.display = "none";
+    candidateListView.style.display = "block";
+});
+
+// --- Trends tab ---
+async function loadTrends() {
+    const res = await fetch("/admin/stats", { headers: authHeaders });
+    if (!res.ok) return;
+    const s = await res.json();
+
+    document.getElementById("statGrid").innerHTML = `
+        <div class="stat-box"><div class="num">${s.total_candidates}</div><div class="label">Candidates</div></div>
+        <div class="stat-box"><div class="num">${s.total_resumes}</div><div class="label">Resumes uploaded</div></div>
+        <div class="stat-box"><div class="num">${s.total_sessions}</div><div class="label">Total sessions</div></div>
+        <div class="stat-box"><div class="num">${s.active_sessions}</div><div class="label">In progress</div></div>
+        <div class="stat-box"><div class="num">${s.platform_avg_overall_score !== null ? s.platform_avg_overall_score : "—"}</div><div class="label">Avg score / 10</div></div>
+    `;
+
+    const readinessRow = document.getElementById("readinessRow");
+    readinessRow.innerHTML = s.readiness_distribution.length
+        ? s.readiness_distribution.map(r => `<span class="readiness-chip">${({"ready": "Interview-ready", "close to ready": "Almost there", "needs some practice": "Building up", "needs significant practice": "Just getting started"})[r.readiness] || r.readiness} <strong>${r.count}</strong></span>`).join("")
+        : `<span class="status-line">No completed sessions with a report yet.</span>`;
+
+    function renderSkillBars(containerId, skills, weak) {
+        const el = document.getElementById(containerId);
+        if (skills.length === 0) { el.innerHTML = `<div class="status-line">Not enough scored answers yet.</div>`; return; }
+        const max = 10;
+        el.innerHTML = skills.map(sk => `
+            <div class="bar-row">
+                <span class="bar-label">${sk.skill}</span>
+                <div class="bar-track"><div class="bar-fill ${weak ? 'weak' : ''}" style="width:${(sk.avg_overall_score / max) * 100}%"></div></div>
+                <span class="bar-value">${sk.avg_overall_score}/10 (${sk.answer_count})</span>
+            </div>
+        `).join("");
+    }
+    renderSkillBars("weakestSkills", s.weakest_skills, true);
+    renderSkillBars("strongestSkills", s.strongest_skills, false);
+
+    const roles = Object.entries(s.sessions_per_job_role);
+    const rolesEl = document.getElementById("rolesBreakdown");
+    rolesEl.innerHTML = roles.length
+        ? roles.map(([role, count]) => `
+            <div class="bar-row">
+                <span class="bar-label">${role}</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${(count / Math.max(...roles.map(r => r[1]))) * 100}%"></div></div>
+                <span class="bar-value">${count}</span>
+            </div>
+        `).join("")
+        : `<div class="status-line">No sessions yet.</div>`;
+}
+
+// --- Role rules tab ---
+let roleRules = null;
+const rulesStatus = document.getElementById("rulesStatus");
+
+async function loadRoleRules() {
+    const res = await fetch("/admin/role-rules", { headers: authHeaders });
+    if (!res.ok) return;
+    roleRules = await res.json();
+    document.getElementById("ruleThreshold").value = roleRules.threshold;
+    const head = roleRules.branches.map(b => `<th style="padding:6px 10px;">${roleRules.branch_labels[b] || b}</th>`).join("");
+    const rows = roleRules.role_order.map(role => {
+        const cfg = roleRules.roles[role];
+        const cells = roleRules.branches.map(b =>
+            `<td style="text-align:center;"><input type="checkbox" data-role="${role}" data-branch="${b}" ${cfg.branches.includes(b) ? "checked" : ""}></td>`).join("");
+        return `<tr style="border-top:1px solid var(--border);">
+            <td style="padding:8px 10px; font-weight:600;">${role}</td>${cells}
+            <td style="padding:8px 10px;"><select data-unlock="${role}">
+                <option value="resume" ${cfg.unlock === "resume" ? "selected" : ""}>Other branches can unlock with resume</option>
+                <option value="never" ${cfg.unlock === "never" ? "selected" : ""}>Branch only</option>
+            </select></td></tr>`;
+    }).join("");
+    document.getElementById("rulesTable").innerHTML =
+        `<table style="border-collapse:collapse; font-size: 14.5px; width:100%;"><thead><tr>
+            <th style="text-align:left; padding:6px 10px;">Role</th>${head}<th style="text-align:left; padding:6px 10px;">Other branches</th>
+        </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+document.getElementById("resetRulesBtn").addEventListener("click", () => { rulesStatus.textContent = ""; loadRoleRules(); });
+document.getElementById("saveRulesBtn").addEventListener("click", async () => {
+    const roles = {};
+    roleRules.role_order.forEach(role => {
+        roles[role] = {
+            branches: [...document.querySelectorAll(`input[data-role="${role}"]:checked`)].map(i => i.dataset.branch),
+            unlock: document.querySelector(`select[data-unlock="${role}"]`).value,
+        };
+    });
+    const res = await fetch("/admin/role-rules", {
+        method: "PUT", headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ threshold: parseInt(document.getElementById("ruleThreshold").value, 10) || 2, roles })
+    });
+    const data = await res.json().catch(() => ({}));
+    rulesStatus.className = "status-line show" + (res.ok ? "" : " error");
+    rulesStatus.textContent = res.ok ? "Saved. New and re-analysed resumes will use these rules." : (data.detail || "Could not save.");
+});
+
+// --- Question bank tab ---
+let allQuestions = [];
+let questionsShown = 25;
+
+async function loadQuestions() {
+    const res = await fetch("/admin/questions", { headers: authHeaders });
+    if (!res.ok) return;
+    allQuestions = await res.json();
+
+    const skills = [...new Set(allQuestions.map(q => q.skill))].sort();
+    const filterSelect = document.getElementById("skillFilter");
+    filterSelect.innerHTML = `<option value="">All skills</option>` + skills.map(s => `<option value="${s}">${s}</option>`).join("");
+
+    renderQuestions();
+}
+
+function renderQuestions() {
+    const filter = document.getElementById("skillFilter").value;
+    const filtered = filter ? allQuestions.filter(q => q.skill === filter) : allQuestions;
+
+    document.getElementById("questionEmpty").style.display = filtered.length === 0 ? "block" : "none";
+    const visibleQ = filtered.slice(0, questionsShown);
+    document.getElementById("questionList").innerHTML = visibleQ.map(q => `
+        <div class="q-row">
+            <div class="q-meta">
+                <span class="q-tag skill">${q.skill}</span>
+                <span class="q-tag difficulty-${q.difficulty}">${q.difficulty}</span>
+            </div>
+            <div>
+                <div class="q-text">${q.text}</div>
+                <div class="q-role">${q.role}</div>
+            </div>
+            <button class="q-delete" onclick="deleteQuestion('${q.id}')">Delete</button>
+        </div>
+    `).join("") + (filtered.length > visibleQ.length
+        ? `<button class="more-btn" id="moreQuestions" type="button">Show more (${filtered.length - visibleQ.length} remaining)</button>` : "");
+    const moreQ = document.getElementById("moreQuestions");
+    if (moreQ) moreQ.addEventListener("click", () => { questionsShown += 50; renderQuestions(); });
+}
+document.getElementById("skillFilter").addEventListener("change", () => { questionsShown = 25; renderQuestions(); });
+
+async function deleteQuestion(id) {
+    if (!confirm("Delete this question from the bank?")) return;
+    const res = await fetch(`/admin/questions/${id}`, { method: "DELETE", headers: authHeaders });
+    if (res.ok) {
+        allQuestions = allQuestions.filter(q => q.id !== id);
+        renderQuestions();
+    }
+}
+
+document.getElementById("reindexBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("reindexBtn");
+    btn.disabled = true;
+    btn.textContent = "Reindexing…";
+    const qbStatus = document.getElementById("qbStatus");
+    try {
+        const res = await fetch("/admin/questions/reindex", { method: "POST", headers: authHeaders });
+        const data = await res.json();
+        if (res.ok) {
+            qbStatus.className = "status-line";
+            qbStatus.textContent = `Reindexed ${data.indexed_count} questions into the vector store.`;
+        } else {
+            qbStatus.className = "status-line error";
+            qbStatus.textContent = data.detail || "Reindex failed.";
+        }
+    } catch (e) {
+        qbStatus.className = "status-line error";
+        qbStatus.textContent = "Network error.";
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Reindex embeddings";
+    }
+});
+
+// --- Add question modal ---
+const addModal = document.getElementById("addModal");
+document.getElementById("addQuestionBtn").addEventListener("click", () => {
+    document.getElementById("qSkill").value = "";
+    document.getElementById("qRole").value = "";
+    document.getElementById("qText").value = "";
+    document.getElementById("qDifficulty").value = "medium";
+    document.getElementById("modalStatus").textContent = "";
+    addModal.classList.add("show");
+});
+document.getElementById("modalCancel").addEventListener("click", () => addModal.classList.remove("show"));
+
+document.getElementById("modalSubmit").addEventListener("click", async () => {
+    const skill = document.getElementById("qSkill").value.trim();
+    const role = document.getElementById("qRole").value.trim();
+    const difficulty = document.getElementById("qDifficulty").value;
+    const text = document.getElementById("qText").value.trim();
+    const modalStatus = document.getElementById("modalStatus");
+
+    if (!skill || !role || text.length < 10) {
+        modalStatus.className = "status-line error";
+        modalStatus.textContent = "Fill in skill, role, and a question of at least 10 characters.";
+        return;
+    }
+
+    const submitBtn = document.getElementById("modalSubmit");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Adding…";
+
+    try {
+        const res = await fetch("/admin/questions", {
+            method: "POST",
+            headers: { ...authHeaders, "Content-Type": "application/json" },
+            body: JSON.stringify({ skill, role, difficulty, text })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            modalStatus.className = "status-line error";
+            modalStatus.textContent = data.detail ? JSON.stringify(data.detail) : "Could not add question.";
+        } else {
+            addModal.classList.remove("show");
+            loadQuestions();
+        }
+    } catch (e) {
+        modalStatus.className = "status-line error";
+        modalStatus.textContent = "Network error.";
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Add question";
+    }
+});
+</script>
+{% endblock %}

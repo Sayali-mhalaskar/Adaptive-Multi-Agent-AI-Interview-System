@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Interview Practice{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --ink: #151b2c;          /* interviewer bubbles, hero, strong text */
+            --ink-soft: #1d2438;
+            --ink-line: #2d3550;
+            --paper: #f3f5f9;        /* page canvas */
+            --paper-2: #ffffff;      /* surfaces */
+            --surface-2: #f8f9fc;    /* quiet fills inside cards */
+            --accent: #e0a52c;       /* selected / focus / timer: used sparingly */
+            --accent-deep: #9a6f06;
+            --primary: #0f6b62;      /* actions */
+            --primary-strong: #0b554e;
+            --teal: #0f6b62;
+            --border: #d3d9e5;
+            --line-strong: #8d96ab;
+            --text: #0f1420;
+            --text-muted: #444c5e;
+            --danger: #b3261e;
+
+            /* Type */
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+            /* Spacing and shape */
+            --r-sm: 8px; --r-md: 10px; --r-lg: 14px;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 24px; --space-6: 32px; --space-7: 48px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+        html, body {
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+            background: var(--paper);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .display {
+            font-family: var(--font-display);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        a { color: inherit; }
+
+        button, input, select, textarea { font-family: inherit; }
+        ::placeholder { color: #667085; opacity: 1; }
+
+        ::selection { background: #f3dfa6; color: var(--ink); }
+
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
+
+        /* ===== Shared app shell and components (used by every signed-in page) ===== */
+        .appbar {
+            display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 32px;
+            background: var(--paper-2); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 30;
+        }
+        .appbar .brand { font-family: var(--font-display); font-size: 19.5px; text-decoration: none; white-space: nowrap; }
+        .appnav { display: flex; align-self: stretch; gap: 2px; }
+        .appnav a {
+            display: flex; align-items: center; padding: 0 14px; font-size: 15.5px; font-weight: 500;
+            color: var(--text-muted); text-decoration: none;
+            border-bottom: 2px solid transparent; margin-bottom: -1px;
+        }
+        .appnav a:hover { color: var(--text); }
+        .appnav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+        .appnav a[hidden] { display: none; }
+        .appbar .spacer { flex: 1; }
+        .userbox { display: flex; align-items: center; gap: 14px; }
+        .role-pill { font-size: 14px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: #f6efd9; color: var(--accent-deep); }
+        .role-pill.admin { background: #e0efec; color: var(--primary); }
+        .logout-link { font-size: 15px; color: var(--text-muted); text-decoration: none; cursor: pointer; }
+        .logout-link:hover { color: var(--text); }
+        @media (max-width: 720px) {
+            .appbar { flex-wrap: wrap; height: auto; padding: 10px 16px 0; gap: 6px 16px; }
+            .appbar .spacer { display: none; }
+            .userbox { margin-left: auto; }
+            .appnav { order: 3; width: 100%; overflow-x: auto; }
+            .appnav a { padding: 12px 12px; white-space: nowrap; }
+        }
+
+        .page { max-width: 960px; margin: 0 auto; padding: 24px 32px 40px; }
+        .page.narrow { max-width: 760px; }
+        .page-head { margin-bottom: 16px; }
+        h1.title { font-size: clamp(26px, 3vw, 32px); line-height: 1.2; margin-bottom: 8px; }
+        .subtitle { color: var(--text-muted); font-size: 16.5px; line-height: 1.6; max-width: 64ch; margin: 0; }
+        @media (max-width: 620px) { .page { padding: 18px 16px 32px; } }
+
+        .card { background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px 24px; margin-bottom: 14px; }
+        .card-title { font-size: 20.5px; margin-bottom: 4px; }
+        .card-sub { font-size: 15px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+        @media (max-width: 620px) { .card { padding: 16px 14px; } }
+
+        /* Form sections: each group of related settings gets a heading, a one-line help, and a divider */
+        .form-section { padding: 16px 0; border-top: 1px solid var(--border); }
+        .form-section:first-child { border-top: 0; padding-top: 0; }
+        .form-section:last-of-type { padding-bottom: 14px; }
+        .section-title { font-family: var(--font-body); font-size: 16.5px; font-weight: 600; letter-spacing: 0; margin: 0 0 2px; }
+        .section-help { font-size: 14.5px; color: var(--text-muted); line-height: 1.5; margin: 0 0 10px; }
+        .field { margin-bottom: 12px; }
+        .field:last-child { margin-bottom: 0; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+        .page label { display: block; font-size: 15.5px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+        .page select, .page input.text-in, .page textarea {
+            width: 100%; font-family: inherit; font-size: 16px; padding: 10px 14px; min-height: 44px;
+            border: 1.5px solid var(--line-strong); border-radius: var(--r-md);
+            background: var(--paper-2); color: var(--text); box-sizing: border-box;
+        }
+        .page select { margin-bottom: 12px; }
+        .field select, .field input.text-in { margin-bottom: 0; }
+        .page textarea { resize: vertical; min-height: 96px; line-height: 1.55; }
+        .page select:focus, .page input.text-in:focus, .page textarea:focus {
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(15,107,98,0.22);
+        }
+        .hint { font-size: 14.5px; color: var(--text-muted); line-height: 1.5; margin: -6px 0 12px; }
+        .field .hint { margin: 6px 0 0; }
+
+        .submit-btn {
+            width: 100%; padding: 15px 22px; min-height: 52px; background: var(--primary); color: #fff;
+            font-weight: 600; font-size: 16.5px; border-radius: var(--r-md); border: 0; cursor: pointer;
+        }
+        .submit-btn:hover { background: var(--primary-strong); }
+        .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 20px; min-height: 44px; border-radius: var(--r-md); font-size: 15.5px; font-weight: 600;
+            border: 1px solid transparent; cursor: pointer; text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-strong); }
+        .btn-ghost { background: var(--paper-2); border-color: var(--line-strong); color: var(--text); }
+        .btn-ghost:hover { background: var(--surface-2); }
+        .retry-btn { font-size: 14.5px; color: var(--primary); background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline; }
+        .status-line { font-size: 15px; color: var(--text-muted); margin-top: 12px; }
+        .status-line.error { color: var(--danger); }
+
+        .tag { font-size: 13.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #eef0f5; color: var(--text-muted); }
+        .tag.skill { background: #e0efec; color: var(--primary); }
+        .tag.difficulty-easy { background: #e0efec; color: var(--primary); }
+        .tag.difficulty-medium { background: #fbeccf; color: #8a5a10; }
+        .tag.difficulty-hard { background: #f7dfdd; color: var(--danger); }
+
+        /* Choice controls (radio cards and checkbox rows) */
+        .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .seg label.opt {
+            display: block; margin: 0; padding: 10px 14px; border: 1px solid var(--line-strong);
+            border-radius: var(--r-md); cursor: pointer; font-weight: 600; font-size: 16px; background: var(--paper-2);
+        }
+        .seg label.opt small { display: block; font-weight: 400; font-size: 14.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+        .seg input { position: absolute; opacity: 0; pointer-events: none; }
+        .seg label.opt:has(input:checked) { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: #f3faf9; }
+        .seg label.opt:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+        @media (max-width: 560px) { .seg { grid-template-columns: 1fr; } }
+        .checks { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r-md); }
+        .checks > label, .checks > div > label {
+            display: flex; gap: 12px; align-items: flex-start; font-weight: 500; font-size: 16px;
+            margin: 0; padding: 10px 14px; cursor: pointer;
+        }
+        .checks > label + label, .checks > div + label, .checks > label + div { border-top: 1px solid var(--border); }
+        .checks label small { display: block; font-weight: 400; font-size: 14.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+        .checks input[type=checkbox], .checks input[type=radio] { margin-top: 3px; width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+        .chip { font-size: 14px; padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper-2); cursor: pointer; color: var(--text-muted); }
+        .chip:hover { color: var(--text); border-color: var(--text-muted); }
+
+                /* Small looping waveform — the one animated motif, used on auth screens */
+        .waveform { display: flex; align-items: flex-end; gap: 5px; height: 34px; }
+        .waveform span {
+            display: block;
+            width: 4px;
+            border-radius: 2px;
+            background: var(--accent);
+            animation: wave 1.15s ease-in-out infinite;
+        }
+        .waveform span:nth-child(1) { height: 40%; animation-delay: -1.05s; }
+        .waveform span:nth-child(2) { height: 100%; animation-delay: -0.85s; }
+        .waveform span:nth-child(3) { height: 65%; animation-delay: -0.65s; }
+        .waveform span:nth-child(4) { height: 90%; animation-delay: -0.45s; }
+        .waveform span:nth-child(5) { height: 55%; animation-delay: -0.25s; }
+        .waveform span:nth-child(6) { height: 75%; animation-delay: -0.05s; }
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+        }
+
+        /* Shared note that makes the purpose of the app clear: practice, not assessment */
+        .practice-note {
+            display: flex; gap: 10px; align-items: flex-start;
+            background: #eef5f4; border: 1px solid #d2e5e2; color: #20524c;
+            border-radius: var(--r-md); padding: 11px 14px;
+            font-size: 14.5px; line-height: 1.5;
+        }
+        .practice-note strong { color: #153b37; }
+
+        .more-btn { display: block; margin: 12px auto 0; padding: 9px 18px; font-size: 14.5px; font-weight: 600; color: var(--primary); background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--r-md); cursor: pointer; }
+        .more-btn:hover { background: var(--surface-2); }
+
+        {% block extra_style %}{% endblock %}
+    </style>
+</head>
+<body>
+    {% block body %}{% endblock %}
+</body>
+</html>

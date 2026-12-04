@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% block title %}Resume & Role — Interview Practice{% endblock %}
+{% block extra_style %}
+
+
+.file-drop {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+.file-drop {
+    border-style: dashed;
+    text-align: center;
+    padding: 18px 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+.file-drop.has-file { color: var(--text); border-style: solid; }
+.file-drop input { display: none; }
+
+
+.status-line {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--text-muted);
+    display: none;
+}
+.status-line.error { color: var(--danger); }
+.status-line.show { display: block; }
+
+.result-card { display: none; }
+.result-card.show { display: block; }
+.result-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.badge {
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #e4ece9;
+    color: var(--teal);
+}
+.badge.failed { background: #f6dede; color: var(--danger); }
+
+.field-label { font-size: 14px; font-weight: 600; color: var(--text-muted); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 14.5px; padding: 6px 12px; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; }
+.chip.top { background: #efe6d0; color: var(--accent-deep); font-weight: 600; border-color: transparent; }
+.plain-list { margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.7; color: var(--text); }
+
+.retry-btn {
+    margin-top: 16px;
+    font-size: 14.5px;
+    color: var(--accent-deep);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+}
+
+/* Role suggestion / selection */
+.role-card { display: none; }
+.role-card.show { display: block; }
+.role-option {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; text-align: left; padding: 14px 16px; margin-bottom: 10px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--paper);
+    cursor: pointer; font-size: 16px; color: var(--text); font-family: inherit;
+}
+.role-option:hover { border-color: var(--ink-line); }
+.role-option .role-note { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+.role-option .rank { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.role-option.selected { border-color: var(--accent); background: #fdf6e3; }
+.role-confirmed { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 10px; background: #e4ece9; }
+.role-confirmed strong { color: var(--teal); }
+.change-role-link { font-size: 14.5px; color: var(--accent-deep); background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0; }
+.start-interview-btn {
+    width: 100%; padding: 13px 22px; background: var(--ink); color: #fdfcf9;
+    font-weight: 700; font-size: 16px; border-radius: 9px; border: none; cursor: pointer; margin-top: 14px;
+}
+{% endblock %}
+
+{% block body %}
+{% set active = 'resume' %}{% include "_nav.html" %}
+
+<div class="page narrow">
+    <div class="page-head">
+    <h1 class="title">Upload your resume</h1>
+    <p class="subtitle">Tell us your branch and upload your resume. An AI agent (Qwen on Groq) reads it, pulls out your skills, projects, and experience level, then suggests roles you're a good fit to interview for.</p>
+    </div>
+
+    <div class="card">
+        <form id="uploadForm">
+            <label for="branchSelect">Branch</label>
+            <select id="branchSelect" name="branch" required>
+                {% for b in branches %}
+                <option value="{{ b }}">{{ branch_labels.get(b, b) }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="fileInput">Resume file (.pdf, .docx, .txt — max 5MB)</label>
+            <div class="file-drop" id="fileDrop">
+                <span id="fileDropLabel">Click to choose a file</span>
+                <input type="file" id="fileInput" name="file" accept=".pdf,.docx,.txt" required />
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Upload & analyze</button>
+            <div class="status-line" id="statusLine"></div>
+        </form>
+    </div>
+
+    <div class="card result-card" id="resultCard">
+        <div class="result-head">
+            <strong>Analysis result</strong>
+            <span class="badge" id="statusBadge">···</span>
+        </div>
+        <div id="resultBody"></div>
+        <button class="retry-btn" id="retryBtn" style="display:none;">Retry analysis</button>
+    </div>
+
+    <div class="card role-card" id="roleCard">
+        <div class="field-label" style="margin-top:0;">Which role do you want to interview for?</div>
+        <div id="roleOptions"></div>
+        <div class="status-line" id="roleStatus"></div>
+    </div>
+</div>
+
+<script>
+const token = localStorage.getItem("access_token");
+if (!token) window.location.href = "/login";
+
+const fileInput = document.getElementById("fileInput");
+const fileDrop = document.getElementById("fileDrop");
+const fileDropLabel = document.getElementById("fileDropLabel");
+
+fileDrop.addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+    if (fileInput.files.length) {
+        fileDropLabel.textContent = fileInput.files[0].name;
+        fileDrop.classList.add("has-file");
+    }
+});
+
+const form = document.getElementById("uploadForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusLine = document.getElementById("statusLine");
+const resultCard = document.getElementById("resultCard");
+const statusBadge = document.getElementById("statusBadge");
+const resultBody = document.getElementById("resultBody");
+const retryBtn = document.getElementById("retryBtn");
+const roleCard = document.getElementById("roleCard");
+const roleOptions = document.getElementById("roleOptions");
+const roleStatus = document.getElementById("roleStatus");
+
+let lastResumeId = null;
+
+function showStatus(msg, isError) {
+    statusLine.textContent = msg;
+    statusLine.className = "status-line show" + (isError ? " error" : "");
+}
+
+function renderResult(resume) {
+    resultCard.classList.add("show");
+    lastResumeId = resume.id;
+
+    if (resume.analysis_status === "done" && resume.extracted) {
+        statusBadge.textContent = "Done";
+        statusBadge.classList.remove("failed");
+        const ex = resume.extracted;
+        resultBody.innerHTML = `
+            <div class="field-label" style="margin-top:0;">Experience level</div>
+            <div>${ex.experience_level}</div>
+            <div class="field-label">Skills</div>
+            <div class="chip-row">
+                ${ex.skills.map(s => `<span class="chip ${s === ex.top_skill ? 'top' : ''}">${s}</span>`).join("")}
+            </div>
+            <div class="field-label">Projects</div>
+            <ul class="plain-list">${ex.projects.map(p => `<li>${p}</li>`).join("") || "<li>None detected</li>"}</ul>
+        `;
+        retryBtn.style.display = "none";
+        renderRoleCard(resume);
+    } else if (resume.analysis_status === "failed") {
+        statusBadge.textContent = "Failed";
+        statusBadge.classList.add("failed");
+        resultBody.innerHTML = `<p style="color:var(--danger); font-size: 15.5px;">${resume.analysis_error || "Analysis failed."}</p>
+            <p style="font-size: 14.5px; color:var(--text-muted);">Make sure <code>GROQ_API_KEY</code> is set on the server and you haven't hit Groq's free-tier rate limit, then retry.</p>`;
+        retryBtn.style.display = "inline-block";
+        roleCard.classList.remove("show");
+    } else {
+        statusBadge.textContent = "Analyzing…";
+        resultBody.innerHTML = "";
+        retryBtn.style.display = "none";
+        roleCard.classList.remove("show");
+    }
+}
+
+function renderRoleCard(resume) {
+    roleCard.classList.add("show");
+    roleStatus.textContent = "";
+
+    if (resume.job_role) {
+        roleOptions.innerHTML = `
+            <div class="role-confirmed">
+                <span>You'll interview for: <strong>${resume.job_role}</strong></span>
+                <button class="change-role-link" id="changeRoleBtn">Change</button>
+            </div>
+            <button class="start-interview-btn" onclick="window.location.href='/interview'">Start interview</button>
+        `;
+        document.getElementById("changeRoleBtn").addEventListener("click", () => renderRoleChoices(resume));
+        return;
+    }
+
+    renderRoleChoices(resume);
+}
+
+function renderRoleChoices(resume) {
+    if (!resume.suggested_roles || resume.suggested_roles.length === 0) {
+        roleOptions.innerHTML = `<div class="status-line show">No role suggestions were generated. Try "Retry analysis" above.</div>`;
+        return;
+    }
+    roleOptions.innerHTML = resume.suggested_roles.map((role, i) => `
+        <button class="role-option" data-role="${role}">
+            <span>${role}${(resume.role_notes && resume.role_notes[role]) ? `<small class="role-note">${resume.role_notes[role]}</small>` : ""}</span>
+            <span class="rank">${i === 0 ? "Best fit" : `#${i + 1}`}</span>
+        </button>
+    `).join("");
+
+    roleOptions.querySelectorAll(".role-option").forEach(btn => {
+        btn.addEventListener("click", () => selectRole(btn.dataset.role));
+    });
+}
+
+async function selectRole(role) {
+    roleStatus.className = "status-line show";
+    roleStatus.textContent = "Saving your choice…";
+    try {
+        const res = await fetch(`/resume/${lastResumeId}/select-role`, {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+            body: JSON.stringify({ role })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            roleStatus.className = "status-line error show";
+            roleStatus.textContent = data.detail || "Could not save role.";
+        } else {
+            renderRoleCard(data);
+        }
+    } catch (err) {
+        roleStatus.className = "status-line error show";
+        roleStatus.textContent = "Network error.";
+    }
+}
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!fileInput.files.length) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Analyzing (local model)…";
+    showStatus("Uploading and running the Resume Analysis Agent — this can take a few seconds on CPU.", false);
+    resultCard.classList.remove("show");
+    roleCard.classList.remove("show");
+
+    const formData = new FormData();
+    formData.append("branch", document.getElementById("branchSelect").value);
+    formData.append("file", fileInput.files[0]);
+
+    try {
+        const res = await fetch("/resume/upload", {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token },
+            body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            showStatus(data.detail || "Upload failed.", true);
+        } else {
+            statusLine.className = "status-line";
+            renderResult(data);
+        }
+    } catch (err) {
+        showStatus("Network error while uploading.", true);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Upload & analyze";
+    }
+});
+
+retryBtn.addEventListener("click", async () => {
+    if (!lastResumeId) return;
+    retryBtn.textContent = "Retrying…";
+    try {
+        const res = await fetch(`/resume/${lastResumeId}/reanalyze`, {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token }
+        });
+        const data = await res.json();
+        if (res.ok) renderResult(data);
+    } finally {
+        retryBtn.textContent = "Retry analysis";
+    }
+});
+</script>
+{% endblock %}

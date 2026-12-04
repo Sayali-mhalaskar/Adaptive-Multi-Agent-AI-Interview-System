@@ -1,0 +1,35 @@
+<header class="appbar">
+    <a class="brand" href="/home">Interview Practice</a>
+    <nav class="appnav" aria-label="Main">
+        <a href="/home" {% if active == 'home' %}aria-current="page"{% endif %}>Home</a>
+        <a href="/resume" data-for="candidate" hidden {% if active == 'resume' %}aria-current="page"{% endif %}>Resume</a>
+        <a href="/interview" data-for="candidate" hidden {% if active == 'interview' %}aria-current="page"{% endif %}>Practice</a>
+        <a href="/reports" data-for="candidate" hidden {% if active == 'reports' %}aria-current="page"{% endif %}>Reports</a>
+        <a href="/admin" data-for="admin" hidden {% if active == 'admin' %}aria-current="page"{% endif %}>Dashboard</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="userbox">
+        <span class="role-pill" id="rolePill" hidden></span>
+        <a class="logout-link" href="#" id="logoutLink">Log out</a>
+    </div>
+</header>
+<script>
+(function () {
+    var t = localStorage.getItem("access_token");
+    if (!t) { window.location.href = "/login"; return; }
+    document.getElementById("logoutLink").addEventListener("click", function (e) {
+        e.preventDefault(); localStorage.clear(); window.location.href = "/login";
+    });
+    fetch("/users/me", { headers: { "Authorization": "Bearer " + t } })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (u) {
+            var role = u.role === "admin" ? "admin" : "candidate";
+            document.querySelectorAll(".appnav a[data-for]").forEach(function (a) { a.hidden = a.dataset["for"] !== role; });
+            var pill = document.getElementById("rolePill");
+            pill.textContent = role === "admin" ? "Admin" : "Student";
+            pill.classList.toggle("admin", role === "admin");
+            pill.hidden = false;
+        })
+        .catch(function () { /* each page handles an expired session itself */ });
+})();
+</script>

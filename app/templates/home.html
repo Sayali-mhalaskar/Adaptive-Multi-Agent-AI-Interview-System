@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Home — Interview Practice{% endblock %}
+{% block extra_style %}
+
+.hero {
+    background: var(--ink);
+    color: #f2f0ea;
+    border-radius: 16px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-line);
+}
+.hero .greeting { font-size: clamp(26px, 3.4vw, 34px); color: #fdfcf9; max-width: 480px; line-height: 1.2; }
+.hero .sub { margin-top: 10px; font-size: 16.5px; color: #b7bac6; max-width: 440px; line-height: 1.55; }
+.hero-cta {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 22px;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+.hero-cta:hover { background: #eab63e; }
+
+.section-label {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.row-list { background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.row-item {
+    display: flex; align-items: center; gap: 18px; padding: 14px 20px;
+    border-top: 1px solid var(--border); cursor: pointer;
+}
+.row-item:first-child { border-top: 0; }
+.row-item:hover { background: var(--surface-2); }
+.row-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--ink);
+}
+.row-body { flex: 1; }
+.row-body .title { font-weight: 600; font-size: 17px; margin-bottom: 3px; }
+.row-body .desc { font-size: 15px; color: var(--text-muted); line-height: 1.5; }
+.row-chevron { color: var(--text-muted); }
+
+@media (max-width: 620px) {
+    .hero { padding: 28px 22px; }
+}
+{% endblock %}
+
+{% block body %}
+{% set active = 'home' %}{% include "_nav.html" %}
+
+<div class="page">
+    <div class="hero">
+        <div class="greeting" id="greeting">Welcome</div>
+        <div class="sub" id="heroSub"></div>
+        <button class="hero-cta" id="heroCta" style="display:none;"></button>
+    </div>
+
+    <div class="practice-note" style="margin-bottom:32px;">
+        <span><strong>Practice mode.</strong> This is a practice tool for students, not a hiring test. Scores and feedback are only there to help you improve, and nobody is judging you.</span>
+    </div>
+
+    <div class="section-label" id="sectionLabel">Quick actions</div>
+    <div class="row-list" id="rowList"></div>
+</div>
+
+<script>
+const token = localStorage.getItem("access_token");
+if (!token) window.location.href = "/login";
+
+const icons = {
+    upload: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>',
+    mic: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg>',
+    chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>',
+    people: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="18" cy="9" r="2.4"/><path d="M15.7 14.3c2.6.5 4.3 2.4 4.3 5.7"/></svg>',
+    trend: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8M21 7v6"/></svg>',
+    bank: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg>'
+};
+
+const candidateRows = [
+    { icon: "upload", title: "Upload your resume & pick a role", desc: "This is what the question generator reads before your first interview.", href: "/resume" },
+    { icon: "mic", title: "Start a practice interview", desc: "Answer questions out loud or in writing, with optional practical questions at the end.", href: "/interview" },
+    { icon: "chart", title: "Review your feedback", desc: "See what you did well and what to work on after each practice session.", href: "/reports" }
+];
+
+const adminRows = [
+    { icon: "people", title: "Student activity", desc: "Registrations, session logs, and who's currently active.", href: "/admin" },
+    { icon: "trend", title: "Performance trends", desc: "Aggregate practice patterns across all students.", href: "/admin" },
+    { icon: "bank", title: "Question bank", desc: "Manage the seed questions used to ground generated questions.", href: "/admin" }
+];
+
+function renderRows(rows) {
+    const list = document.getElementById("rowList");
+    list.innerHTML = rows.map(r => `
+        <div class="row-item" style="${r.href ? 'cursor:pointer;' : ''}" ${r.href ? `onclick="window.location.href='${r.href}'"` : ""}>
+            <div class="row-icon">${icons[r.icon]}</div>
+            <div class="row-body">
+                <div class="title">${r.title}</div>
+                <div class="desc">${r.desc}</div>
+            </div>
+            <div class="row-chevron">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+        </div>
+    `).join("");
+}
+
+(async () => {
+    const res = await fetch("/users/me", { headers: { "Authorization": "Bearer " + token } });
+    if (!res.ok) {
+        localStorage.clear();
+        window.location.href = "/login";
+        return;
+    }
+    const user = await res.json();
+    const firstName = user.full_name.split(" ")[0];
+
+    const cta = document.getElementById("heroCta");
+    if (user.role === "admin") {
+        document.getElementById("greeting").textContent = `Good to see you, ${firstName}`;
+        document.getElementById("heroSub").textContent = "Here's how students are practising across the platform right now.";
+        document.getElementById("sectionLabel").textContent = "Admin tools";
+        renderRows(adminRows);
+    } else {
+        document.getElementById("greeting").textContent = `Ready when you are, ${firstName}`;
+        document.getElementById("heroSub").textContent = "A safe place to practise interviews. Upload your resume once, practise a full interview, and get scores and feedback for every answer in your report.";
+        document.getElementById("sectionLabel").textContent = "Quick actions";
+        cta.textContent = "Start an interview";
+        cta.style.display = "inline-block";
+        cta.addEventListener("click", () => { window.location.href = "/interview"; });
+        renderRows(candidateRows);
+    }
+})();
+
+</script>
+{% endblock %}

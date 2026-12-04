@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{% if missing %}Report not available{% else %}Interview practice report — {{ v.first_name }}{% endif %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f3f5f9; --paper-2: #ffffff; --surface-2: #f8f9fc;
+            --primary: #0f6b62; --primary-strong: #0b554e; --accent: #e0a52c;
+            --border: #d3d9e5; --line-strong: #8d96ab; --text: #0f1420; --text-muted: #444c5e; --danger: #b3261e;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--font-body); line-height: 1.6; font-size: 16px; }
+        h1, h2 { font-family: var(--font-display); font-weight: 500; margin: 0; }
+        .top { background: var(--paper-2); border-bottom: 1px solid var(--border); padding: 14px 24px; font-family: var(--font-display); font-size: 19px; }
+        .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 56px; }
+        .card { background: var(--paper-2); border: 1px solid var(--border); border-radius: 14px; padding: 22px 26px; margin-bottom: 16px; }
+        .meta { color: var(--text-muted); font-size: 15px; margin: 6px 0 0; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; background: var(--primary); color: #fff; }
+        .btn:hover { background: var(--primary-strong); }
+        .pill { display: inline-block; font-size: 14px; font-weight: 700; padding: 5px 13px; border-radius: 999px; margin-bottom: 14px; }
+        .pill.ready { background: #e0efec; color: var(--primary); }
+        .pill.close { background: #e3edf7; color: #2f6f9f; }
+        .pill.some { background: #fbeccf; color: #8a5a10; }
+        .pill.significant { background: #f7dfdd; color: var(--danger); }
+        .avgs { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 16px; font-size: 14px; color: var(--text-muted); }
+        .avgs strong { display: block; color: var(--text); font-size: 20px; }
+        h2 { font-size: 20px; margin-bottom: 8px; }
+        .sec-title { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--primary); margin: 18px 0 6px; }
+        ul { margin: 0; padding-left: 20px; } li { margin-bottom: 4px; }
+        /* difficulty journey */
+        .journey { display: flex; align-items: flex-end; gap: 12px; height: 110px; margin: 8px 0 4px; }
+        .jcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 34px; }
+        .jbar { width: 28px; border-radius: 6px 6px 0 0; }
+        .jbar.easy { background: var(--primary); } .jbar.medium { background: #d98a1b; } .jbar.hard { background: var(--danger); }
+        .jscore { font-weight: 700; font-size: 13px; margin-bottom: 3px; } .jlabel { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .note { font-size: 13.5px; color: var(--text-muted); }
+        /* answers */
+        details { border: 1px solid var(--border); border-radius: 12px; background: var(--paper-2); margin-bottom: 10px; }
+        summary { cursor: pointer; padding: 12px 16px; font-weight: 500; display: flex; gap: 10px; align-items: center; }
+        summary .q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        summary .sc { font-weight: 700; color: var(--primary); white-space: nowrap; }
+        .body { padding: 0 16px 16px; }
+        .tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #e8ebf3; color: var(--text-muted); margin-right: 6px; }
+        .tag.easy { background: #e0efec; color: var(--primary); } .tag.medium { background: #fbeccf; color: #8a5a10; } .tag.hard { background: #f7dfdd; color: var(--danger); }
+        .qtext { font-weight: 600; margin: 10px 0 8px; }
+        .answer { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; white-space: pre-wrap; }
+        pre.code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; overflow-x: auto; font-size: 13px; }
+        .scores { font-size: 14px; color: var(--text-muted); margin: 10px 0 4px; display: flex; gap: 16px; flex-wrap: wrap; }
+        .scores strong { color: var(--text); }
+        .sugg { border: 1px solid #b9d9d3; background: #eaf4f2; border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+        .sugg ul { margin: 4px 0 0; padding-left: 18px; }
+        .foot { font-size: 13.5px; color: var(--text-muted); text-align: center; margin-top: 24px; }
+        @media (max-width: 620px) { .card { padding: 16px 14px; } }
+    </style>
+</head>
+<body>
+<div class="top">Interview Practice</div>
+<div class="wrap">
+{% if missing %}
+    <div class="card">
+        <h1>This report isn't available</h1>
+        <p class="meta">The link may have been turned off by its owner, or it may be mistyped. Ask the student for a new link.</p>
+    </div>
+{% else %}
+    <div class="card">
+        <h1>{{ v.first_name }}'s practice interview report</h1>
+        <p class="meta">{{ v.job_role }} · {{ v.interview_type }} interview, {{ v.level }} level · {{ v.date }}</p>
+        <div class="actions"><a class="btn" href="/r/{{ token }}/report.pdf">Download PDF</a></div>
+    </div>
+
+    <div class="card">
+        {% if v.readiness_label %}<span class="pill {{ v.readiness_class }}">{{ v.readiness_label }}</span>{% endif %}
+        {% if v.averages %}
+        <div class="avgs">{% for label, value in v.averages %}<div><strong>{{ value }}</strong>{{ label }}</div>{% endfor %}</div>
+        {% endif %}
+        {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
+        {% if v.strengths %}<div class="sec-title">Strengths</div><ul>{% for s in v.strengths %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+        {% if v.weaknesses %}<div class="sec-title">Next steps to work on</div><ul>{% for s in v.weaknesses %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+        {% if v.recommendation %}<div class="sec-title">What to practise next</div><p>{{ v.recommendation }}</p>{% endif %}
+    </div>
+
+    {% if v.journey %}
+    <div class="card">
+        <h2>How the difficulty adapted</h2>
+        <div class="journey">
+            {% for j in v.journey %}
+            <div class="jcol">
+                <span class="jscore">{{ j.score if j.score is not none else '–' }}</span>
+                <div class="jbar {{ j.difficulty }}" style="height: {{ {'easy': 28, 'medium': 52, 'hard': 76}.get(j.difficulty, 52) }}px"></div>
+                <span class="jlabel">Q{{ j.n }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="note">Bar height is the question difficulty (short = easy, tall = hard). The number above each bar is the score for that answer.</p>
+    </div>
+    {% endif %}
+
+    <h2 style="margin: 22px 0 10px;">Answers and feedback</h2>
+    {% for t in v.turns %}
+    <details>
+        <summary><span class="q">{{ t.n }}. {{ t.question }}</span>{% if t.overall is not none %}<span class="sc">{{ t.overall }}/10</span>{% endif %}</summary>
+        <div class="body">
+            <div>
+                <span class="tag">{{ t.skill }}</span><span class="tag {{ t.difficulty }}">{{ t.difficulty }}</span>
+                {% if t.category_label %}<span class="tag">{{ t.category_label }}</span>{% endif %}
+                {% if t.is_followup %}<span class="tag">follow-up</span>{% endif %}
+                {% if t.is_stretch %}<span class="tag">stretch</span>{% endif %}
+            </div>
+            <div class="qtext">{{ t.question }}</div>
+            {% if t.is_coding %}
+                <pre class="code">{{ t.code }}</pre>
+                {% if t.explanation %}<div class="answer"><b>Explanation:</b> {{ t.explanation }}</div>{% endif %}
+            {% elif t.answer %}
+                <div class="answer">{{ t.answer }}</div>
+            {% endif %}
+            {% if t.scores %}
+            <div class="scores">{% for label, value in t.scores %}<span>{{ label }} <strong>{{ value }}/10</strong></span>{% endfor %}</div>
+            {% endif %}
+            {% if t.feedback %}<p style="margin: 6px 0 0;">{{ t.feedback }}</p>{% endif %}
+            {% if t.suggestions %}
+            <div class="sugg">
+                <div class="note" style="font-weight:700; margin-bottom:2px;">SUGGESTIONS TO IMPROVE THIS ANSWER</div>
+                <ul>{% for item in t.suggestions %}<li>{{ item }}</li>{% endfor %}</ul>
+            </div>
+            {% endif %}
+        </div>
+    </details>
+    {% endfor %}
+
+    <p class="foot">{{ v.disclaimer }}</p>
+{% endif %}
+</div>
+</body>
+</html>

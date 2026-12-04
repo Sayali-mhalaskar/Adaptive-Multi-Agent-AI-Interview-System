@@ -1,0 +1,44 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+pydantic[email]==2.9.2
+python-jose[cryptography]==3.3.0
+passlib==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.9
+jinja2==3.1.4
+
+# Stage 2 — Resume / Role module
+pypdf==5.0.1
+python-docx==1.1.2
+requests==2.32.3
+python-dotenv==1.0.1
+# Talks to Groq's OpenAI-compatible API (needs GROQ_API_KEY) — no package
+# needed here beyond `requests`. See app/agents/local_llm.py.
+
+# Stage 3 — Question Generation Agent + Embeddings/Vector DB (slide 6)
+sentence-transformers==3.1.1
+chromadb==0.5.15
+# First run downloads the MiniLM model weights from Hugging Face — needs
+# internet access once; after that it's cached locally and fully offline.
+# If sentence-transformers/chromadb aren't installed (or the model can't be
+# downloaded), question_generation_agent.py catches VectorStoreError and
+# falls back to a generic templated question per skill, so the interview
+# still runs end-to-end — just without the RAG-grounded question text.
+
+# Stage 8 — Voice input (spoken answers)
+faster-whisper==1.0.3
+# Runs fully locally/offline (CPU, int8) — no cloud speech API. First run
+# downloads the "small" Whisper model (~500MB) from Hugging Face; needs
+# internet once, then works offline. If this package isn't installed, or
+# the model can't be downloaded, POST /voice/transcribe returns a clean
+# 503 and the candidate can just type their answer instead — see
+# app/voice.py. Question read-aloud uses the browser's built-in
+# SpeechSynthesis API, so no server-side TTS dependency is needed.
+
+# Optional (only needed if you switch DATABASE_URL to MySQL instead of the
+# default local SQLite file — see database.py):
+# pymysql==1.1.1
+
+# Report export — PDF download of the session report (and the shared-link PDF)
+reportlab==4.2.5
